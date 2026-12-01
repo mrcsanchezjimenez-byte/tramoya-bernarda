@@ -7,10 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: muro encalado; una columna de "fichas de regiduría" por acto, con barra de actos fija arriba para saltar en la función */
+/* Layout: muro encalado; una columna de "fichas de regiduría" por acto, con barra de actos fija arriba para saltar en la función.
+   Todo se edita en el sitio: cada elemento lleva su botón ⋯ y cada lista su botón para añadir. */
 :root{
   --bg:#f6f6f2; --surface:#ffffff; --fg:#141413; --muted:#6a6a62; --line:#dcdcd4;
   --accent:#2f5b3c; --accent-soft:#e3ece4; --change:#7a2e2e; --change-soft:#f3e6e4;
+  --scrim:rgba(20,20,19,.55);
   --f-display:"Bodoni Moda", "Didot", Georgia, serif;
   --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -18,23 +20,26 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f0f0e; --surface:#181816; --fg:#ecebe4; --muted:#9a998f; --line:#2c2c28;
-  --accent:#8cc49a; --accent-soft:#1d2b20; --change:#e39a8f; --change-soft:#2e1c1a; color-scheme:dark}}
+  --accent:#8cc49a; --accent-soft:#1d2b20; --change:#e39a8f; --change-soft:#2e1c1a; --scrim:rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f0f0e; --surface:#181816; --fg:#ecebe4; --muted:#9a998f; --line:#2c2c28;
-  --accent:#8cc49a; --accent-soft:#1d2b20; --change:#e39a8f; --change-soft:#2e1c1a; color-scheme:dark}
+  --accent:#8cc49a; --accent-soft:#1d2b20; --change:#e39a8f; --change-soft:#2e1c1a; --scrim:rgba(0,0,0,.7); color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
-body.editing .wrap{padding-bottom:120px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 80px}
 header .eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 h1{font:700 clamp(32px,7vw,52px)/1.02 var(--f-display);margin:10px 0 8px;text-wrap:balance;letter-spacing:-.01em}
 h1 em{font-weight:500}
 .lede{color:var(--muted);max-width:60ch;margin:0}
+.sync{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--f-mono);color:var(--muted);margin-top:12px}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.sync.live::before{background:var(--accent)}
+.sync.off::before{background:var(--change)}
 
-nav.acts{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:22px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.acts{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:18px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 nav.acts::-webkit-scrollbar{display:none}
 nav.acts a{flex:none;font:500 13px/1 var(--f-mono);color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--surface)}
 nav.acts a:hover,nav.acts a:focus-visible{border-color:var(--accent);outline:none}
@@ -42,12 +47,25 @@ nav.acts a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
 h2{font:500 13px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:36px 0 12px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
 
+/* Botones de edición: discretos pero siempre a mano */
+button{font:700 14px/1 var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--fg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button.danger{color:var(--change);border-color:color-mix(in srgb,var(--change) 40%,var(--line))}
+button.danger.solid{background:var(--change);border-color:var(--change);color:var(--bg)}
+.more{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border-color:transparent;background:transparent;color:var(--muted);font:700 18px/1 var(--f-body);letter-spacing:.05em;display:grid;place-items:center}
+.more:hover{border-color:var(--line);background:var(--surface);color:var(--fg)}
+.add{font:700 13px/1 var(--f-body);padding:8px 12px;border-style:dashed;background:transparent;color:var(--muted)}
+.add:hover{color:var(--fg)}
+.adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
 /* Orden de función */
 ol.order{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-ol.order li{border-bottom:1px solid var(--line)}
-ol.order a{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:baseline;padding:12px 4px;color:inherit;text-decoration:none}
-ol.order a:hover .what,ol.order a:focus-visible .what{text-decoration:underline;text-underline-offset:3px}
-ol.order a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+ol.order li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px}
+ol.order a{flex:1;min-width:0;display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:baseline;padding:12px 4px;color:inherit;text-decoration:none}
+ol.order a:hover .what{text-decoration:underline;text-underline-offset:3px}
 .tag{font:500 12px/1 var(--f-mono);color:var(--muted)}
 li.chg .tag{color:var(--change)}
 li.chg .what{font-style:italic}
@@ -57,88 +75,92 @@ li.chg .what{font-style:italic}
 
 /* Fichas */
 section.act{margin-top:40px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
-.act-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:2px solid var(--fg);padding-bottom:8px}
+.act-head{display:flex;align-items:flex-end;gap:8px;border-bottom:2px solid var(--fg);padding-bottom:8px}
+.act-head .t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
 .act-head h3{font:700 clamp(26px,5.5vw,36px)/1.05 var(--f-display);margin:0;text-wrap:balance}
 .act-head h3 small{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .act-head .time{font-size:16px}
 .block{margin-top:18px}
-.block h4{font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.bh{display:flex;align-items:center;gap:6px;margin:0 0 4px}
+.bh h4{flex:1;min-width:0;font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;margin:0}
 .keep{font-size:14px;color:var(--muted);margin:0 0 8px}
 .keep b{color:var(--fg);font-weight:700}
 
 ul.check{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-ul.check label{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:9px 10px;border-radius:8px;cursor:pointer}
+ul.check li{display:flex;align-items:flex-start;gap:2px}
+ul.check label{flex:1;min-width:0;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:9px 10px;border-radius:8px;cursor:pointer}
+ul.check li .more{margin-top:4px}
 ul.check label:hover{background:var(--accent-soft)}
 ul.check input{appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--fg);border-radius:4px;display:grid;place-content:center;cursor:pointer;background:var(--surface)}
 ul.check input:checked{background:var(--accent);border-color:var(--accent)}
 ul.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-ul.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 ul.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
 
-.refs{display:grid;gap:8px;font-size:15px}
+.refs{display:grid;gap:8px;font-size:15px;margin-top:6px}
 .refs p{margin:0}
 .refs .k{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px}
 .chips{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
-.chip{font:500 13px/1 var(--f-mono);padding:6px 9px;border-radius:4px;background:var(--fg);color:var(--bg)}
+.chip{font:500 13px/1 var(--f-mono);padding:7px 10px;border-radius:4px;background:var(--fg);color:var(--bg);border:0}
+.chip:hover{opacity:.85}
+.chip.add{background:transparent;color:var(--muted);border:1px dashed var(--line)}
 .music{font-family:var(--f-display);font-style:italic;font-size:18px}
+.ptext{margin:0 0 6px}
 
-.change{margin-top:22px;background:var(--change-soft);border-radius:10px;padding:14px 14px 10px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
-.change .ch-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin-bottom:6px}
-.change .ch-head span:first-child{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--change)}
-.change .ch-title{font:500 italic 20px/1.2 var(--f-display);margin:4px 0 8px}
+.change{margin-top:22px;background:var(--change-soft);border-radius:10px;padding:12px 12px 12px 14px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+.change .ch-head{display:flex;align-items:flex-start;gap:8px}
+.change .ch-head .t{flex:1;min-width:0}
+.change .ch-kind{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.change .ch-kind span:first-child{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--change)}
+.change .ch-title{font:500 italic 20px/1.2 var(--f-display);margin:6px 0 8px}
 .change ul.check label:hover{background:color-mix(in srgb,var(--change) 12%,transparent)}
 .change ul.check input:checked{background:var(--change);border-color:var(--change)}
+.change .add{border-color:color-mix(in srgb,var(--change) 35%,var(--line))}
+
+.fotos{margin-top:12px}
+.fotos .lab{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--change);margin-bottom:8px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.foto{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--surface);max-width:100%}
+.foto > button.ver{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}
+.foto > button.ver:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .x{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border-radius:50%;background:var(--scrim);border:0;color:#fff;font:700 14px/1 var(--f-body);display:grid;place-items:center}
+.upl{aspect-ratio:1;border:1px dashed color-mix(in srgb,var(--change) 45%,var(--line));border-radius:8px;display:grid;place-items:center;text-align:center;font:700 13px/1.3 var(--f-body);color:var(--change);cursor:pointer;padding:8px}
+.upl:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+.upl.busy{opacity:.6;cursor:progress}
 
 .count{margin-top:10px;font:500 13px/1.3 var(--f-mono);color:var(--fg);background:var(--accent-soft);padding:8px 10px;border-radius:6px}
 
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
 .foot-btns{display:flex;flex-wrap:wrap;gap:8px}
-button{font:700 14px/1 var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
-button:hover{border-color:var(--fg)}
-button:focus-visible,textarea:focus-visible,select:focus-visible,#tokenInput:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button:disabled{opacity:.55;cursor:default}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .progress{font:500 13px/1 var(--f-mono)}
 
-/* Entrada al modo edición */
-#tokenPanel{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
-#tokenPanel h2{margin:0 0 10px}
-#tokenPanel ol{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;font-size:15px}
-#tokenPanel a{color:var(--accent)}
-#tokenPanel label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-#tokenInput{width:100%;font:500 14px/1.4 var(--f-mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
-.t-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.err{color:var(--change);font-size:14px;margin:10px 0 0}
-.small{font-size:13px;color:var(--muted);margin:10px 0 0}
+/* Ventanas emergentes */
+dialog{border:0;padding:0;background:var(--surface);color:var(--fg);border-radius:14px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:var(--scrim)}
+@media (max-width:560px){
+  dialog.sheet{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:16px 16px 0 0;max-height:92dvh}
+}
+.dlg{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+.dlg h2{margin:0;font:700 22px/1.15 var(--f-display);letter-spacing:0;text-transform:none;color:var(--fg)}
+.dlg p{margin:0}
+.dlg .f{display:grid;gap:4px}
+.dlg .f > span{font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dlg input[type=text],.dlg input[type=password],.dlg textarea,.dlg select{width:100%;font:16px/1.4 var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.dlg textarea{resize:vertical;min-height:84px}
+.dlg .chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.dlg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.dlg .row .g{display:flex;flex-wrap:wrap;gap:8px}
+/* Guardar y Cancelar siempre a la vista aunque la hoja sea larga */
+#sheetForm > .row:last-child{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--surface);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-18px - env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.dlg .err{color:var(--change);font-size:14px}
+.dlg .hint{color:var(--muted);font-size:13px}
+#visor{width:min(960px,calc(100vw - 16px));background:#000}
+#visor img{display:block;max-width:100%;max-height:calc(100dvh - 110px);margin:0 auto}
+#visor .row{padding:10px;background:var(--surface)}
 
-/* Formulario de edición */
-.f{display:block;margin-top:10px;min-width:0}
-.f > span,.lab{display:block;font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-textarea,select{width:100%;font:16px/1.4 var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
-textarea{display:block;resize:none;overflow:hidden}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start;margin-top:6px}
-.tools{display:flex;gap:2px}
-.tools button,.mini{font-size:13px;font-weight:700;padding:8px 10px;border-radius:6px;min-width:34px}
-.adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.danger{color:var(--change)}
-.ed-block{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
-.ed-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:4px}
-.ed-bar b{font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
-.change textarea{background:var(--bg)}
-.ord-row{padding:10px 0;border-bottom:1px solid var(--line)}
-.ord-grid{display:grid;grid-template-columns:90px minmax(0,1fr) 90px;gap:6px 8px}
-.ord-grid .f{margin-top:0}
-.ord-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:8px;font-size:14px}
-.ord-foot select{width:auto;max-width:100%;padding:6px 8px;font-size:14px}
-.ord-foot label{display:flex;gap:6px;align-items:center}
-@media (max-width:520px){.ord-grid{grid-template-columns:minmax(0,1fr) 90px}.ord-grid .f-what{grid-column:1 / -1;grid-row:2}}
-
-#saveBar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-#saveBar .in{max-width:728px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#saveStatus{flex:1 1 200px;font-size:14px;min-width:0}
-#saveStatus.bad{color:var(--change)}
-#saveStatus.ok{color:var(--accent)}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast.bad{background:var(--change)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -148,54 +170,97 @@ textarea{display:block;resize:none;overflow:hidden}
     <div class="eyebrow" id="eyebrow">Taller de Teatro · Valverde del Camino</div>
     <h1>La Casa de <em>Bernarda Alba</em></h1>
     <p class="lede" id="lede"></p>
+    <span class="sync" id="sync">Conectando…</span>
   </header>
-
-  <section id="tokenPanel" hidden aria-labelledby="tokenTitle">
-    <h2 id="tokenTitle">Entrar a editar</h2>
-    <ol>
-      <li><a id="tokenLink" href="https://github.com/settings/personal-access-tokens/new?name=Editar%20tramoya&amp;description=Editar%20la%20web%20de%20tramoya&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener">Crea una llave en GitHub</a> (se abre otra pestaña).</li>
-      <li>En «Repository access» elige «Only select repositories» y marca <b>tramoya-bernarda</b>.</li>
-      <li>En «Permissions», comprueba que «Contents» está en «Read and write». Genera la llave y cópiala.</li>
-    </ol>
-    <form id="tokenForm">
-      <label for="tokenInput">Pega aquí tu llave</label>
-      <input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="t-actions">
-        <button class="primary" type="submit" id="tokenGo">Entrar</button>
-        <button type="button" id="tokenCancel">Cancelar</button>
-      </div>
-    </form>
-    <p class="err" id="tokenErr" role="alert" hidden></p>
-    <p class="small">La llave se guarda solo en este navegador. No la compartas: quien la tenga puede cambiar la web.</p>
-  </section>
 
   <nav class="acts" id="nav" aria-label="Ir a un acto"></nav>
 
   <main id="main"><p class="note">Cargando el guion…</p></main>
 
-  <footer id="foot">
+  <footer>
     <span class="progress" id="progress"></span>
     <span class="foot-btns">
-      <button type="button" id="editBtn" hidden>Editar</button>
+      <button type="button" id="editMeta">Editar portada</button>
       <button type="button" id="reset">Desmarcar todo</button>
+      <button type="button" id="logout" hidden>Olvidar clave</button>
     </span>
   </footer>
 </div>
 
-<div id="saveBar" hidden>
-  <div class="in">
-    <span id="saveStatus" role="status" aria-live="polite"></span>
-    <button type="button" id="logout" class="mini">Olvidar llave</button>
-    <button type="button" id="exitEdit">Salir</button>
-    <button type="button" id="save" class="primary">Guardar y publicar</button>
+<!-- Editar o añadir un elemento -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <form class="dlg" id="sheetForm" method="dialog">
+    <h2 id="sheetTitle"></h2>
+    <div id="sheetFields" style="display:grid;gap:12px"></div>
+    <div class="row" id="sheetTools">
+      <span class="g">
+        <button type="button" id="sheetUp">↑ Subir</button>
+        <button type="button" id="sheetDown">↓ Bajar</button>
+      </span>
+      <button type="button" class="danger" id="sheetDel">Quitar</button>
+    </div>
+    <p class="err" id="sheetErr" role="alert" hidden></p>
+    <div class="row">
+      <span></span>
+      <span class="g">
+        <button type="button" id="sheetCancel">Cancelar</button>
+        <button type="submit" class="primary" id="sheetSave">Guardar</button>
+      </span>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirmación antes de quitar -->
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <div class="dlg">
+    <h2 id="confirmTitle">¿Seguro que quieres quitarlo?</h2>
+    <p id="confirmText"></p>
+    <p class="hint">Desaparece para todo el elenco y no se puede deshacer.</p>
+    <div class="row">
+      <span></span>
+      <span class="g">
+        <button type="button" id="confirmNo">Cancelar</button>
+        <button type="button" class="danger solid" id="confirmYes">Sí, quitar</button>
+      </span>
+    </div>
   </div>
-</div>
+</dialog>
+
+<!-- Clave del elenco -->
+<dialog id="claveDlg" aria-labelledby="claveTitle">
+  <form class="dlg" id="claveForm">
+    <h2 id="claveTitle">Clave del elenco</h2>
+    <p>Para cambiar cosas hace falta la clave del elenco. Se pide una sola vez en este móvil.</p>
+    <label class="f"><span>Clave</span><input id="claveInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <p class="err" id="claveErr" role="alert" hidden></p>
+    <div class="row">
+      <span></span>
+      <span class="g">
+        <button type="button" id="claveCancel">Cancelar</button>
+        <button type="submit" class="primary" id="claveGo">Entrar</button>
+      </span>
+    </div>
+  </form>
+</dialog>
+
+<!-- Foto a pantalla completa -->
+<dialog id="visor" aria-label="Foto">
+  <img id="visorImg" alt="">
+  <div class="row dlg" style="padding:10px">
+    <button type="button" class="danger" id="visorDel">Quitar foto</button>
+    <button type="button" id="visorClose">Cerrar</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const REPO = "mrcsanchezjimenez-byte/tramoya-bernarda";
-const API = `https://api.github.com/repos/${REPO}/contents/datos.json`;
-const KEY = "tramoya-bernarda-v2";
-const TOKEN_KEY = "tramoya-bernarda-llave";
+// ---------- Configuración ----------
+// Dirección del script de Google (google/Code.gs) publicado como aplicación web
+const API = "https://script.google.com/macros/s/AKfycbwKr2G5yQF8MqNw1vRCW0zxkMqQuVqiW4BQ0tAf7jvNhXRrIgjO7_OHWOR8SxCHqDRK/exec";
+const KEY = "tramoya-bernarda-v3";        // casillas marcadas en este móvil
+const CLAVE_KEY = "tramoya-bernarda-clave";
+const CACHE_KEY = "tramoya-bernarda-cache";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -204,56 +269,141 @@ const store = {
   set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} },
   del(k){ try { localStorage.removeItem(k); } catch(e) {} },
 };
+const fotoUrl = (n, size) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(D(n).file || "")}&sz=w${size}`;
 
-let data = null, sha = null, editing = false, dirty = false, saving = false, observer = null;
+// GET para leer; POST como texto plano para que el navegador no pida permisos extra a Google
+async function apiGet(accion){
+  const r = await fetch(`${API}?accion=${accion}&t=${Date.now()}`, {cache:"no-store"});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function apiPost(body){
+  const r = await fetch(API, {method:"POST", body:JSON.stringify(body)});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
 
-// ---------- Vista normal ----------
+let nodes = [], byId = new Map(), kids = new Map();
+let observer = null;
 let state = {};
 try { state = JSON.parse(store.get(KEY) || "{}"); } catch(e) {}
-let uid = 0;
+store.del("tramoya-bernarda-llave"); // llave de GitHub de la versión anterior, ya no se usa
 
-const checklist = (items, prefix) => `<ul class="check">${(items||[]).map(t => {
-  const id = `c${uid++}`;
-  return `<li><label for="${id}"><input type="checkbox" id="${id}" data-key="${esc(prefix + "|" + t)}"><span>${esc(t)}</span></label></li>`;
-}).join("")}</ul>`;
+function toast(msg, bad){
+  const t = $("toast"); t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, bad ? 6000 : 3000);
+}
+function setSync(cls, text){ const s = $("sync"); s.className = "sync " + cls; s.textContent = text; }
 
-function blockView(b, prefix){
-  let h = `<div class="block">${b.h ? `<h4>${esc(b.h)}</h4>` : ""}`;
-  if(b.text) h += `<p style="margin:0 0 6px">${esc(b.text)}</p>`;
-  if(b.check) h += checklist(b.check, prefix);
-  if(b.count) h += `<div class="count">${esc(b.count)}</div>`;
-  if(b.music || b.escena || b.lanz){
+// ---------- Datos ----------
+function index(list){
+  nodes = list; byId = new Map(); kids = new Map();
+  list.forEach(n => byId.set(n.id, n));
+  list.forEach(n => { const k = n.padre || "root"; if(!kids.has(k)) kids.set(k, []); kids.get(k).push(n); });
+  kids.forEach(a => a.sort((x,y) => x.pos - y.pos));
+}
+const childrenOf = (id, tipo) => (kids.get(id || "root") || []).filter(n => !tipo || n.tipo === tipo);
+
+let version = 0;
+function apply(res){
+  version = res.v;
+  index(res.nodos);
+  store.set(CACHE_KEY, JSON.stringify(res.nodos));
+  render();
+}
+async function load(){
+  if(!API){ setSync("off", "Sin conexión configurada"); return; }
+  try { apply(await apiGet("leer")); setSync("live", "Al día · se actualiza solo cada 20 s"); }
+  catch(e) { setSync("off", "Sin conexión · mostrando lo último guardado en este móvil"); }
+}
+// Pregunta cada 20 s si alguien ha cambiado algo; solo descarga el guion si hay versión nueva
+async function poll(){
+  if(document.hidden || !API) return;
+  try {
+    const r = await apiGet("version");
+    if(r.v !== version) await load();
+    else setSync("live", "Al día · se actualiza solo cada 20 s");
+  } catch(e) { setSync("off", "Sin conexión · mostrando lo último guardado en este móvil"); }
+}
+
+// ---------- Vista ----------
+const D = n => n.datos || {};
+const moreBtn = (id, label) => `<button type="button" class="more" data-edit="${id}" aria-label="${esc(label)}">⋯</button>`;
+const addBtn = (parent, tipo, label, cls = "add") => `<button type="button" class="${cls}" data-add="${tipo}" data-parent="${parent || ""}">+ ${esc(label)}</button>`;
+
+function tasks(parentId){
+  const list = childrenOf(parentId, "tarea");
+  if(!list.length) return "";
+  return `<ul class="check">${list.map(t => `<li><label for="k-${t.id}"><input type="checkbox" id="k-${t.id}" data-key="${t.id}"><span>${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`).join("")}</ul>`;
+}
+
+function blockView(b){
+  const d = D(b), lanz = childrenOf(b.id, "lanz");
+  let h = `<div class="block"><div class="bh"><h4>${esc(d.h || "Bloque")}</h4>${moreBtn(b.id, "Editar bloque")}</div>`;
+  if(d.text) h += `<p class="ptext">${esc(d.text)}</p>`;
+  h += tasks(b.id);
+  if(d.count) h += `<div class="count">${esc(d.count)}</div>`;
+  if(d.music || d.escena || lanz.length){
     h += `<div class="refs">`;
-    if(b.music) h += `<p><span class="k">Música</span><span class="music">${esc(b.music)}</span></p>`;
-    if(b.escena) h += `<p><span class="k">Escena</span>${esc(b.escena)}</p>`;
-    if(b.lanz) h += `<p><span class="k">Lanzamientos</span><span class="chips">${b.lanz.map(l => `<span class="chip">${esc(l)}</span>`).join("")}</span></p>`;
+    if(d.music) h += `<p><span class="k">Música</span><span class="music">${esc(d.music)}</span></p>`;
+    if(d.escena) h += `<p><span class="k">Escena</span>${esc(d.escena)}</p>`;
+    if(lanz.length) h += `<p><span class="k">Lanzamientos</span><span class="chips">${lanz.map(l => `<button type="button" class="chip" data-edit="${l.id}" aria-label="Editar lanzamiento ${esc(D(l).t)}">${esc(D(l).t)}</button>`).join("")}</span></p>`;
     h += `</div>`;
   }
+  h += `<div class="adds">${addBtn(b.id, "tarea", "Tarea")}${addBtn(b.id, "lanz", "Lanzamiento")}</div>`;
   return h + `</div>`;
 }
 
-function renderView(){
-  const m = data.meta || {};
+function changeView(c){
+  const d = D(c), fotos = childrenOf(c.id, "foto");
+  return `<div class="change" id="${c.id}">
+    <div class="ch-head"><div class="t">
+      <div class="ch-kind"><span>${esc(d.kind || "Cambio de tramoya")}</span><span class="time">${esc(d.time)}</span></div>
+      <div class="ch-title">${esc(d.title)}</div>
+    </div>${moreBtn(c.id, "Editar cambio")}</div>
+    ${d.keep ? `<p class="keep"><b>Se queda:</b> ${esc(d.keep)}</p>` : ""}
+    ${tasks(c.id)}
+    <div class="adds">${addBtn(c.id, "tarea", "Tarea")}</div>
+    <div class="fotos">
+      <div class="lab">Fotos del cambio${fotos.length ? ` · ${fotos.length}` : ""}</div>
+      <div class="fgrid">
+        ${fotos.map(f => `<div class="foto"><button type="button" class="ver" data-ver="${f.id}" aria-label="Ver foto"><img src="${esc(fotoUrl(f, 400))}" alt="Foto del cambio ${esc(d.title)}" loading="lazy"></button><button type="button" class="x" data-del="${f.id}" aria-label="Quitar foto">✕</button></div>`).join("")}
+        <label class="upl" data-upl="${c.id}"><input type="file" accept="image/*" multiple data-cambio="${c.id}">+ Subir foto</label>
+      </div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const meta = childrenOf(null, "meta")[0];
+  const m = meta ? D(meta) : {};
+  $("eyebrow").textContent = m.eyebrow || "";
+  $("lede").textContent = m.lede || "";
+  const fichas = childrenOf(null, "ficha");
+  const orden = childrenOf(null, "orden");
+
+  $("nav").innerHTML = `<a href="#orden" data-to="orden">Orden</a>` +
+    fichas.map(f => `<a href="#${f.id}" data-to="${f.id}">${esc(D(f).nav || D(f).title || "Ficha")}</a>`).join("");
+
   $("main").innerHTML = `
     <h2 id="orden">Orden de función</h2>
-    <ol class="order">${(data.order||[]).map(o =>
-      `<li class="${o.chg ? "chg" : ""}"><a href="#${esc(o.to)}"><span class="tag">${esc(o.tag)}</span><span class="what">${esc(o.what)}</span><span class="time">${esc(o.time)}</span></a></li>`).join("")}</ol>
+    <ol class="order">${orden.map(o => { const d = D(o); return `<li class="${d.chg ? "chg" : ""}">
+      <a href="${d.to && byId.has(d.to) ? "#" + d.to : "#orden"}"><span class="tag">${esc(d.tag)}</span><span class="what">${esc(d.what)}</span><span class="time">${esc(d.time)}</span></a>
+      ${moreBtn(o.id, "Editar fila")}</li>`; }).join("")}</ol>
+    <div class="adds">${addBtn(null, "orden", "Fila en el orden")}</div>
     ${m.nota ? `<p class="note">${esc(m.nota)}</p>` : ""}
-    ${(data.acts||[]).map(a => {
-      let h = `<section class="act" id="${esc(a.id)}"><div class="act-head"><h3><small>${esc(a.label)}</small>${esc(a.title)}</h3><span class="time">${esc(a.time)}</span></div>`;
-      (a.blocks||[]).forEach(b => h += blockView(b, a.id));
-      if(a.change){
-        const c = a.change;
-        h += `<div class="change" id="${esc(c.id)}"><div class="ch-head"><span>${esc(c.kind)}</span><span class="time">${esc(c.time)}</span></div>
-          <div class="ch-title">${esc(c.title)}</div>
-          ${c.keep ? `<p class="keep"><b>Se queda:</b> ${esc(c.keep)}</p>` : ""}
-          ${checklist(c.check, c.id)}</div>`;
-      }
-      return h + `</section>`;
-    }).join("")}`;
+    ${fichas.map(f => { const d = D(f);
+      return `<section class="act" id="${f.id}">
+        <div class="act-head"><div class="t"><h3><small>${esc(d.label)}</small>${esc(d.title || "Sin título")}</h3><span class="time">${esc(d.time)}</span></div>${moreBtn(f.id, "Editar ficha")}</div>
+        ${childrenOf(f.id, "bloque").map(blockView).join("")}
+        ${childrenOf(f.id, "cambio").map(changeView).join("")}
+        <div class="adds" style="margin-top:14px">${addBtn(f.id, "bloque", "Bloque")}${addBtn(f.id, "cambio", "Cambio de tramoya")}</div>
+      </section>`; }).join("")}
+    <div class="adds" style="margin-top:32px">${addBtn(null, "ficha", "Ficha de acto")}</div>`;
 
   document.querySelectorAll("ul.check input").forEach(b => { b.checked = !!state[b.dataset.key]; });
   updateProgress();
+  watchNav();
 }
 
 function updateProgress(){
@@ -261,16 +411,6 @@ function updateProgress(){
   $("progress").textContent = `${boxes.filter(b => b.checked).length} de ${boxes.length} tareas marcadas`;
 }
 
-function renderChrome(){
-  const m = data.meta || {};
-  $("eyebrow").textContent = m.eyebrow || "";
-  $("lede").textContent = m.lede || "";
-  $("nav").innerHTML = `<a href="#orden" data-to="orden">Orden</a>` +
-    (data.acts||[]).map(a => `<a href="#${esc(a.id)}" data-to="${esc(a.id)}">${esc(a.nav)}</a>`).join("");
-  watchNav();
-}
-
-// Resalta el acto visible en la barra
 function watchNav(){
   if(observer) observer.disconnect();
   const links = [...document.querySelectorAll("#nav a")];
@@ -284,330 +424,281 @@ function watchNav(){
   links.forEach(l => { const t = $(l.dataset.to); if(t) observer.observe(t); });
 }
 
-function render(){
-  renderChrome();
-  if(editing) renderEdit(); else renderView();
-  watchNav();
-}
-
 $("main").addEventListener("change", e => {
-  if(editing || !e.target.matches("ul.check input")) return;
-  state[e.target.dataset.key] = e.target.checked;
-  store.set(KEY, JSON.stringify(state));
-  updateProgress();
+  if(e.target.matches("ul.check input")){
+    state[e.target.dataset.key] = e.target.checked;
+    store.set(KEY, JSON.stringify(state));
+    updateProgress();
+  } else if(e.target.matches("input[data-cambio]")){
+    subirFotos(e.target.dataset.cambio, [...e.target.files]);
+    e.target.value = "";
+  }
 });
 $("reset").addEventListener("click", () => {
   document.querySelectorAll("ul.check input").forEach(b => b.checked = false);
   state = {}; store.del(KEY); updateProgress();
 });
 
-// ---------- Formulario de edición ----------
-const getP = path => path.split(".").reduce((o,k) => o == null ? o : o[k], data);
-function parentOf(path){
-  const p = path.split("."); const k = p.pop();
-  return [p.reduce((o,x) => o[x], data), k];
+// ---------- Clave del elenco ----------
+let claveWaiter = null;
+function pedirClave(){
+  return new Promise(resolve => {
+    claveWaiter = resolve;
+    $("claveErr").hidden = true; $("claveInput").value = "";
+    $("claveDlg").showModal(); $("claveInput").focus();
+  });
 }
-const field = (path, label, cls = "") =>
-  `<label class="f ${cls}"><span>${esc(label)}</span><textarea id="e-${path}" data-path="${path}" rows="1">${esc(getP(path))}</textarea></label>`;
-const btn = (label, what, path, extra = "", aria = "") =>
-  `<button type="button" class="mini ${extra.startsWith("danger") ? "danger" : ""}" data-do="${what}" data-path="${path}"${aria ? ` aria-label="${esc(aria)}"` : ""}>${esc(label)}</button>`;
-const moveTools = (path, what) => `<div class="tools">
-    ${btn("↑", "up", path, "", `Subir ${what}`)}${btn("↓", "down", path, "", `Bajar ${what}`)}${btn("✕", "del", path, "danger", `Borrar ${what}`)}
-  </div>`;
-function listEdit(path, label, addLabel, what){
-  const arr = getP(path) || [];
-  return `<div class="f"><span class="lab">${esc(label)}</span>${arr.map((_,i) =>
-    `<div class="row"><textarea id="e-${path}.${i}" data-path="${path}.${i}" rows="1" aria-label="${esc(what)} ${i+1}">${esc(arr[i])}</textarea>${moveTools(`${path}.${i}`, what)}</div>`).join("")}
-    <div class="adds">${`<button type="button" class="mini" data-do="push" data-path="${path}" data-val='""'>${esc(addLabel)}</button>`}</div></div>`;
+async function clave(){
+  const c = store.get(CLAVE_KEY);
+  return c || await pedirClave();
 }
-function optional(path, key, label){
-  return getP(`${path}.${key}`) === undefined
-    ? `<button type="button" class="mini" data-do="set" data-path="${path}.${key}" data-val='""'>+ ${esc(label)}</button>` : "";
+$("claveForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const c = $("claveInput").value.trim();
+  if(!c) return;
+  $("claveGo").disabled = true;
+  let res = null;
+  try { res = await apiPost({accion:"comprobar", clave:c}); } catch(err) {}
+  $("claveGo").disabled = false;
+  if(!res){ $("claveErr").textContent = "No hay conexión. Inténtalo de nuevo."; $("claveErr").hidden = false; return; }
+  if(!res.valida){ $("claveErr").textContent = "Esa no es la clave del elenco."; $("claveErr").hidden = false; return; }
+  store.set(CLAVE_KEY, c); $("logout").hidden = false;
+  $("claveDlg").close();
+  const w = claveWaiter; claveWaiter = null; if(w) w(c);
+});
+$("claveCancel").addEventListener("click", () => $("claveDlg").close());
+$("claveDlg").addEventListener("close", () => { const w = claveWaiter; claveWaiter = null; if(w) w(null); });
+$("logout").hidden = !store.get(CLAVE_KEY);
+$("logout").addEventListener("click", () => { store.del(CLAVE_KEY); $("logout").hidden = true; toast("Clave olvidada en este móvil."); });
+
+// Manda un cambio a Google con la clave; si la clave ya no vale, la vuelve a pedir
+const ACCION = {nodo_crear:"crear", nodo_editar:"editar", nodo_borrar:"borrar", nodo_intercambiar:"intercambiar", foto:"foto"};
+async function rpc(fn, args){
+  if(!API){ toast("La app no está conectada todavía.", true); return null; }
+  let c = await clave();
+  if(!c) return null;
+  toast("Guardando…");
+  const send = async c => { try { return await apiPost({accion:ACCION[fn], clave:c, ...args}); } catch(e) { return null; } };
+  let res = await send(c);
+  if(res && res.error === "clave"){
+    store.del(CLAVE_KEY); $("logout").hidden = true;
+    c = await pedirClave();
+    if(!c) return null;
+    res = await send(c);
+  }
+  if(!res || !res.ok){
+    toast(res && res.error && res.error !== "clave" ? `No se ha podido guardar: ${res.error}` : "No se ha podido guardar. Comprueba la conexión y vuelve a intentarlo.", true);
+    return null;
+  }
+  apply(res);
+  return res.id || true;
 }
-function blockEdit(path){
-  const b = getP(path);
-  let h = `<div class="ed-block"><div class="ed-bar"><b>Bloque</b>${moveTools(path, "bloque")}</div>`;
-  h += field(`${path}.h`, "Título del bloque");
-  if(b.text !== undefined) h += field(`${path}.text`, "Nota");
-  if(b.check !== undefined) h += listEdit(`${path}.check`, "Tareas", "+ Añadir tarea", "tarea");
-  if(b.count !== undefined) h += field(`${path}.count`, "Recuento");
-  if(b.music !== undefined) h += field(`${path}.music`, "Música");
-  if(b.escena !== undefined) h += field(`${path}.escena`, "Escena");
-  if(b.lanz !== undefined) h += listEdit(`${path}.lanz`, "Lanzamientos", "+ Añadir lanzamiento", "lanzamiento");
-  const adds = [
-    optional(path, "text", "Nota"),
-    b.check === undefined ? `<button type="button" class="mini" data-do="push" data-path="${path}.check" data-val='""'>+ Tareas</button>` : "",
-    optional(path, "count", "Recuento"),
-    optional(path, "music", "Música"),
-    optional(path, "escena", "Escena"),
-    b.lanz === undefined ? `<button type="button" class="mini" data-do="push" data-path="${path}.lanz" data-val='""'>+ Lanzamientos</button>` : "",
-  ].join("");
-  if(adds) h += `<div class="adds">${adds}</div>`;
-  return h + `</div>`;
+
+// ---------- Editar y añadir ----------
+const FIELDS = {
+  meta:   [["eyebrow","Encabezado"],["lede","Presentación","area"],["nota","Nota bajo el orden de función","area"]],
+  orden:  [["tag","Etiqueta (1º, Tramoya, Descanso…)"],["what","Qué"],["time","Tiempo"],["to","Al tocarla lleva a","to"],["chg","Es un cambio de tramoya","check"]],
+  ficha:  [["label","Antetítulo (Acto 1…)"],["title","Título"],["time","Tiempo"],["nav","Nombre corto en la barra de arriba"]],
+  bloque: [["h","Título del bloque"],["text","Nota","area"],["music","Música"],["escena","Referencias de escena","area"],["count","Recuento"]],
+  cambio: [["kind","Tipo (Cambio de tramoya, Telón y descanso…)"],["title","Título o música del cambio"],["time","Tiempo"],["keep","Se queda","area"]],
+  tarea:  [["t","Tarea","area"]],
+  lanz:   [["t","Lanzamiento"]],
+};
+const NOMBRE = {meta:"portada", orden:"fila", ficha:"ficha de acto", bloque:"bloque", cambio:"cambio de tramoya", tarea:"tarea", lanz:"lanzamiento"};
+const NUEVO = {ficha:{label:"Acto", title:""}, bloque:{h:"Montaje"}, cambio:{kind:"Cambio de tramoya"}};
+
+function describe(n){
+  const d = D(n);
+  switch(n.tipo){
+    case "tarea": return `la tarea «${d.t}»`;
+    case "lanz": return `el lanzamiento «${d.t}»`;
+    case "bloque": return `el bloque «${d.h || "sin título"}» con todas sus tareas y lanzamientos`;
+    case "ficha": return `la ficha «${d.title || "sin título"}» con todos sus bloques, cambios y fotos`;
+    case "cambio": return `el cambio «${d.title || d.kind || "sin título"}» con sus tareas y fotos`;
+    case "orden": return `la fila «${d.what || d.tag}» del orden de función`;
+    case "foto": return "esta foto";
+    default: return "este elemento";
+  }
 }
-function targets(){
-  const out = [];
-  (data.acts||[]).forEach(a => {
-    out.push([a.id, a.title || a.id]);
-    if(a.change) out.push([a.change.id, `Cambio: ${a.change.title || a.change.id}`]);
+
+function confirmar(texto){
+  return new Promise(resolve => {
+    $("confirmText").textContent = `Vas a quitar ${texto}.`;
+    const dlg = $("confirm");
+    const done = v => { dlg.close(); $("confirmYes").onclick = $("confirmNo").onclick = dlg.oncancel = null; resolve(v); };
+    $("confirmYes").onclick = () => done(true);
+    $("confirmNo").onclick = () => done(false);
+    dlg.oncancel = e => { e.preventDefault(); done(false); };
+    dlg.showModal(); $("confirmNo").focus();
+  });
+}
+
+async function quitar(n){
+  if(!n) return false;
+  if(!await confirmar(describe(n))) return false;
+  const ok = await rpc("nodo_borrar", {id:n.id});
+  if(ok) toast("Quitado.");
+  return !!ok;
+}
+
+let sheetCtx = null; // {mode:"edit"|"add", node?, tipo, parent?}
+function openSheet(ctx){
+  sheetCtx = ctx;
+  const tipo = ctx.tipo, d = ctx.node ? D(ctx.node) : (NUEVO[tipo] || {});
+  $("sheetTitle").textContent = ctx.mode === "edit" ? `Editar ${NOMBRE[tipo]}` : `Añadir ${NOMBRE[tipo]}`;
+  const destinos = [];
+  childrenOf(null, "ficha").forEach(f => {
+    destinos.push([f.id, D(f).title || "Ficha sin título"]);
+    childrenOf(f.id, "cambio").forEach(c => destinos.push([c.id, `   Cambio: ${D(c).title || D(c).kind || ""}`]));
+  });
+  $("sheetFields").innerHTML = FIELDS[tipo].map(([k, label, kind]) => {
+    const v = d[k] ?? "";
+    if(kind === "area") return `<label class="f"><span>${esc(label)}</span><textarea id="f-${k}" data-k="${k}">${esc(v)}</textarea></label>`;
+    if(kind === "check") return `<label class="chk"><input type="checkbox" id="f-${k}" data-k="${k}"${v ? " checked" : ""}> ${esc(label)}</label>`;
+    if(kind === "to") return `<label class="f"><span>${esc(label)}</span><select id="f-${k}" data-k="${k}"><option value="">(ninguna parte)</option>${destinos.map(([id, t]) => `<option value="${id}"${id === v ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+    return `<label class="f"><span>${esc(label)}</span><input type="text" id="f-${k}" data-k="${k}" value="${esc(v)}"></label>`;
+  }).join("");
+  const movable = ctx.mode === "edit" && tipo !== "meta";
+  $("sheetTools").hidden = !movable;
+  if(movable){
+    const sib = childrenOf(ctx.node.padre, tipo), i = sib.findIndex(s => s.id === ctx.node.id);
+    $("sheetUp").disabled = i <= 0; $("sheetDown").disabled = i >= sib.length - 1;
+  }
+  $("sheetErr").hidden = true;
+  $("sheet").showModal();
+  const first = $("sheetFields").querySelector("input[type=text],textarea");
+  if(first && ctx.mode === "add") first.focus();
+}
+
+function readSheet(){
+  const out = {};
+  $("sheetFields").querySelectorAll("[data-k]").forEach(el => {
+    const k = el.dataset.k;
+    if(el.type === "checkbox") out[k] = el.checked ? true : null;
+    else { const v = el.value.trim(); out[k] = v === "" ? null : v; }
   });
   return out;
 }
-function renderEdit(){
-  const tg = targets();
-  const order = (data.order||[]).map((o,i) => {
-    const p = `order.${i}`;
-    return `<div class="ord-row"><div class="ord-grid">
-        ${field(`${p}.tag`, "Etiqueta")}${field(`${p}.what`, "Qué", "f-what")}${field(`${p}.time`, "Tiempo")}
-      </div><div class="ord-foot">
-        <label>Lleva a <select id="e-${p}.to" data-path="${p}.to">
-          ${tg.some(t => t[0] === o.to) ? "" : `<option value="${esc(o.to)}" selected>Sin destino</option>`}
-          ${tg.map(t => `<option value="${esc(t[0])}"${t[0] === o.to ? " selected" : ""}>${esc(t[1])}</option>`).join("")}
-        </select></label>
-        <label><input type="checkbox" id="e-${p}.chg" data-path="${p}.chg"${o.chg ? " checked" : ""}> Es un cambio</label>
-        ${moveTools(p, "fila")}
-      </div></div>`;
-  }).join("");
 
-  $("main").innerHTML = `
-    <h2>Textos generales</h2>
-    ${field("meta.eyebrow", "Encabezado")}${field("meta.lede", "Presentación")}${field("meta.nota", "Nota bajo el orden de función")}
-    <h2 id="orden">Orden de función</h2>
-    ${order}
-    <div class="adds"><button type="button" class="mini" data-do="push" data-path="order" data-val='{"tag":"","what":"","time":"","to":""}'>+ Añadir fila</button></div>
-    ${(data.acts||[]).map((a,i) => {
-      const p = `acts.${i}`;
-      let h = `<section class="act" id="${esc(a.id)}"><div class="act-head"><h3><small>Ficha ${i+1}</small>${esc(a.title || "Sin título")}</h3>${moveTools(p, "ficha")}</div>
-        <div class="grid2">${field(`${p}.label`, "Antetítulo")}${field(`${p}.title`, "Título")}${field(`${p}.time`, "Tiempo")}${field(`${p}.nav`, "Nombre en la barra")}</div>`;
-      (a.blocks||[]).forEach((_,bi) => h += blockEdit(`${p}.blocks.${bi}`));
-      h += `<div class="adds"><button type="button" class="mini" data-do="push" data-path="${p}.blocks" data-val='{"h":"","check":[""]}'>+ Añadir bloque</button></div>`;
-      if(a.change){
-        const c = `${p}.change`;
-        h += `<div class="change" id="${esc(a.change.id)}"><div class="ed-bar"><b>Cambio tras esta ficha</b>${btn("Quitar cambio", "del", c, "danger")}</div>
-          <div class="grid2">${field(`${c}.kind`, "Tipo")}${field(`${c}.title`, "Título")}${field(`${c}.time`, "Tiempo")}</div>
-          ${a.change.keep !== undefined ? field(`${c}.keep`, "Se queda") : `<div class="adds">${optional(c, "keep", "Se queda")}</div>`}
-          ${listEdit(`${c}.check`, "Tareas", "+ Añadir tarea", "tarea")}</div>`;
-      } else {
-        h += `<div class="adds"><button type="button" class="mini" data-do="newchange" data-path="${p}">+ Añadir cambio tras esta ficha</button></div>`;
-      }
-      return h + `</section>`;
-    }).join("")}
-    <div class="adds" style="margin-top:24px"><button type="button" class="mini" data-do="newact">+ Añadir ficha de acto</button></div>`;
-
-  document.querySelectorAll("#main textarea").forEach(grow);
-}
-function grow(t){ t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
-// Si cambia el ancho (girar el móvil, redimensionar) o llegan las fuentes, recalcula las alturas
-let lastW = 0;
-const growAll = () => { if(editing) document.querySelectorAll("#main textarea").forEach(grow); };
-new ResizeObserver(() => { const w = $("main").clientWidth; if(w !== lastW){ lastW = w; growAll(); } }).observe($("main"));
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(growAll);
-
-function setDirty(){
-  dirty = true;
-  const s = $("saveStatus"); s.className = ""; s.textContent = "Hay cambios sin guardar.";
-}
-$("main").addEventListener("input", e => {
-  if(!editing || !e.target.dataset.path) return;
-  const [o,k] = parentOf(e.target.dataset.path);
-  if(e.target.type === "checkbox") { if(e.target.checked) o[k] = true; else delete o[k]; }
-  else o[k] = e.target.value;
-  if(e.target.tagName === "TEXTAREA") grow(e.target);
-  setDirty();
-});
-$("main").addEventListener("change", e => {
-  // Los select y checkbox de algunos navegadores solo avisan con change
-  if(!editing || !e.target.dataset.path || e.target.tagName === "TEXTAREA") return;
-  const [o,k] = parentOf(e.target.dataset.path);
-  if(e.target.type === "checkbox") { if(e.target.checked) o[k] = true; else delete o[k]; }
-  else o[k] = e.target.value;
-  setDirty();
-});
-$("main").addEventListener("click", e => {
-  const b = e.target.closest("button[data-do]");
-  if(!b || !editing) return;
-  const {do:what, path, val} = b.dataset;
-  let focus = null;
-  if(what === "del"){
-    if(/^acts\.\d+$/.test(path) && !confirm("¿Borrar esta ficha entera?")) return;
-    const [o,k] = parentOf(path);
-    if(Array.isArray(o)) o.splice(+k, 1); else delete o[k];
-  } else if(what === "up" || what === "down"){
-    const [o,k] = parentOf(path);
-    const i = +k, j = what === "up" ? i - 1 : i + 1;
-    if(j < 0 || j >= o.length) return;
-    [o[i], o[j]] = [o[j], o[i]];
-  } else if(what === "set"){
-    const [o,k] = parentOf(path);
-    o[k] = JSON.parse(val);
-    focus = path;
-  } else if(what === "push"){
-    const [o,k] = parentOf(path);
-    if(!Array.isArray(o[k])) o[k] = [];
-    o[k].push(JSON.parse(val));
-    focus = `${path}.${o[k].length - 1}`;
-  } else if(what === "newchange"){
-    getP(path).change = {id:`c${Date.now()}`, kind:"Cambio de tramoya", title:"", time:"", check:[""]};
-    focus = `${path}.change.title`;
-  } else if(what === "newact"){
-    data.acts = data.acts || [];
-    data.acts.push({id:`a${Date.now()}`, nav:"Nuevo", label:"Acto", title:"", time:"", blocks:[{h:"Montaje", check:[""]}]});
-    focus = `acts.${data.acts.length - 1}.title`;
-  }
-  const y = window.scrollY;
-  render();
-  window.scrollTo({top:y, behavior:"instant"});
-  setDirty();
-  if(focus){
-    const el = document.querySelector(`[data-path="${focus}"]`) ||
-               document.querySelector(`[data-path="${focus}.h"]`) ||
-               document.querySelector(`[data-path="${focus}.what"]`);
-    if(el) el.focus();
-  }
-});
-
-// Quita campos vacíos para que no aparezcan en la vista normal
-function clean(v){
-  if(Array.isArray(v)) return v.map(clean).filter(x => x !== "" && x !== undefined);
-  if(v && typeof v === "object"){
-    const out = {};
-    Object.entries(v).forEach(([k,x]) => {
-      const c = clean(x);
-      if(c === "" || c === undefined || (Array.isArray(c) && !c.length)) return;
-      out[k] = c;
-    });
-    return out;
-  }
-  return typeof v === "string" ? v.trim() : v;
-}
-
-// ---------- GitHub ----------
-const toB64 = s => { let b = ""; new TextEncoder().encode(s).forEach(c => b += String.fromCharCode(c)); return btoa(b); };
-const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")), c => c.charCodeAt(0)));
-const gh = (token, opts = {}) => fetch(API, {
-  cache:"no-store", ...opts,
-  headers:{Accept:"application/vnd.github+json", Authorization:`Bearer ${token}`, ...(opts.headers||{})},
-});
-
-function showToken(msg){
-  $("tokenPanel").hidden = false;
-  $("tokenErr").hidden = !msg;
-  $("tokenErr").textContent = msg || "";
-  $("tokenInput").focus();
-  $("tokenPanel").scrollIntoView({block:"nearest"});
-}
-
-async function enterEdit(token){
-  $("tokenGo").disabled = true;
-  try {
-    const r = await gh(token);
-    if(r.status === 401 || r.status === 403 || r.status === 404){
-      store.del(TOKEN_KEY);
-      showToken("Esa llave no sirve o ha caducado. Crea una nueva y comprueba que tiene acceso a tramoya-bernarda.");
-      return;
-    }
-    if(!r.ok) throw new Error(r.status);
-    const j = await r.json();
-    data = JSON.parse(fromB64(j.content));
-    sha = j.sha;
-    store.set(TOKEN_KEY, token);
-    editing = true; dirty = false;
-    document.body.classList.add("editing");
-    $("tokenPanel").hidden = true;
-    $("tokenInput").value = "";
-    $("saveBar").hidden = false;
-    $("foot").hidden = true;
-    $("saveStatus").className = ""; $("saveStatus").textContent = "Modo edición. Nadie ve los cambios hasta que guardes.";
-    render();
-  } catch(e) {
-    showToken("No he podido conectar con GitHub. Comprueba la conexión e inténtalo de nuevo.");
-  } finally {
-    $("tokenGo").disabled = false;
-  }
-}
-function startEdit(){
-  const t = store.get(TOKEN_KEY);
-  if(t) enterEdit(t); else showToken();
-}
-function exitEdit(){
-  if(dirty && !confirm("Tienes cambios sin guardar. ¿Salir y perderlos?")) return;
-  editing = false; dirty = false;
-  document.body.classList.remove("editing");
-  $("saveBar").hidden = true; $("foot").hidden = false;
-  if(location.hash === "#editar") history.replaceState(null, "", location.pathname);
-  loadData();
-}
-
-async function save(){
-  if(saving) return;
-  const token = store.get(TOKEN_KEY);
-  const s = $("saveStatus");
-  if(!token){ s.className = "bad"; s.textContent = "No hay llave guardada. Copia tus cambios, sal y vuelve a entrar."; return; }
-  saving = true; $("save").disabled = true;
-  s.className = ""; s.textContent = "Guardando…";
-  try {
-    const cleaned = clean(data);
-    const r = await gh(token, {
-      method:"PUT",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:"Edición desde la web", content:toB64(JSON.stringify(cleaned, null, 2) + "\n"), sha, branch:"main"}),
-    });
-    if(r.ok){
-      const j = await r.json();
-      sha = j.content.sha; data = cleaned; dirty = false;
-      const y = window.scrollY; render(); window.scrollTo({top:y, behavior:"instant"});
-      s.className = "ok"; s.textContent = "Guardado. El elenco lo verá en un par de minutos.";
-    } else if(r.status === 409 || r.status === 422){
-      s.className = "bad"; s.textContent = "Alguien ha guardado otra versión mientras editabas. Copia tus cambios y recarga la página.";
-    } else if(r.status === 401){
-      s.className = "bad"; s.textContent = "La llave ha caducado. Tus cambios siguen aquí: crea otra llave en otra pestaña, pulsa Olvidar llave y vuelve a entrar.";
-    } else if(r.status === 403 || r.status === 404){
-      s.className = "bad"; s.textContent = "La llave no tiene permiso de escritura. Revisa que «Contents» esté en «Read and write».";
-    } else {
-      s.className = "bad"; s.textContent = `GitHub ha respondido con un error (${r.status}). Tus cambios siguen aquí: inténtalo de nuevo.`;
-    }
-  } catch(e) {
-    s.className = "bad"; s.textContent = "Sin conexión. Tus cambios siguen aquí: inténtalo de nuevo.";
-  } finally {
-    saving = false; $("save").disabled = false;
-  }
-}
-
-$("tokenForm").addEventListener("submit", e => {
+$("sheetForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const t = $("tokenInput").value.trim();
-  if(t) enterEdit(t); else showToken("Pega tu llave para continuar.");
+  const ctx = sheetCtx, datos = readSheet();
+  if((ctx.tipo === "tarea" || ctx.tipo === "lanz") && !datos.t){
+    $("sheetErr").textContent = "Escribe algo antes de guardar."; $("sheetErr").hidden = false; return;
+  }
+  $("sheetSave").disabled = true;
+  let ok;
+  if(ctx.mode === "edit") ok = await rpc("nodo_editar", {id:ctx.node.id, cambios:datos});
+  else ok = await rpc("nodo_crear", {padre:ctx.parent || null, tipo:ctx.tipo, datos});
+  $("sheetSave").disabled = false;
+  if(ok){ $("sheet").close(); toast(ctx.mode === "edit" ? "Guardado para todo el elenco." : "Añadido para todo el elenco."); }
 });
-$("tokenCancel").addEventListener("click", () => { $("tokenPanel").hidden = true; });
-$("editBtn").addEventListener("click", startEdit);
-$("save").addEventListener("click", save);
-$("exitEdit").addEventListener("click", exitEdit);
-$("logout").addEventListener("click", () => {
-  store.del(TOKEN_KEY);
-  $("saveStatus").className = "";
-  $("saveStatus").textContent = "Llave olvidada en este navegador. Al salir tendrás que pegar una para volver a editar.";
+$("sheetCancel").addEventListener("click", () => $("sheet").close());
+$("sheetDel").addEventListener("click", async () => {
+  const n = sheetCtx && sheetCtx.node;
+  $("sheet").close();
+  await quitar(n);
 });
-window.addEventListener("beforeunload", e => { if(dirty){ e.preventDefault(); e.returnValue = ""; } });
-window.addEventListener("hashchange", () => { if(location.hash === "#editar" && !editing){ $("editBtn").hidden = false; startEdit(); } });
+async function mover(dir){
+  const n = sheetCtx.node, sib = childrenOf(n.padre, n.tipo), i = sib.findIndex(s => s.id === n.id), j = i + dir;
+  if(j < 0 || j >= sib.length) return;
+  $("sheet").close();
+  await rpc("nodo_intercambiar", {a:n.id, b:sib[j].id});
+}
+$("sheetUp").addEventListener("click", () => mover(-1));
+$("sheetDown").addEventListener("click", () => mover(1));
+
+$("editMeta").addEventListener("click", async () => {
+  let meta = childrenOf(null, "meta")[0];
+  if(meta) openSheet({mode:"edit", node:meta, tipo:"meta"});
+  else openSheet({mode:"add", tipo:"meta", parent:null});
+});
+
+document.addEventListener("click", async e => {
+  const ed = e.target.closest("[data-edit]");
+  if(ed){ const n = byId.get(ed.dataset.edit); if(n) openSheet({mode:"edit", node:n, tipo:n.tipo}); return; }
+  const ad = e.target.closest("[data-add]");
+  if(ad){ openSheet({mode:"add", tipo:ad.dataset.add, parent:ad.dataset.parent || null}); return; }
+  const del = e.target.closest("[data-del]");
+  if(del){ await quitar(byId.get(del.dataset.del)); return; }
+  const ver = e.target.closest("[data-ver]");
+  if(ver){ abrirVisor(byId.get(ver.dataset.ver)); }
+});
+
+// ---------- Fotos ----------
+let visorNode = null;
+function abrirVisor(n){
+  if(!n) return;
+  visorNode = n;
+  $("visorImg").src = fotoUrl(n, 1600);
+  $("visor").showModal();
+}
+$("visorClose").addEventListener("click", () => $("visor").close());
+$("visorDel").addEventListener("click", async () => {
+  const n = visorNode;
+  $("visor").close();
+  await quitar(n);
+});
+
+// Reduce la foto a 1600 px para que suba rápido con poca cobertura
+async function comprimir(file){
+  let bmp;
+  try { bmp = await createImageBitmap(file, {imageOrientation:"from-image"}); }
+  catch(e) {
+    bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  }
+  const w0 = bmp.width, h0 = bmp.height, s = Math.min(1, 1600 / Math.max(w0, h0));
+  const w = Math.round(w0 * s), h = Math.round(h0 * s);
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .82));
+  return {blob, w, h};
+}
+
+async function subirFotos(cambioId, files){
+  if(!files.length) return;
+  if(!API){ toast("La app no está conectada todavía.", true); return; }
+  const c = await clave();
+  if(!c) return;
+  const box = document.querySelector(`[data-upl="${cambioId}"]`);
+  if(box) box.classList.add("busy");
+  let ok = 0;
+  for(const [i, f] of files.entries()){
+    toast(`Subiendo foto ${i + 1} de ${files.length}…`);
+    try {
+      const {blob, w, h} = await comprimir(f);
+      const b64 = await new Promise((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => res(String(fr.result).split(",")[1]);
+        fr.onerror = rej;
+        fr.readAsDataURL(blob);
+      });
+      const r = await rpc("foto", {padre:cambioId, b64, w, h});
+      if(r) ok++;
+    } catch(err) {
+      toast("No se ha podido subir una foto. Comprueba la conexión.", true);
+    }
+  }
+  const b2 = document.querySelector(`[data-upl="${cambioId}"]`);
+  if(b2) b2.classList.remove("busy");
+  if(ok) toast(ok === 1 ? "Foto subida para todo el elenco." : `${ok} fotos subidas para todo el elenco.`);
+}
 
 // ---------- Arranque ----------
-async function loadData(){
-  try {
-    const r = await fetch(`datos.json?t=${Date.now()}`, {cache:"no-store"});
-    if(!r.ok) throw new Error(r.status);
-    data = await r.json();
-    render();
-  } catch(e) {
-    $("main").innerHTML = `<p class="err">No se ha podido cargar el guion. Comprueba la conexión y recarga la página.</p>`;
-    return;
-  }
-  const h = location.hash.slice(1);
-  if(h && h !== "editar" && $(h)) $(h).scrollIntoView();
-}
+try {
+  const cached = JSON.parse(store.get(CACHE_KEY) || "null");
+  if(cached){ index(cached); render(); }
+} catch(e) {}
 
-// El botón de editar solo se ve con #editar en el enlace o con la llave ya guardada
-$("editBtn").hidden = !(location.hash === "#editar" || store.get(TOKEN_KEY));
-loadData().then(() => { if(location.hash === "#editar") startEdit(); });
+if(API){
+  setInterval(poll, 20000);
+  window.addEventListener("online", load);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) poll(); });
+}
+load().then(() => {
+  const h = location.hash.slice(1);
+  if(h && $(h)) $(h).scrollIntoView();
+});
 </script>
 </body>
 </html>

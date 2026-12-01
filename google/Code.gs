@@ -1,0 +1,1010 @@
+/**
+ * Tramoya · Bernarda Alba — almacén compartido de la app.
+ * Solo tiene permiso sobre los archivos que crea ella misma (drive.file): una carpeta
+ * «Tramoya · app» con el guion (datos-app.json) y las fotos. No ve nada más de tu Drive.
+ * Cualquiera con el enlace puede leer; para cambiar algo hace falta la clave del elenco.
+ *
+ * Instalación (una sola vez):
+ *   1. Ejecuta «instalar».
+ *   2. Escribe la clave del elenco en CLAVE_NUEVA, ejecuta «fijarClave» y vuelve a dejar CLAVE_NUEVA vacía.
+ *   3. Implementar > Nueva implementación > Aplicación web.
+ */
+
+const CLAVE_NUEVA = ''; // escribe aquí la clave solo para ejecutar fijarClave, y bórrala después
+
+const TIPOS = ['meta', 'orden', 'ficha', 'bloque', 'tarea', 'lanz', 'cambio', 'foto'];
+const DRIVE = 'https://www.googleapis.com/drive/v3/files';
+const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
+
+function props() { return PropertiesService.getScriptProperties(); }
+function hash(s) {
+  return Utilities.base64Encode(Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256, 'tramoya:' + s, Utilities.Charset.UTF_8));
+}
+function out(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+function limpio(o) {
+  const r = {};
+  Object.keys(o || {}).forEach(k => {
+    const v = o[k];
+    if (v === null || v === undefined || v === '' || (typeof v === 'string' && !v.trim())) return;
+    r[k] = typeof v === 'string' ? v.trim() : v;
+  });
+  return r;
+}
+
+// ---------- Drive (solo archivos de la app) ----------
+function drive(method, url, opts) {
+  const r = UrlFetchApp.fetch(url, Object.assign({
+    method: method,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+    muteHttpExceptions: true,
+  }, opts || {}));
+  if (r.getResponseCode() >= 300) throw new Error('Drive ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));
+  return r;
+}
+function subirArchivo(meta, bytes, mime) {
+  const b = 'tramoya' + Date.now();
+  const cabeza = Utilities.newBlob('--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' +
+    JSON.stringify(meta) + '\r\n--' + b + '\r\nContent-Type: ' + mime + '\r\n\r\n').getBytes();
+  const pie = Utilities.newBlob('\r\n--' + b + '--').getBytes();
+  const r = drive('post', UPLOAD + '?uploadType=multipart&fields=id', {
+    contentType: 'multipart/related; boundary=' + b,
+    payload: cabeza.concat(bytes, pie),
+  });
+  return JSON.parse(r.getContentText()).id;
+}
+
+// ---------- Instalación ----------
+function instalar() {
+  // Si al autorizar se desmarcó algún permiso, Google vuelve a pedirlo aquí
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  const p = props();
+  if (p.getProperty('DATA_ID')) throw new Error('Ya está instalado.');
+  const carpeta = JSON.parse(drive('post', DRIVE + '?fields=id', {
+    contentType: 'application/json',
+    payload: JSON.stringify({ name: 'Tramoya · app', mimeType: 'application/vnd.google-apps.folder' }),
+  }).getContentText()).id;
+  const datos = { v: 1, nodos: CARGA_INICIAL };
+  const dataId = subirArchivo({ name: 'datos-app.json', parents: [carpeta], mimeType: 'application/json' },
+    Utilities.newBlob(JSON.stringify(datos), 'application/json').getBytes(), 'application/json');
+  p.setProperties({ FOLDER_ID: carpeta, DATA_ID: dataId, VERSION: '1' });
+  Logger.log('Instalado. Carpeta «Tramoya · app» creada en tu Drive.');
+}
+
+function fijarClave() {
+  if (!CLAVE_NUEVA) throw new Error('Escribe la clave en CLAVE_NUEVA (arriba del todo) y vuelve a ejecutar.');
+  props().setProperty('CLAVE_HASH', hash(CLAVE_NUEVA));
+  Logger.log('Clave guardada. Ahora deja CLAVE_NUEVA vacía otra vez y guarda el proyecto.');
+}
+
+// ---------- Lectura ----------
+function version() { return Number(props().getProperty('VERSION') || 1); }
+function leer() {
+  const cache = CacheService.getScriptCache();
+  const k = 'datos-' + version();
+  const c = cache.get(k);
+  if (c) return JSON.parse(c);
+  const txt = drive('get', DRIVE + '/' + props().getProperty('DATA_ID') + '?alt=media').getContentText();
+  try { cache.put(k, txt, 21600); } catch (e) {}
+  return JSON.parse(txt);
+}
+function guardar(d) {
+  d.v = version() + 1;
+  const txt = JSON.stringify(d);
+  drive('patch', UPLOAD + '/' + props().getProperty('DATA_ID') + '?uploadType=media', {
+    contentType: 'application/json', payload: txt,
+  });
+  props().setProperty('VERSION', String(d.v));
+  try { CacheService.getScriptCache().put('datos-' + d.v, txt, 21600); } catch (e) {}
+  return d;
+}
+
+function doGet(e) {
+  const accion = (e && e.parameter && e.parameter.accion) || 'leer';
+  if (accion === 'version') return out({ ok: true, v: version() });
+  const d = leer();
+  return out({ ok: true, v: version(), nodos: d.nodos });
+}
+
+// ---------- Escritura (con clave) ----------
+function doPost(e) {
+  let b;
+  try { b = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'formato' }); }
+  const guardada = props().getProperty('CLAVE_HASH');
+  const valida = !!guardada && !!b.clave && hash(String(b.clave)) === guardada;
+  if (b.accion === 'comprobar') return out({ ok: true, valida: valida });
+  if (!valida) return out({ ok: false, error: 'clave' });
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    let id = null;
+    if (b.accion === 'crear') id = crear(d, b.padre, b.tipo, b.datos, b.pos);
+    else if (b.accion === 'editar') editar(d, b.id, b.cambios);
+    else if (b.accion === 'borrar') borrar(d, b.id);
+    else if (b.accion === 'intercambiar') intercambiar(d, b.a, b.b);
+    else if (b.accion === 'foto') id = foto(d, b);
+    else return out({ ok: false, error: 'accion' });
+    const g = guardar(d);
+    return out({ ok: true, v: g.v, id: id, nodos: g.nodos });
+  } catch (err) {
+    return out({ ok: false, error: String(err && err.message || err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function crear(d, padre, tipo, datos, pos) {
+  if (TIPOS.indexOf(tipo) < 0) throw new Error('Tipo desconocido');
+  if (padre && !d.nodos.some(n => n.id === padre)) throw new Error('Ya no existe donde querías añadirlo');
+  if (pos === undefined || pos === null) {
+    pos = d.nodos.filter(n => (n.padre || null) === (padre || null) && n.tipo === tipo)
+      .reduce((m, n) => Math.max(m, n.pos), 0) + 1;
+  }
+  const id = Utilities.getUuid();
+  d.nodos.push({ id: id, padre: padre || null, tipo: tipo, pos: pos, datos: limpio(datos) });
+  return id;
+}
+
+function editar(d, id, cambios) {
+  const n = d.nodos.find(x => x.id === id);
+  if (!n) throw new Error('Ya no existe');
+  n.datos = limpio(Object.assign({}, n.datos, cambios || {}));
+}
+
+function borrar(d, id) {
+  const quitar = new Set([id]);
+  let crece = true;
+  while (crece) {
+    crece = false;
+    d.nodos.forEach(n => { if (n.padre && quitar.has(n.padre) && !quitar.has(n.id)) { quitar.add(n.id); crece = true; } });
+  }
+  d.nodos.filter(n => quitar.has(n.id) && n.tipo === 'foto' && n.datos.file).forEach(n => {
+    try {
+      drive('patch', DRIVE + '/' + n.datos.file, { contentType: 'application/json', payload: JSON.stringify({ trashed: true }) });
+    } catch (e) {}
+  });
+  d.nodos = d.nodos.filter(n => !quitar.has(n.id));
+}
+
+function intercambiar(d, a, b) {
+  const na = d.nodos.find(x => x.id === a), nb = d.nodos.find(x => x.id === b);
+  if (!na || !nb) throw new Error('Ya no existe');
+  const p = na.pos; na.pos = nb.pos; nb.pos = p;
+}
+
+function foto(d, b) {
+  const cambio = d.nodos.find(x => x.id === b.padre);
+  if (!cambio || cambio.tipo !== 'cambio') throw new Error('Ese cambio ya no existe');
+  const bytes = Utilities.base64Decode(b.b64);
+  if (bytes.length > 8 * 1024 * 1024) throw new Error('Foto demasiado grande');
+  const nombre = (cambio.datos.title || 'cambio') + ' · ' +
+    Utilities.formatDate(new Date(), 'Europe/Madrid', 'yyyy-MM-dd HH.mm.ss') + '.jpg';
+  const fileId = subirArchivo({ name: nombre, parents: [props().getProperty('FOLDER_ID')], mimeType: 'image/jpeg' }, bytes, 'image/jpeg');
+  // Solo esta foto se puede ver con su enlace; el resto de tu Drive no se toca
+  drive('post', DRIVE + '/' + fileId + '/permissions', {
+    contentType: 'application/json', payload: JSON.stringify({ role: 'reader', type: 'anyone' }),
+  });
+  return crear(d, b.padre, 'foto', { file: fileId, w: b.w, h: b.h });
+}
+
+// ---------- Carga inicial del guion ----------
+const CARGA_INICIAL = [
+ {
+  "id": "6d658a3b-30ca-41ba-ab60-718b70ee6e98",
+  "padre": null,
+  "tipo": "meta",
+  "pos": 0,
+  "datos": {
+   "eyebrow": "Taller de Teatro · Valverde del Camino",
+   "lede": "Guion técnico de tramoya. Orden de función, música y montaje por actos, con las correcciones de la hoja de regiduría y de dirección. Marca las casillas mientras montas: se guardan solo en tu móvil.",
+   "nota": "* La hoja escribe «04» con doble prima para La tarara, a diferencia de los minutos del resto de cambios. Se mantiene esa lectura (segundos) sin convertirla a cuatro minutos. Los tiempos son los de la hoja, no tiempos de movimiento calculados."
+  }
+ },
+ {
+  "id": "1ef4a9bd-13cf-42a9-9f18-33852b160fc4",
+  "padre": null,
+  "tipo": "ficha",
+  "pos": 1,
+  "datos": {
+   "label": "Acto 1",
+   "title": "Duelo",
+   "time": "28 min",
+   "nav": "1 Duelo"
+  }
+ },
+ {
+  "id": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "padre": "1ef4a9bd-13cf-42a9-9f18-33852b160fc4",
+  "tipo": "bloque",
+  "pos": 1,
+  "datos": {
+   "h": "Montaje"
+  }
+ },
+ {
+  "id": "caec83f1-43d1-4c82-a23c-2f9f0a150d1e",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Colocar las 15 sillas blancas: 9 tras la tela negra y 6 apiladas en el centro, con una fácil de retirar."
+  }
+ },
+ {
+  "id": "41621fdb-e2e4-4d91-b799-56540122ffad",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Colocar las 3 plataformas."
+  }
+ },
+ {
+  "id": "67f13b1d-a18a-47cc-8d32-55edf4ebfd66",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 3,
+  "datos": {
+   "t": "Colocar el sombrero gris en el perchero y la chaqueta en el galán de noche."
+  }
+ },
+ {
+  "id": "2f1ac91f-c5b3-4dff-a6f1-d95c19fb177f",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 4,
+  "datos": {
+   "t": "Guardar las telas dentro del baúl. Colocar las botas delante del baúl."
+  }
+ },
+ {
+  "id": "88efdf63-270a-42e5-88c6-ff09cff21400",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 5,
+  "datos": {
+   "t": "Dejar los encajes en el lateral."
+  }
+ },
+ {
+  "id": "2054e675-785b-45a5-b426-00b3637c680a",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 6,
+  "datos": {
+   "t": "Cubo y avíos limpieza criada"
+  }
+ },
+ {
+  "id": "147dc21a-8ece-4107-8cef-bf82424a0f2c",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 7,
+  "datos": {
+   "t": "Bajo tercera silla empezando por la izquierda lleva canasto pequeño vacío"
+  }
+ },
+ {
+  "id": "de38e235-bd75-480f-a954-5453ae9c4f61",
+  "padre": "30462e28-b6c8-4cb2-af73-a09ca7235a04",
+  "tipo": "tarea",
+  "pos": 8,
+  "datos": {
+   "t": "Silla gris junto al baúl cejada"
+  }
+ },
+ {
+  "id": "3fef625d-515f-4ba5-9ad7-61f1804233b3",
+  "padre": "1ef4a9bd-13cf-42a9-9f18-33852b160fc4",
+  "tipo": "bloque",
+  "pos": 2,
+  "datos": {
+   "h": "Referencias de escena",
+   "escena": "Abanicos; maltrato a Angustias; «Suave dulzarrona»; Bernarda / Poncia; Martirio / Amelia / Magdalena; entra Adela; María Josefa."
+  }
+ },
+ {
+  "id": "7c712c20-b7e8-4dc1-9192-16c47bb910ee",
+  "padre": "3fef625d-515f-4ba5-9ad7-61f1804233b3",
+  "tipo": "lanz",
+  "pos": 1,
+  "datos": {
+   "t": "Campanas"
+  }
+ },
+ {
+  "id": "32e05f64-3a3e-493a-bc8b-aacdab34a42d",
+  "padre": "3fef625d-515f-4ba5-9ad7-61f1804233b3",
+  "tipo": "lanz",
+  "pos": 2,
+  "datos": {
+   "t": "Golpes"
+  }
+ },
+ {
+  "id": "a218c9ef-4a51-49ba-b2e4-4702f544c60d",
+  "padre": "3fef625d-515f-4ba5-9ad7-61f1804233b3",
+  "tipo": "lanz",
+  "pos": 3,
+  "datos": {
+   "t": "Abaniqueo"
+  }
+ },
+ {
+  "id": "bb09d2f7-1d9f-45cf-9655-a8579b1d5fb7",
+  "padre": "3fef625d-515f-4ba5-9ad7-61f1804233b3",
+  "tipo": "lanz",
+  "pos": 4,
+  "datos": {
+   "t": "Se cae el cubo"
+  }
+ },
+ {
+  "id": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+  "padre": "1ef4a9bd-13cf-42a9-9f18-33852b160fc4",
+  "tipo": "cambio",
+  "pos": 100,
+  "datos": {
+   "kind": "Cambio de tramoya",
+   "title": "La tarara",
+   "time": "04 min",
+   "keep": "plataformas, tela negra y las 6 sillas del centro."
+  }
+ },
+ {
+  "id": "e54e169f-cc39-4e3a-b33f-8b5373ef71eb",
+  "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Retirar las 9 sillas de detrás de la tela negra. Cambiar 1 blanca del centro por la gris."
+  }
+ },
+ {
+  "id": "b6ea6a7d-484a-4aab-9078-52841614a3ba",
+  "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Retirar perchero con sombrero, galán con chaqueta, baúl con telas y botas."
+  }
+ },
+ {
+  "id": "b6bc4a38-dda2-4d69-8c0f-c97477b007c8",
+  "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+  "tipo": "tarea",
+  "pos": 3,
+  "datos": {
+   "t": "Dejar preparado el montaje del acto 2."
+  }
+ },
+ {
+  "id": "d2785d8a-3d2b-43cb-91c3-dc007726216b",
+  "padre": null,
+  "tipo": "ficha",
+  "pos": 2,
+  "datos": {
+   "label": "Acto 2",
+   "title": "Cosen",
+   "time": "15 min",
+   "nav": "2 Cosen"
+  }
+ },
+ {
+  "id": "c5230525-5b25-40ee-92ad-c1892ab30764",
+  "padre": "d2785d8a-3d2b-43cb-91c3-dc007726216b",
+  "tipo": "bloque",
+  "pos": 1,
+  "datos": {
+   "h": "Montaje al inicio del acto"
+  }
+ },
+ {
+  "id": "33e062b8-e9a5-4b24-a11b-cbc80c61c827",
+  "padre": "c5230525-5b25-40ee-92ad-c1892ab30764",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Permanecen las plataformas y la tela negra."
+  }
+ },
+ {
+  "id": "9599c1fa-0e1c-4860-852b-e1246ce2acba",
+  "padre": "c5230525-5b25-40ee-92ad-c1892ab30764",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Usar las sillas que quedan en el centro, cambiando 1 blanca por la gris: 5 blancas en semicírculo y la sexta gris alejada."
+  }
+ },
+ {
+  "id": "8ae17c70-b9e9-418e-afbe-d2816f70a34c",
+  "padre": "c5230525-5b25-40ee-92ad-c1892ab30764",
+  "tipo": "tarea",
+  "pos": 3,
+  "datos": {
+   "t": "Colocar la cesta con encajes en un lateral (hay que decidir cuál)."
+  }
+ },
+ {
+  "id": "a9a136c6-9220-4934-8ff1-aedc4df94580",
+  "padre": "c5230525-5b25-40ee-92ad-c1892ab30764",
+  "tipo": "tarea",
+  "pos": 4,
+  "datos": {
+   "t": "El lebrillo, la jarra y el taburete están en el escenario desde el principio del acto."
+  }
+ },
+ {
+  "id": "42d7496b-677c-4175-8b8f-96c50b8d430e",
+  "padre": "c5230525-5b25-40ee-92ad-c1892ab30764",
+  "tipo": "tarea",
+  "pos": 5,
+  "datos": {
+   "t": "Retirar todos los demás elementos del acto 1."
+  }
+ },
+ {
+  "id": "d512178e-921c-4d32-8964-b2b21be002aa",
+  "padre": "d2785d8a-3d2b-43cb-91c3-dc007726216b",
+  "tipo": "bloque",
+  "pos": 2,
+  "datos": {
+   "h": "Referencias de escena",
+   "music": "Anda jaleo",
+   "escena": "Todas; Poncia / Adela / Martirio."
+  }
+ },
+ {
+  "id": "14867148-bb87-41b1-bf75-69a0e882c558",
+  "padre": "d512178e-921c-4d32-8964-b2b21be002aa",
+  "tipo": "lanz",
+  "pos": 1,
+  "datos": {
+   "t": "Almirez"
+  }
+ },
+ {
+  "id": "87967930-e22d-473f-87b5-bcb125ea8024",
+  "padre": "d512178e-921c-4d32-8964-b2b21be002aa",
+  "tipo": "lanz",
+  "pos": 2,
+  "datos": {
+   "t": "Botella de anís"
+  }
+ },
+ {
+  "id": "a6d24bed-daa3-4ad0-88c2-8b74f8486af1",
+  "padre": "d512178e-921c-4d32-8964-b2b21be002aa",
+  "tipo": "lanz",
+  "pos": 3,
+  "datos": {
+   "t": "Pandereta"
+  }
+ },
+ {
+  "id": "031c594a-84ab-499d-af1e-f04d9d6c029b",
+  "padre": "d512178e-921c-4d32-8964-b2b21be002aa",
+  "tipo": "lanz",
+  "pos": 4,
+  "datos": {
+   "t": "Cascabeles"
+  }
+ },
+ {
+  "id": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+  "padre": "d2785d8a-3d2b-43cb-91c3-dc007726216b",
+  "tipo": "cambio",
+  "pos": 100,
+  "datos": {
+   "kind": "Telón y descanso",
+   "title": "Cambio de montaje",
+   "keep": "las pasarelas."
+  }
+ },
+ {
+  "id": "24e584a4-22e5-45fc-b3bb-17b63d8903e2",
+  "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Retirar las sillas del acto 2, cesta con encajes, lebrillo, jarra y taburete."
+  }
+ },
+ {
+  "id": "3acc4c43-7427-4440-aaa0-835050db20c9",
+  "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Retirar la tela negra y recoger almirez, botella de anís, pandereta y cascabeles."
+  }
+ },
+ {
+  "id": "ce1d90b9-9d6c-4d96-a407-e778346b3a07",
+  "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+  "tipo": "tarea",
+  "pos": 3,
+  "datos": {
+   "t": "Dejar únicamente el montaje común de los actos 3 y 4."
+  }
+ },
+ {
+  "id": "2683c3f2-47bc-42ff-bdce-0cdc250f82b7",
+  "padre": null,
+  "tipo": "ficha",
+  "pos": 3,
+  "datos": {
+   "label": "Actos 3 y 4 · mismo montaje",
+   "title": "Las rejas / El retrato",
+   "time": "4 + 14 min",
+   "nav": "3–4 Rejas / Retrato"
+  }
+ },
+ {
+  "id": "ceba7c89-cb7a-4f85-841e-0b82bdc87d68",
+  "padre": "2683c3f2-47bc-42ff-bdce-0cdc250f82b7",
+  "tipo": "bloque",
+  "pos": 1,
+  "datos": {
+   "h": "Montaje de ambos actos"
+  }
+ },
+ {
+  "id": "a8cc5bff-4c96-42f7-8cdb-5c51ce971aff",
+  "padre": "ceba7c89-cb7a-4f85-841e-0b82bdc87d68",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Permanecen las pasarelas."
+  }
+ },
+ {
+  "id": "812b575c-a126-4fbd-9852-8f4e00d5ba7f",
+  "padre": "ceba7c89-cb7a-4f85-841e-0b82bdc87d68",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Colocar las 2 rejas y las 2 camas."
+  }
+ },
+ {
+  "id": "81b41f43-b5d5-4bd4-a7b7-d421b397841d",
+  "padre": "ceba7c89-cb7a-4f85-841e-0b82bdc87d68",
+  "tipo": "tarea",
+  "pos": 3,
+  "datos": {
+   "t": "Colocar 2 sillas, una delante de cada reja, enfrentadas."
+  }
+ },
+ {
+  "id": "13364718-94b9-4add-861a-435281d402d8",
+  "padre": "ceba7c89-cb7a-4f85-841e-0b82bdc87d68",
+  "tipo": "tarea",
+  "pos": 4,
+  "datos": {
+   "t": "Tener los abanicos a mano para la escena 20 del texto."
+  }
+ },
+ {
+  "id": "c57b6731-299c-4048-80ac-eda87b4df59b",
+  "padre": "ceba7c89-cb7a-4f85-841e-0b82bdc87d68",
+  "tipo": "tarea",
+  "pos": 5,
+  "datos": {
+   "t": "Retirar todos los demás elementos del espacio de juego."
+  }
+ },
+ {
+  "id": "174444c0-1c90-42a5-8b3f-ce405022d6b1",
+  "padre": "2683c3f2-47bc-42ff-bdce-0cdc250f82b7",
+  "tipo": "bloque",
+  "pos": 2,
+  "datos": {
+   "h": "Acto 3 · Las rejas · 4 min",
+   "music": "Herida de amor"
+  }
+ },
+ {
+  "id": "fd733a19-461c-4f5e-889d-2869686881d2",
+  "padre": "2683c3f2-47bc-42ff-bdce-0cdc250f82b7",
+  "tipo": "bloque",
+  "pos": 3,
+  "datos": {
+   "h": "Acto 4 · El retrato · 14 min",
+   "escena": "Martirio / Amelia; entra Bernarda; los velos; maltrato a Martirio; Bernarda / Poncia; cotilleo."
+  }
+ },
+ {
+  "id": "0e0e6288-e743-4963-b964-3ad64d542429",
+  "padre": "2683c3f2-47bc-42ff-bdce-0cdc250f82b7",
+  "tipo": "cambio",
+  "pos": 100,
+  "datos": {
+   "kind": "Cambio de tramoya",
+   "title": "Nana del caballo grande (El lagarto)",
+   "time": "4 min"
+  }
+ },
+ {
+  "id": "7c7b4461-3d57-4ff7-9d1d-6009583f63ba",
+  "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Retirar las 2 rejas y las 2 camas. Recoger los abanicos."
+  }
+ },
+ {
+  "id": "4dedbcba-4c41-49b5-96e4-3a8258b076d8",
+  "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Montar la cena con la mesa, su ajuar, el ventanal y las sillas."
+  }
+ },
+ {
+  "id": "f461f711-50ae-45ad-9739-9ada58577bb3",
+  "padre": null,
+  "tipo": "ficha",
+  "pos": 4,
+  "datos": {
+   "label": "Acto 5",
+   "title": "Cena",
+   "time": "11 min",
+   "nav": "5 Cena"
+  }
+ },
+ {
+  "id": "cabfc4e3-cc9c-45d5-8e22-686b3a731194",
+  "padre": "f461f711-50ae-45ad-9739-9ada58577bb3",
+  "tipo": "bloque",
+  "pos": 1,
+  "datos": {
+   "h": "Montaje",
+   "count": "Recuento: 6 sillas de la mesa + 1 silla gris extra = 7 sillas"
+  }
+ },
+ {
+  "id": "f4939c89-53e1-440a-8d8e-06b493190a1d",
+  "padre": "cabfc4e3-cc9c-45d5-8e22-686b3a731194",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Colocar la mesa con todo su ajuar, según las notas de montaje."
+  }
+ },
+ {
+  "id": "e11f440c-c12f-4e1f-8743-274a64eef46b",
+  "padre": "cabfc4e3-cc9c-45d5-8e22-686b3a731194",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Colocar el ventanal indicado en la hoja."
+  }
+ },
+ {
+  "id": "85427753-9230-45e6-acb3-be402c1aaa83",
+  "padre": "cabfc4e3-cc9c-45d5-8e22-686b3a731194",
+  "tipo": "tarea",
+  "pos": 3,
+  "datos": {
+   "t": "Colocar 6 sillas en la mesa: 4 enfrente y 2 que presiden."
+  }
+ },
+ {
+  "id": "b1c0181d-e325-4f15-93f7-cd261e19d9c1",
+  "padre": "cabfc4e3-cc9c-45d5-8e22-686b3a731194",
+  "tipo": "tarea",
+  "pos": 4,
+  "datos": {
+   "t": "Añadir la silla gris extra: mirando de frente el escenario, a la derecha y un poco más cerca del público que la mesa."
+  }
+ },
+ {
+  "id": "a9d14212-19f3-4768-bbbc-92eef2f0d145",
+  "padre": "cabfc4e3-cc9c-45d5-8e22-686b3a731194",
+  "tipo": "tarea",
+  "pos": 5,
+  "datos": {
+   "t": "Bernarda se sienta en la mesa, no en la silla gris. Su sitio es el segundo por la derecha, mirando de frente al público"
+  }
+ },
+ {
+  "id": "fff242d7-62a8-4602-bae8-683aac9fcd3c",
+  "padre": "cabfc4e3-cc9c-45d5-8e22-686b3a731194",
+  "tipo": "tarea",
+  "pos": 6,
+  "datos": {
+   "t": "La mesa está servida. Están en los postres ya"
+  }
+ },
+ {
+  "id": "3fec0f1d-a92e-41cb-bb04-be4056f66e99",
+  "padre": "f461f711-50ae-45ad-9739-9ada58577bb3",
+  "tipo": "bloque",
+  "pos": 2,
+  "datos": {
+   "h": "Referencias de escena",
+   "escena": "«Estética Leonardo da Vinci»; Poncia / Criada."
+  }
+ },
+ {
+  "id": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+  "padre": "f461f711-50ae-45ad-9739-9ada58577bb3",
+  "tipo": "cambio",
+  "pos": 100,
+  "datos": {
+   "kind": "Cambio de tramoya",
+   "title": "Romance de la luna luna",
+   "time": "4 min"
+  }
+ },
+ {
+  "id": "db3b4881-b42c-4f99-b003-0b2c23ebb180",
+  "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Recoger todo el ajuar de la mesa."
+  }
+ },
+ {
+  "id": "3d9ddfc6-e6a1-482c-bc3e-bd821bc00285",
+  "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Retirar las 6 sillas de la mesa y la silla gris extra."
+  }
+ },
+ {
+  "id": "c566b77e-d56e-4672-8592-bf6ccdc5e6bb",
+  "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+  "tipo": "tarea",
+  "pos": 3,
+  "datos": {
+   "t": "Retirar la mesa y el ventanal."
+  }
+ },
+ {
+  "id": "fff0933c-e7d9-4aa6-a6c7-01b27a5730dd",
+  "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+  "tipo": "tarea",
+  "pos": 4,
+  "datos": {
+   "t": "Retirar cualquier otro elemento de atrezzo."
+  }
+ },
+ {
+  "id": "3965aaa4-be69-4126-b67f-36b22a1cce15",
+  "padre": null,
+  "tipo": "ficha",
+  "pos": 5,
+  "datos": {
+   "label": "Actos 6, 7 y 8",
+   "title": "Disparo, coreografía y saludo",
+   "time": "15 + 5 min",
+   "nav": "6–8 Final"
+  }
+ },
+ {
+  "id": "dc1a49db-e61d-40f6-9033-99dfffaaa4fb",
+  "padre": "3965aaa4-be69-4126-b67f-36b22a1cce15",
+  "tipo": "bloque",
+  "pos": 1,
+  "datos": {
+   "h": "Acto 6 · Disparo · 15 min",
+   "text": "Montaje: sin atrezzo y sin banco.",
+   "escena": "María Josefa; Martirio / Adela."
+  }
+ },
+ {
+  "id": "d1ba8814-62c8-40e5-871f-b8cba5c1470f",
+  "padre": "dc1a49db-e61d-40f6-9033-99dfffaaa4fb",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Escopeta preparada para Bernarda"
+  }
+ },
+ {
+  "id": "9efaebeb-dffe-4287-b906-f9ed918adf33",
+  "padre": "dc1a49db-e61d-40f6-9033-99dfffaaa4fb",
+  "tipo": "lanz",
+  "pos": 1,
+  "datos": {
+   "t": "Disparo"
+  }
+ },
+ {
+  "id": "c771b84a-28b4-4fdf-a21e-b5f373daf2ba",
+  "padre": "3965aaa4-be69-4126-b67f-36b22a1cce15",
+  "tipo": "bloque",
+  "pos": 2,
+  "datos": {
+   "h": "Acto 7 · Coreografía · 5 min",
+   "music": "Verde que te quiero verde"
+  }
+ },
+ {
+  "id": "abe85029-9fa0-4407-9997-892664754c53",
+  "padre": "c771b84a-28b4-4fdf-a21e-b5f373daf2ba",
+  "tipo": "tarea",
+  "pos": 1,
+  "datos": {
+   "t": "Colocar el caballo para este acto."
+  }
+ },
+ {
+  "id": "c40d1042-71d7-49a4-8103-dced0cf4a732",
+  "padre": "c771b84a-28b4-4fdf-a21e-b5f373daf2ba",
+  "tipo": "tarea",
+  "pos": 2,
+  "datos": {
+   "t": "Retirar el caballo al finalizar el acto."
+  }
+ },
+ {
+  "id": "584f45f1-381d-462d-b008-bc745329ad0b",
+  "padre": "3965aaa4-be69-4126-b67f-36b22a1cce15",
+  "tipo": "bloque",
+  "pos": 3,
+  "datos": {
+   "h": "Acto 8 · Telón y saludo",
+   "text": "Montaje: no hay atrezzo.",
+   "music": "La leyenda del viento"
+  }
+ },
+ {
+  "id": "cbadd6e2-d5f1-4e2b-87f8-a443fa602eab",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 1,
+  "datos": {
+   "tag": "1º",
+   "what": "Duelo",
+   "time": "28 min",
+   "to": "1ef4a9bd-13cf-42a9-9f18-33852b160fc4"
+  }
+ },
+ {
+  "id": "f32bd5d5-1d39-451e-aebf-3ae325292be0",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 2,
+  "datos": {
+   "tag": "Tramoya",
+   "what": "La tarara",
+   "time": "04 min",
+   "to": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+   "chg": true
+  }
+ },
+ {
+  "id": "961173a8-1bde-435b-a9a9-ed160e222491",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 3,
+  "datos": {
+   "tag": "2º",
+   "what": "Cosen · Anda jaleo",
+   "time": "15 min",
+   "to": "d2785d8a-3d2b-43cb-91c3-dc007726216b"
+  }
+ },
+ {
+  "id": "5988219b-2a6e-4378-9288-1c40892d3c82",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 4,
+  "datos": {
+   "tag": "Descanso",
+   "what": "Telón y descanso",
+   "to": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+   "chg": true
+  }
+ },
+ {
+  "id": "06a3ae98-3589-4532-af9b-9203bae7a430",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 5,
+  "datos": {
+   "tag": "3º",
+   "what": "Las rejas · Herida de amor",
+   "time": "4 min",
+   "to": "2683c3f2-47bc-42ff-bdce-0cdc250f82b7"
+  }
+ },
+ {
+  "id": "57d6b7b9-5395-4b67-8b04-ad4a61530a16",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 6,
+  "datos": {
+   "tag": "4º",
+   "what": "El retrato",
+   "time": "14 min",
+   "to": "2683c3f2-47bc-42ff-bdce-0cdc250f82b7"
+  }
+ },
+ {
+  "id": "a04bf5d3-d1ee-4da8-a114-9d47c8590895",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 7,
+  "datos": {
+   "tag": "Tramoya",
+   "what": "Nana del caballo grande (El lagarto)",
+   "time": "4 min",
+   "to": "0e0e6288-e743-4963-b964-3ad64d542429",
+   "chg": true
+  }
+ },
+ {
+  "id": "d83c765e-36c2-4d35-a40c-33e5b676e99c",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 8,
+  "datos": {
+   "tag": "5º",
+   "what": "Cena",
+   "time": "11 min",
+   "to": "f461f711-50ae-45ad-9739-9ada58577bb3"
+  }
+ },
+ {
+  "id": "6cbdad54-bea0-49eb-8fca-cde3178cedbf",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 9,
+  "datos": {
+   "tag": "Tramoya",
+   "what": "Romance de la luna luna",
+   "time": "4 min",
+   "to": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+   "chg": true
+  }
+ },
+ {
+  "id": "8e6500ef-54e3-40f5-847a-f548befe0193",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 10,
+  "datos": {
+   "tag": "6º",
+   "what": "Disparo",
+   "time": "15 min",
+   "to": "3965aaa4-be69-4126-b67f-36b22a1cce15"
+  }
+ },
+ {
+  "id": "8cbfafec-75fc-44bc-9724-724da3e71c57",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 11,
+  "datos": {
+   "tag": "7º",
+   "what": "Coreografía · Verde que te quiero verde",
+   "time": "5 min",
+   "to": "3965aaa4-be69-4126-b67f-36b22a1cce15"
+  }
+ },
+ {
+  "id": "b870c955-7190-44bb-813c-c97eb33a6c2d",
+  "padre": null,
+  "tipo": "orden",
+  "pos": 12,
+  "datos": {
+   "tag": "8º",
+   "what": "Telón y saludo · La leyenda del viento",
+   "to": "3965aaa4-be69-4126-b67f-36b22a1cce15"
+  }
+ }
+];
