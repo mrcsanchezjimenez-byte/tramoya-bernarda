@@ -99,10 +99,6 @@ ul.check input:checked + span{color:var(--muted);text-decoration:line-through;te
 .refs{display:grid;gap:8px;font-size:15px;margin-top:6px}
 .refs p{margin:0}
 .refs .k{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px}
-.chips{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
-.chip{font:500 13px/1 var(--f-mono);padding:7px 10px;border-radius:4px;background:var(--fg);color:var(--bg);border:0}
-.chip:hover{opacity:.85}
-.chip.add{background:transparent;color:var(--muted);border:1px dashed var(--line)}
 .music{font-family:var(--f-display);font-style:italic;font-size:18px}
 .ptext{margin:0 0 6px}
 
@@ -338,19 +334,18 @@ function tasks(parentId){
 }
 
 function blockView(b){
-  const d = D(b), lanz = childrenOf(b.id, "lanz");
+  const d = D(b);
   let h = `<div class="block"><div class="bh"><h4>${esc(d.h || "Bloque")}</h4>${moreBtn(b.id, "Editar bloque")}</div>`;
   if(d.text) h += `<p class="ptext">${esc(d.text)}</p>`;
   h += tasks(b.id);
   if(d.count) h += `<div class="count">${esc(d.count)}</div>`;
-  if(d.music || d.escena || lanz.length){
+  if(d.music || d.escena){
     h += `<div class="refs">`;
     if(d.music) h += `<p><span class="k">Música</span><span class="music">${esc(d.music)}</span></p>`;
     if(d.escena) h += `<p><span class="k">Escena</span>${esc(d.escena)}</p>`;
-    if(lanz.length) h += `<p><span class="k">Lanzamientos</span><span class="chips">${lanz.map(l => `<button type="button" class="chip" data-edit="${l.id}" aria-label="Editar lanzamiento ${esc(D(l).t)}">${esc(D(l).t)}</button>`).join("")}</span></p>`;
     h += `</div>`;
   }
-  h += `<div class="adds">${addBtn(b.id, "tarea", "Tarea")}${addBtn(b.id, "lanz", "Lanzamiento")}</div>`;
+  h += `<div class="adds">${addBtn(b.id, "tarea", "Tarea")}</div>`;
   return h + `</div>`;
 }
 
@@ -502,17 +497,15 @@ const FIELDS = {
   bloque: [["h","Título del bloque"],["text","Nota","area"],["music","Música"],["escena","Referencias de escena","area"],["count","Recuento"]],
   cambio: [["kind","Tipo (Cambio de tramoya, Telón y descanso…)"],["title","Título o música del cambio"],["time","Tiempo"],["keep","Se queda","area"]],
   tarea:  [["t","Tarea","area"]],
-  lanz:   [["t","Lanzamiento"]],
 };
-const NOMBRE = {meta:"portada", orden:"fila", ficha:"ficha de acto", bloque:"bloque", cambio:"cambio de tramoya", tarea:"tarea", lanz:"lanzamiento"};
+const NOMBRE = {meta:"portada", orden:"fila", ficha:"ficha de acto", bloque:"bloque", cambio:"cambio de tramoya", tarea:"tarea"};
 const NUEVO = {ficha:{label:"Acto", title:""}, bloque:{h:"Montaje"}, cambio:{kind:"Cambio de tramoya"}};
 
 function describe(n){
   const d = D(n);
   switch(n.tipo){
     case "tarea": return `la tarea «${d.t}»`;
-    case "lanz": return `el lanzamiento «${d.t}»`;
-    case "bloque": return `el bloque «${d.h || "sin título"}» con todas sus tareas y lanzamientos`;
+    case "bloque": return `el bloque «${d.h || "sin título"}» con todas sus tareas`;
     case "ficha": return `la ficha «${d.title || "sin título"}» con todos sus bloques, cambios y fotos`;
     case "cambio": return `el cambio «${d.title || d.kind || "sin título"}» con sus tareas y fotos`;
     case "orden": return `la fila «${d.what || d.tag}» del orden de función`;
@@ -583,7 +576,7 @@ function readSheet(){
 $("sheetForm").addEventListener("submit", async e => {
   e.preventDefault();
   const ctx = sheetCtx, datos = readSheet();
-  if((ctx.tipo === "tarea" || ctx.tipo === "lanz") && !datos.t){
+  if(ctx.tipo === "tarea" && !datos.t){
     $("sheetErr").textContent = "Escribe algo antes de guardar."; $("sheetErr").hidden = false; return;
   }
   $("sheetSave").disabled = true;

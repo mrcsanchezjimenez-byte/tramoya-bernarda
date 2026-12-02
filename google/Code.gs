@@ -1008,3 +1008,29 @@ const CARGA_INICIAL = [
   }
  }
 ];
+
+// ---------- Mantenimiento (se ejecuta a mano desde el editor) ----------
+// 2026-12-02: los lanzamientos no corresponden a tramoya y se quitan todos;
+// la canción final (telón y saludo) pasa a ser «La tarara».
+function ajustes20261202() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    const antes = d.nodos.length;
+    d.nodos = d.nodos.filter(n => n.tipo !== 'lanz');
+    let canciones = 0;
+    d.nodos.forEach(n => {
+      ['what', 'music'].forEach(k => {
+        if (typeof n.datos[k] === 'string' && n.datos[k].indexOf('La leyenda del viento') >= 0) {
+          n.datos[k] = n.datos[k].replace('La leyenda del viento', 'La tarara');
+          canciones++;
+        }
+      });
+    });
+    guardar(d);
+    Logger.log('Lanzamientos quitados: ' + (antes - d.nodos.length) + ' · Textos cambiados a «La tarara»: ' + canciones);
+  } finally {
+    lock.releaseLock();
+  }
+}
