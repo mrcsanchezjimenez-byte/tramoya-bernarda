@@ -1147,3 +1147,119 @@ function reparto20261206() {
     lock.releaseLock();
   }
 }
+
+
+// 2026-12-06 (b): equipos definitivos. Derecha: Marcos, Javier y Luisa. Izquierda: Elena, Rocío y Cristina.
+// Javier entra en el acto 3 (confirmado). Sustituye el contenido del apartado Reparto.
+const REPARTO_20261206B = [
+  ['Equipos', '', [
+    'Lado derecho: Marcos, Javier y Luisa',
+    'Lado izquierdo: Elena, Rocío y Cristina',
+    'Derecha e izquierda, vistas desde el público. Lo que esté más pegado a un lado sale por ese lado',
+    'Javier (Pepe el Romano) entra en el acto 3: no está en el cambio del acto 2 al 3 ni en el Romance de la luna luna. Elena tampoco está en el Romance',
+  ]],
+  ['Montaje previo · antes de empezar · los 6', '', [
+    'Todos: las 3 plataformas y las 6 sillas desordenadas del centro',
+    'Lado derecho: las 4 sillas del fondo de la derecha y la central',
+    'Lado izquierdo: las 4 sillas del fondo de la izquierda, el baúl con las telas, el galán con la chaqueta, el perchero con el sombrero, las botas, la silla gris junto al baúl, y el cubo y los avíos de la criada',
+  ]],
+  ['La tarara · del acto 1 al 2 · 4 min · los 6', 'Las 9 sillas del fondo se quedan: salen en el cambio siguiente.', [
+    'Marcos: lebrillo, jarra y taburete al escenario',
+    'Luisa: semicírculo con Rocío con 5 de las 6 sillas del centro; la sexta, un poco retirada en la esquina derecha',
+    'Luisa: cesta pequeña con encajes al lateral derecho',
+    'Javier: fuera el cubo y los avíos de la criada',
+    'Rocío: saca las 2 cestas del baúl (sábanas, costurero y abanicos) y las deja delante de las sillas; después, semicírculo con Luisa',
+    'Elena y Cristina: fuera el baúl, en cuanto Rocío saque las cestas',
+    'Elena: fuera la silla gris y las botas',
+    'Cristina: fuera el galán con la chaqueta y el perchero con el sombrero',
+  ]],
+  ['Del acto 2 al 3 · sin Javier', 'Sin telón y con el público en la sala: todo con calma y en silencio.', [
+    'Marcos: fuera las 4 sillas del fondo de la derecha y la central',
+    'Luisa: fuera las sillas del semicírculo de la derecha y la de la esquina; deja una para ponerla delante de la reja derecha',
+    'Marcos y Luisa: fuera el lebrillo, la jarra, el taburete y la cesta de encajes',
+    'Marcos y Luisa: montan la reja y la cama derechas, con su silla delante de la reja',
+    'Elena: fuera las 4 sillas del fondo de la izquierda',
+    'Rocío y Cristina: fuera las sillas del semicírculo de la izquierda y las 2 cestas; dejan una silla para la reja izquierda',
+    'Elena, Rocío y Cristina: montan la reja y la cama izquierdas, con su silla enfrentada a la de la derecha',
+    'Rocío: abanicos a mano en el lateral para la escena 20',
+  ]],
+  ['Durante el acto 4 · preparar entre bastidores', '', [
+    'Mesa de la cena ya montada con todo su ajuar, lista para entrar rodando',
+    'Silla de Bernarda con su alza, preparada',
+    'Piedra de la olla: encenderla justo antes del cambio',
+  ]],
+  ['Nana del caballo grande · del acto 4 al 5 · 4 min · los 6', '', [
+    'Marcos y Javier: fuera la reja y la cama derechas',
+    'Elena y Cristina: fuera la reja y la cama izquierdas',
+    'Elena y Cristina: desatornillan el cabecero de una cama para tenerlo listo antes del acto 5 (sale en el último acto). Con la música y sin herramientas eléctricas',
+    'Marcos y Javier: entran la mesa rodando, ya montada',
+    'Rocío: recoge los abanicos y mete el ventanal',
+    'Luisa: la silla que preside por la derecha, las 2 de la derecha de la fila de 4 y la silla gris (a la derecha, un poco más cerca del público que la mesa)',
+    'Rocío: la silla que preside por la izquierda y las 2 de la izquierda de la fila. La de Bernarda, con alza, es la segunda empezando por la izquierda (vista desde el público), sin contar la que preside',
+  ]],
+  ['Durante la cena · acto 5', '', [
+    'Cristina: ayuda a Elena a preparar el caballo',
+  ]],
+  ['Romance de la luna luna · del acto 5 al 6 · 4 min · sin Elena ni Javier', 'La mesa sale entera, rodando, con todo encima.', [
+    'Marcos y Luisa: fuera la mesa, rodando',
+    'Luisa: fuera las sillas de la derecha y la silla gris',
+    'Rocío: fuera las sillas de la izquierda, con la de Bernarda, y el ventanal',
+    'Rocío y Cristina: banco al centro, sin cabecero',
+    'Cristina: escopeta preparada para Bernarda',
+    'Rocío: comprueba la paja en el vestido de Adela y hace la seña del lado izquierdo',
+  ]],
+  ['Acto 7 · coreografía de movimientos', '', [
+    'Marcos y Cristina: colocan el caballo y lo retiran al terminar el acto, si no lo lleva Elena',
+  ]],
+  ['La seña de «listos»', '', [
+    'Cada lado termina su lista y comprueba que no queda nada suyo en escena',
+    'Marcos en la derecha y Elena en la izquierda (Rocío en el Romance) encienden una linterna pequeña con luz azul hacia el suelo, mirando al otro lateral',
+    'Con los dos lados encendidos, quien da paso a las actrices les hace la señal (toque en el hombro o pulgar arriba). Nunca de palabra',
+    'Si un lado no ha encendido, nadie sale, aunque la música esté acabando',
+  ]],
+  ['Ruido', '', [
+    'Levantar siempre, nunca arrastrar. Sillas de una en una o de dos en dos, apoyando las cuatro patas a la vez',
+    'Mover solo mientras suena la música del cambio. Durante las escenas, entre cajas solo se prepara lo que está lejos del escenario',
+    'Calzado de suela blanda, ropa negra y nada que suene: llaves, pulseras, móvil en silencio y sin pantalla',
+    'Idea, sabiendo que vamos tarde: fieltros en las patas de sillas, banco, taburete y bases de las rejas. Si no da tiempo, lo suplimos levantando y apoyando con cuidado',
+  ]],
+  ['Ensayos de esta semana', '', [
+    'Martes 8: cambios a cámara lenta y cronometrados. Marcamos con cinta de carrocero dónde va cada cosa y confirmamos por qué lado sale',
+    'Miércoles 9: cambios a velocidad real con su música. Una persona escucha desde el patio de butacas y apunta cada ruido',
+    'Jueves 10: pasada completa como en la función, sin parar. Comprobamos que cada cambio cabe en su música y que la seña funciona en los dos lados',
+  ]],
+  ['Por confirmar el martes', '', [
+    'Por qué lado salen el baúl, el galán, el perchero, el cubo de la criada, la mesa y el ventanal (aquí van por el lado que parece más cercano)',
+  ]],
+];
+
+function reparto20261206b() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    const ficha = d.nodos.find(n => n.tipo === 'ficha' && n.datos.reparto);
+    if (!ficha) throw new Error('No existe el apartado Reparto.');
+    const quitar = new Set([ficha.id]);
+    let crece = true;
+    while (crece) {
+      crece = false;
+      d.nodos.forEach(n => { if (n.padre && quitar.has(n.padre) && !quitar.has(n.id)) { quitar.add(n.id); crece = true; } });
+    }
+    quitar.delete(ficha.id);
+    d.nodos = d.nodos.filter(n => !quitar.has(n.id));
+    const nuevo = (padre, tipo, pos, datos) => {
+      const id = Utilities.getUuid();
+      d.nodos.push({ id: id, padre: padre, tipo: tipo, pos: pos, datos: limpio(datos) });
+      return id;
+    };
+    REPARTO_20261206B.forEach(([h, text, lineas], i) => {
+      const b = nuevo(ficha.id, 'bloque', i + 1, { h: h, text: text });
+      lineas.forEach((t, j) => nuevo(b, 'tarea', j + 1, { t: t }));
+    });
+    guardar(d);
+    Logger.log('Reparto rehecho: ' + quitar.size + ' elementos antiguos fuera, ' + REPARTO_20261206B.length + ' apartados nuevos');
+  } finally {
+    lock.releaseLock();
+  }
+}
