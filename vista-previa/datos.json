@@ -24,142 +24,177 @@
    }
   },
   {
-   "id": "6022059a-c96c-4fad-b9fa-fda188eec254",
+   "id": "281b2607-fea7-47d8-97fa-4c14d24408c9",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
-    "t": "3 plataformas",
-    "lado": "queda"
+    "t": "Encajes preparados en el lateral derecho, fuera de escena",
+    "quien": "Luisa",
+    "mov": "listo"
    }
   },
   {
-   "id": "14b68c98-ee6e-4a86-9ff3-d39af12a2346",
+   "id": "e7797b6a-8c63-473f-b6eb-d18cf08ee2bb",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
-    "t": "9 sillas del fondo: 1 centrada y 4 a cada lado",
-    "lado": "queda"
+    "t": "Las 2 cestas (sábanas, costurero y abanicos) dentro del baúl",
+    "quien": "Rocío",
+    "mov": "listo"
    }
   },
   {
-   "id": "bace5f5e-c313-4a0c-8dc6-a59cf4c38c7f",
+   "id": "92e83c71-7ac9-46e5-b9ea-62384549a51b",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
-    "t": "6 sillas desordenadas en el centro; bajo la tercera empezando por la izquierda, el canasto pequeño vacío",
-    "lado": "queda"
+    "t": "Las 3 plataformas",
+    "quien": "Marcos,Javier,Luisa,Elena,Rocío,Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "c9701b2c-6eb3-4ed1-91d0-3c5c78c1a67e",
+   "id": "4463fa9b-da9b-45d3-8357-7a734db9261d",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
-    "t": "Baúl con las telas dentro, las botas delante y la silla gris junto al baúl",
-    "lado": "queda"
+    "t": "Las 6 sillas del centro, desordenadas; bajo la tercera empezando por la izquierda, el canasto pequeño vacío",
+    "quien": "Marcos,Javier,Luisa,Elena,Rocío,Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "d035b0ac-052b-413d-b988-76ced3ed3974",
+   "id": "30165657-53fe-40c2-94da-2aa79220f95c",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 5,
    "datos": {
-    "t": "Galán de noche con la chaqueta y perchero con el sombrero gris",
-    "lado": "queda"
+    "t": "Las 4 sillas del fondo de la derecha y la central",
+    "quien": "Marcos,Javier",
+    "mov": "entra"
    }
   },
   {
-   "id": "a0b3bc8c-e9ff-4616-becd-d2550f70cd34",
+   "id": "4e57ffde-7ff0-4668-a841-4405cabb791a",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 6,
    "datos": {
-    "t": "Cubo y avíos de limpieza de la criada",
-    "lado": "queda"
+    "t": "Las 4 sillas del fondo de la izquierda",
+    "quien": "Elena",
+    "mov": "entra"
    }
   },
   {
-   "id": "e94c9737-1777-407e-afb7-2816677593c4",
+   "id": "52de97d8-9ea6-41d7-80dd-754b06e4165c",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 7,
    "datos": {
-    "t": "Encajes preparados en el lateral derecho",
-    "lado": "queda"
+    "t": "Silla gris, junto al baúl",
+    "quien": "Elena",
+    "mov": "entra"
    }
   },
   {
-   "id": "4b0e6b12-7ea7-48d0-8785-16c01a403353",
+   "id": "f3ec2a78-af27-43cf-8c75-3fc3b75c8240",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 8,
    "datos": {
-    "t": "Las 3 plataformas y las 6 sillas del centro, con el canasto",
-    "lado": "todos"
+    "t": "Baúl, con las telas dentro y las botas delante",
+    "quien": "Rocío,Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "820dfee0-4ca5-4ee0-8fc1-06ef67fbc81a",
+   "id": "3243a2a1-df93-4693-9d6a-f17c1fde7f94",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 9,
    "datos": {
-    "t": "Las 4 sillas del fondo de la derecha y la central",
-    "quien": "Marcos,Javier",
-    "lado": "der"
+    "t": "Galán de noche con la chaqueta y perchero con el sombrero gris",
+    "quien": "Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "f31a3338-4c20-47a3-a3bf-70693e309627",
+   "id": "e1f56601-bfa5-4d2b-9120-b1be95129965",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 10,
    "datos": {
-    "t": "Encajes preparados en el lateral derecho",
-    "quien": "Luisa",
-    "lado": "der"
+    "t": "Cubo y avíos de limpieza de la criada",
+    "quien": "Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "79d2f5f5-4e7a-4b30-ba85-92d3517e0a42",
+   "id": "74b95cf1-647f-4008-9e80-2e6b1db26114",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 11,
    "datos": {
-    "t": "Las 4 sillas del fondo de la izquierda y la silla gris junto al baúl",
-    "quien": "Elena",
-    "lado": "izq"
+    "t": "3 plataformas",
+    "mov": "queda"
    }
   },
   {
-   "id": "404af4a5-7938-40d5-b6a1-fc562ad14a29",
+   "id": "d45d8e50-750d-4295-a101-fd489c65b99d",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 12,
    "datos": {
-    "t": "Baúl con las telas dentro y las botas delante",
-    "quien": "Rocío,Cristina",
-    "lado": "izq"
+    "t": "9 sillas del fondo: 1 centrada y 4 a cada lado",
+    "mov": "queda"
    }
   },
   {
-   "id": "187f7127-4213-4438-b761-325bf066e260",
+   "id": "aa09d192-c840-4642-b0dd-5d4aba2b9cbd",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 13,
    "datos": {
-    "t": "Galán con la chaqueta, perchero con el sombrero gris, y cubo y avíos de la criada",
-    "quien": "Cristina",
-    "lado": "izq"
+    "t": "6 sillas desordenadas en el centro, con el canasto",
+    "mov": "queda"
    }
   },
   {
-   "id": "6cc9225a-0942-4dc3-bb1b-021266584b0d",
+   "id": "459cbe1e-dc17-40f2-9cf7-35fc71ad2d8a",
+   "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
+   "tipo": "tarea",
+   "pos": 14,
+   "datos": {
+    "t": "Baúl con las botas delante y la silla gris al lado",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "382971b1-8926-48d2-a9e4-4e500026df29",
+   "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
+   "tipo": "tarea",
+   "pos": 15,
+   "datos": {
+    "t": "Galán con la chaqueta y perchero con el sombrero",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "574b6e0c-017e-454e-883e-48d03eaca29f",
+   "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
+   "tipo": "tarea",
+   "pos": 16,
+   "datos": {
+    "t": "Cubo de la criada",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "12ecd2c3-9118-4f30-8b9c-b77c8e7e6d53",
    "padre": null,
    "tipo": "ficha",
    "pos": 2,
@@ -185,133 +220,178 @@
    }
   },
   {
-   "id": "713bfb8a-c99e-4a9d-8242-2849fa7ea9ad",
+   "id": "6e57ffeb-3668-40dd-8a36-b7f96cbfec81",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
-    "t": "Siguen las 3 plataformas y las 9 sillas del fondo",
-    "lado": "queda"
+    "t": "Lebrillo, jarra y taburete en el lateral derecho",
+    "quien": "Marcos",
+    "mov": "listo"
    }
   },
   {
-   "id": "8880a0e7-eee1-4e08-9406-693eefddc86f",
+   "id": "efbb11b0-6ca4-41fb-b815-74c1d136a9e1",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
-    "t": "5 sillas en semicírculo y la sexta un poco retirada en la esquina derecha",
-    "lado": "queda"
+    "t": "Cesta pequeña con encajes a mano",
+    "quien": "Marcos",
+    "mov": "listo"
    }
   },
   {
-   "id": "898ea13a-baa3-4c25-99ef-61e03fa47a6b",
+   "id": "f2a46e37-6d57-41f4-8993-fd2aa2249251",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
-    "t": "Delante de las sillas, las 2 cestas (sábanas, costurero y abanicos)",
-    "lado": "queda"
+    "t": "Baúl, en cuanto Rocío saque las cestas",
+    "quien": "Elena,Cristina",
+    "mov": "sale"
    }
   },
   {
-   "id": "174b89bb-baf0-4385-90a1-0fb55fe3bc5d",
+   "id": "dd8b48f2-44fa-4800-aaef-7f5f03cd64d2",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
-    "t": "Lebrillo, jarra y taburete en escena",
-    "lado": "queda"
+    "t": "Silla gris y botas",
+    "quien": "Elena",
+    "mov": "sale"
    }
   },
   {
-   "id": "f3c40099-b248-4bfe-8952-4d3af9043911",
+   "id": "dff78494-089b-4e08-8fe1-b3fe4848a686",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 5,
    "datos": {
-    "t": "Cesta pequeña con encajes en el lateral derecho",
-    "lado": "queda"
+    "t": "Galán con la chaqueta y perchero con el sombrero",
+    "quien": "Cristina",
+    "mov": "sale"
    }
   },
   {
-   "id": "e33f5e0c-f4a7-4dee-a61a-0f49487d4123",
+   "id": "d3f944e5-72b4-4b23-a21a-022c2dbc05c4",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 6,
    "datos": {
-    "t": "Fuera: baúl, galán, perchero, botas, silla gris y cubo de la criada",
-    "lado": "queda"
+    "t": "Cubo y avíos de la criada",
+    "quien": "Cristina",
+    "mov": "sale"
    }
   },
   {
-   "id": "629a2db4-c49f-4530-9e69-195a815e3680",
+   "id": "3ef9f777-8394-46db-b85b-9b01e3e8bb7d",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 7,
    "datos": {
-    "t": "Lebrillo, jarra y taburete al escenario; después, la cesta pequeña con encajes al lateral derecho",
+    "t": "Lebrillo, jarra y taburete",
     "quien": "Marcos",
-    "lado": "der"
+    "mov": "entra"
    }
   },
   {
-   "id": "85646557-d5f1-40b6-ad5c-e59a93d5b931",
+   "id": "3c642d56-6e67-4481-95cd-c97833b2ebc0",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 8,
    "datos": {
-    "t": "Semicírculo con Rocío con 5 de las 6 sillas del centro; la sexta, un poco retirada en la esquina derecha",
-    "quien": "Javier",
-    "lado": "der"
+    "t": "Cesta pequeña con encajes, al lateral derecho",
+    "quien": "Marcos",
+    "mov": "entra"
    }
   },
   {
-   "id": "0cadb89f-4d0c-4715-ab03-c5c9b509fdef",
+   "id": "65619e64-f6ce-45a6-a851-ea8c79d824a4",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 9,
    "datos": {
-    "t": "Saca las 2 cestas del baúl y las deja delante de las sillas; después, semicírculo con Javier",
+    "t": "Saca las 2 cestas del baúl y las deja delante de las sillas",
     "quien": "Rocío",
-    "lado": "izq"
+    "mov": "mueve"
    }
   },
   {
-   "id": "626113f1-dd52-42d6-a3f3-0675a6f7befe",
+   "id": "b93b7cfc-be51-483e-bdc5-b8546eac6902",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 10,
    "datos": {
-    "t": "Fuera el baúl, en cuanto Rocío saque las cestas",
-    "quien": "Elena,Cristina",
-    "lado": "izq"
+    "t": "5 de las 6 sillas del centro, en semicírculo",
+    "quien": "Javier,Rocío",
+    "mov": "mueve"
    }
   },
   {
-   "id": "6a7ace82-e0bc-42df-9de2-f9e68c8c08c0",
+   "id": "879bb4f2-01df-4672-ba84-ed11317ecdfa",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 11,
    "datos": {
-    "t": "Fuera la silla gris y las botas",
-    "quien": "Elena",
-    "lado": "izq"
+    "t": "La sexta silla, un poco retirada en la esquina derecha",
+    "quien": "Javier",
+    "mov": "mueve"
    }
   },
   {
-   "id": "87754de3-8aef-4093-ac48-32d2ecb03a7e",
+   "id": "a7030f19-70d2-476e-8395-1b6b50cc77b8",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 12,
    "datos": {
-    "t": "Fuera el galán, el perchero, y el cubo y los avíos de la criada",
-    "quien": "Cristina",
-    "lado": "izq"
+    "t": "Siguen las 3 plataformas y las 9 sillas del fondo",
+    "mov": "queda"
    }
   },
   {
-   "id": "d53f9e93-726e-42bb-a5b7-c7d46a56747f",
+   "id": "e384c71e-ff76-4d7d-a431-fc41f01e9043",
+   "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+   "tipo": "tarea",
+   "pos": 13,
+   "datos": {
+    "t": "5 sillas en semicírculo y la sexta en la esquina derecha",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "356d2418-1179-485b-b7a3-0da2b489c7e9",
+   "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+   "tipo": "tarea",
+   "pos": 14,
+   "datos": {
+    "t": "Las 2 cestas delante de las sillas",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "4033b34a-e2ce-40e1-9721-d50870f0c25f",
+   "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+   "tipo": "tarea",
+   "pos": 15,
+   "datos": {
+    "t": "Lebrillo, jarra y taburete",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "7355a443-0fa1-4240-9f51-e02952237861",
+   "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
+   "tipo": "tarea",
+   "pos": 16,
+   "datos": {
+    "t": "Cesta de encajes en el lateral derecho",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "42e23dd7-9019-437c-bac3-bb36e32d5409",
    "padre": null,
    "tipo": "ficha",
    "pos": 4,
@@ -338,145 +418,190 @@
    }
   },
   {
-   "id": "dabf9415-d8e8-42d4-b5a0-e29072a67c18",
+   "id": "eefe339b-ef8e-4321-9e3b-ef7ffab5c915",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
-    "t": "Siguen las 3 plataformas",
-    "lado": "queda"
+    "t": "Reja y cama derechas, en el lateral derecho",
+    "quien": "Marcos,Luisa",
+    "mov": "listo"
    }
   },
   {
-   "id": "c75a1bb8-c6f0-4464-b0cd-726db5317187",
+   "id": "b6a6cea8-5b12-4f5e-b79c-e92ee98c4284",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
-    "t": "2 rejas y 2 camas, una de cada a cada lado",
-    "lado": "queda"
+    "t": "Reja y cama izquierdas, en el lateral izquierdo",
+    "quien": "Elena,Rocío,Cristina",
+    "mov": "listo"
    }
   },
   {
-   "id": "6df6b013-ca7b-4f2c-bc56-d89657ebfbf7",
+   "id": "2654c99c-67f4-48a5-b329-cc029601ccd2",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
-    "t": "2 sillas, una delante de cada reja, enfrentadas",
-    "lado": "queda"
+    "t": "Las 4 sillas del fondo de la derecha y la central",
+    "quien": "Marcos",
+    "mov": "sale"
    }
   },
   {
-   "id": "e89f9a8b-a35e-4c51-8136-07bfb556cc09",
+   "id": "f8752cc0-b4bc-421d-8fe0-878209294f20",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
-    "t": "Abanicos a mano en el lateral izquierdo para la escena 20",
-    "lado": "queda"
+    "t": "Las 4 sillas del fondo de la izquierda",
+    "quien": "Elena",
+    "mov": "sale"
    }
   },
   {
-   "id": "b752ba83-3bda-4626-9ca4-1c4827eac2b5",
+   "id": "7eccca4a-9553-456c-ba4c-1d055cf8afc5",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 5,
    "datos": {
-    "t": "Fuera: las 9 sillas del fondo, el semicírculo, las cestas, el lebrillo, la jarra, el taburete y la cesta de encajes",
-    "lado": "queda"
+    "t": "Sillas del semicírculo de la derecha y la de la esquina, menos una (se queda para la reja)",
+    "quien": "Luisa",
+    "mov": "sale"
    }
   },
   {
-   "id": "21b3263f-7a72-4f7b-b987-f66908565126",
+   "id": "31b2fa73-a93d-4be9-aefd-b9c9b5993f45",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 6,
    "datos": {
-    "t": "Fuera las 4 sillas del fondo de la derecha y la central",
-    "quien": "Marcos",
-    "lado": "der"
+    "t": "Sillas del semicírculo de la izquierda, menos una (se queda para la reja)",
+    "quien": "Rocío,Cristina",
+    "mov": "sale"
    }
   },
   {
-   "id": "6454406b-042e-4d82-b982-3d571dc05b78",
+   "id": "9e2b5c8a-520d-4a9d-9b99-1dac8f3e3e32",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 7,
    "datos": {
-    "t": "Fuera las sillas del semicírculo de la derecha y la de la esquina; deja una para la reja derecha",
-    "quien": "Luisa",
-    "lado": "der"
+    "t": "Las 2 cestas",
+    "quien": "Rocío,Cristina",
+    "mov": "sale"
    }
   },
   {
-   "id": "8533b403-86cd-43d4-8779-5aa38d68ba12",
+   "id": "f9ff61b4-e450-4f62-83a1-d0d52f2064fc",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 8,
    "datos": {
-    "t": "Fuera el lebrillo, la jarra, el taburete y la cesta de encajes",
+    "t": "Lebrillo, jarra, taburete y cesta de encajes",
     "quien": "Marcos,Luisa",
-    "lado": "der"
+    "mov": "sale"
    }
   },
   {
-   "id": "5b27f250-2049-45bf-bd66-97dc7e9fa2c4",
+   "id": "bc196cbb-233d-4205-aba1-57682f9818d2",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 9,
    "datos": {
-    "t": "Reja y cama derechas, con su silla delante de la reja",
+    "t": "Reja y cama derechas",
     "quien": "Marcos,Luisa",
-    "lado": "der"
+    "mov": "entra"
    }
   },
   {
-   "id": "e657dc0c-d709-4cbc-873c-0488b1c541f8",
+   "id": "44b408c6-1eec-497d-b7e5-b57ae98ae1dd",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 10,
    "datos": {
-    "t": "Fuera las 4 sillas del fondo de la izquierda",
-    "quien": "Elena",
-    "lado": "izq"
+    "t": "Reja y cama izquierdas",
+    "quien": "Elena,Rocío,Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "79ed7987-fc46-4eb8-af23-4929587ca21e",
+   "id": "642b4780-d41f-45aa-8701-029305fff13b",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 11,
    "datos": {
-    "t": "Fuera las sillas del semicírculo de la izquierda y las 2 cestas; dejan una silla para la reja izquierda",
-    "quien": "Rocío,Cristina",
-    "lado": "izq"
+    "t": "Una silla delante de la reja derecha",
+    "quien": "Luisa",
+    "mov": "mueve"
    }
   },
   {
-   "id": "2ee68908-fee2-402f-ae51-3329378c8692",
+   "id": "21492b1d-a31b-4401-94cb-3e47ef36626e",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 12,
    "datos": {
-    "t": "Reja y cama izquierdas, con su silla enfrentada a la de la derecha",
-    "quien": "Elena,Rocío,Cristina",
-    "lado": "izq"
+    "t": "Una silla delante de la reja izquierda, enfrentada a la de la derecha",
+    "quien": "Rocío",
+    "mov": "mueve"
    }
   },
   {
-   "id": "19b4eaa7-a4f6-4fe1-a2c8-f3d17d4cafe6",
+   "id": "1abc662c-8900-428d-9e16-f2916a8eb27c",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 13,
    "datos": {
-    "t": "Abanicos a mano en el lateral para la escena 20",
+    "t": "Abanicos a mano en el lateral izquierdo para la escena 20",
     "quien": "Rocío",
-    "lado": "izq"
+    "mov": "mueve"
    }
   },
   {
-   "id": "89326d1d-e046-43c4-946d-673666615bc9",
+   "id": "ffa4c651-2684-4d3d-bb98-25d370b75324",
+   "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+   "tipo": "tarea",
+   "pos": 14,
+   "datos": {
+    "t": "Siguen las 3 plataformas",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "22ebae72-cd17-4490-9765-9d7fc1373063",
+   "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+   "tipo": "tarea",
+   "pos": 15,
+   "datos": {
+    "t": "2 rejas y 2 camas, una de cada a cada lado",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "50d7a6fa-7e72-45ef-8b32-c5e55f1118de",
+   "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+   "tipo": "tarea",
+   "pos": 16,
+   "datos": {
+    "t": "2 sillas, una delante de cada reja, enfrentadas",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "fd35eec9-e1e0-4b5a-bc2a-0a3a7919619b",
+   "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
+   "tipo": "tarea",
+   "pos": 17,
+   "datos": {
+    "t": "Nada más en escena",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "6babd563-ec05-4e63-bd7a-b97b144d4446",
    "padre": null,
    "tipo": "ficha",
    "pos": 6,
@@ -489,7 +614,7 @@
    }
   },
   {
-   "id": "52b97615-a0d7-49ff-91ad-1f2ba0ee90b9",
+   "id": "90e96e2b-94fc-4f4c-a40d-2d9449bc6b92",
    "padre": null,
    "tipo": "ficha",
    "pos": 7,
@@ -499,39 +624,6 @@
     "title": "El retrato",
     "time": "14 min",
     "escena": "Martirio / Amelia; entra Bernarda; los velos; maltrato a Martirio; Bernarda / Poncia; cotilleo."
-   }
-  },
-  {
-   "id": "e02f78f5-1b3f-4079-a17c-88cd9ffe71b1",
-   "padre": "52b97615-a0d7-49ff-91ad-1f2ba0ee90b9",
-   "tipo": "tarea",
-   "pos": 1,
-   "datos": {
-    "t": "Mesa de la cena ya montada y servida, lista para entrar rodando",
-    "quien": "Marcos",
-    "lado": "prep"
-   }
-  },
-  {
-   "id": "a86987c5-7ef5-4d52-805c-41e5e8052873",
-   "padre": "52b97615-a0d7-49ff-91ad-1f2ba0ee90b9",
-   "tipo": "tarea",
-   "pos": 2,
-   "datos": {
-    "t": "Silla de Bernarda con su alza, preparada",
-    "quien": "Rocío",
-    "lado": "prep"
-   }
-  },
-  {
-   "id": "feb3b906-6902-451a-a356-9e047b3971cf",
-   "padre": "52b97615-a0d7-49ff-91ad-1f2ba0ee90b9",
-   "tipo": "tarea",
-   "pos": 3,
-   "datos": {
-    "t": "Encender la piedra de la olla justo antes del cambio",
-    "quien": "Marcos",
-    "lado": "prep"
    }
   },
   {
@@ -547,154 +639,189 @@
    }
   },
   {
-   "id": "7e1da242-ec8b-4485-bfcf-182ba516c553",
+   "id": "cb47f323-8cd2-447a-98ee-b138c4d92df0",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
-    "t": "Fuera las 2 rejas y las 2 camas",
-    "lado": "queda"
+    "t": "Mesa de la cena montada y servida (están en los postres), lista para entrar rodando",
+    "quien": "Marcos",
+    "mov": "listo"
    }
   },
   {
-   "id": "3dc9c151-3976-471c-8b93-88a0aa068d63",
+   "id": "9e8d6695-e748-44d2-a774-bfa94bf0fda1",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
-    "t": "Mesa de la cena en el centro, montada y servida: están en los postres",
-    "lado": "queda"
+    "t": "Encender la piedra de la olla justo antes del cambio",
+    "quien": "Marcos",
+    "mov": "listo"
    }
   },
   {
-   "id": "7b718292-111d-48f8-99a1-c7efa3254734",
+   "id": "0a975eaf-ef55-4654-86ce-44183fafdfb9",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
-    "t": "Ventanal colocado",
-    "lado": "queda"
+    "t": "Ventanal en el lateral izquierdo",
+    "quien": "Rocío",
+    "mov": "listo"
    }
   },
   {
-   "id": "b50c66d9-e720-4daf-b45f-674db109f80d",
+   "id": "959262ba-9169-438c-96b3-ed8890befd11",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
-    "t": "6 sillas en la mesa: 4 en fila y 2 que presiden",
-    "lado": "queda"
+    "t": "Silla de Bernarda con su alza",
+    "quien": "Rocío",
+    "mov": "listo"
    }
   },
   {
-   "id": "ed7b39c3-8c5f-4e0f-9bf9-185b0e09a572",
+   "id": "cac15a1f-041c-42a7-afec-96af49809b8f",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 5,
    "datos": {
-    "t": "Bernarda: la segunda de la fila empezando por la izquierda (vista desde el público), sin contar la que preside. Su silla lleva alza",
-    "lado": "queda"
+    "t": "Sillas de la derecha de la mesa y la silla gris",
+    "quien": "Luisa",
+    "mov": "listo"
    }
   },
   {
-   "id": "f46a03d3-4cd7-48dc-ae33-019f44322742",
+   "id": "93be2906-1235-4b45-ae36-004224cbeb8a",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 6,
    "datos": {
-    "t": "Silla gris a la derecha, un poco más cerca del público que la mesa. En total, 7 sillas",
-    "lado": "queda"
+    "t": "Reja y cama derechas",
+    "quien": "Marcos,Javier",
+    "mov": "sale"
    }
   },
   {
-   "id": "0edb596f-dc98-4b9b-81c1-3cca80be8213",
+   "id": "54afab19-b60b-4feb-900a-7bcc0a21e83d",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 7,
    "datos": {
-    "t": "Cabecero de una cama desatornillado y apartado para el último acto",
-    "lado": "queda"
+    "t": "Reja y cama izquierdas; ya fuera, desatornillan el cabecero de una cama para el último acto (con la música, sin herramientas eléctricas)",
+    "quien": "Elena,Cristina",
+    "mov": "sale"
    }
   },
   {
-   "id": "098fb9bb-768c-400f-a771-2f3244a7d263",
+   "id": "3d0e9b1e-956f-42e4-a9ed-1607388460cb",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 8,
    "datos": {
-    "t": "Fuera la reja y la cama derechas",
-    "quien": "Marcos,Javier",
-    "lado": "der"
+    "t": "Abanicos",
+    "quien": "Rocío",
+    "mov": "sale"
    }
   },
   {
-   "id": "436160c7-ae30-4b51-ab7d-e170360e3296",
+   "id": "548b66f8-e56d-4bbd-b1e5-d738a3ff9a5d",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 9,
    "datos": {
-    "t": "Entran la mesa rodando, ya montada",
+    "t": "La mesa, rodando, ya montada",
     "quien": "Marcos,Javier",
-    "lado": "der"
+    "mov": "entra"
    }
   },
   {
-   "id": "ecc84d99-8ba8-4b41-8267-a920ddd0ff7e",
+   "id": "874af49e-d058-4b28-9456-33e54d36165a",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 10,
    "datos": {
-    "t": "La silla que preside por la derecha, las 2 de la derecha de la fila y la silla gris",
-    "quien": "Luisa",
-    "lado": "der"
+    "t": "Ventanal",
+    "quien": "Rocío",
+    "mov": "entra"
    }
   },
   {
-   "id": "264d1d2e-7762-47c2-8704-9451681b36a5",
+   "id": "afa1785a-2491-4848-bace-985c91c209b6",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 11,
    "datos": {
-    "t": "Fuera la reja y la cama izquierdas",
-    "quien": "Elena,Cristina",
-    "lado": "izq"
+    "t": "La silla que preside por la derecha, las 2 de la derecha de la fila y la silla gris (a la derecha, un poco más cerca del público que la mesa)",
+    "quien": "Luisa",
+    "mov": "entra"
    }
   },
   {
-   "id": "c749d101-e542-48d8-b79c-bb47bbbbe124",
+   "id": "0e2af91f-be45-4457-94e9-cae625b782b3",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 12,
    "datos": {
-    "t": "Desatornillan el cabecero de una cama, con la música y sin herramientas eléctricas",
-    "quien": "Elena,Cristina",
-    "lado": "izq"
+    "t": "La silla que preside por la izquierda y las 2 de la izquierda de la fila. La de Bernarda, con alza, en el segundo puesto empezando por la izquierda",
+    "quien": "Rocío",
+    "mov": "entra"
    }
   },
   {
-   "id": "6d75e1d9-e2b5-443a-a648-4c65f6f80476",
+   "id": "8a477767-a019-430f-9521-065051356fee",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 13,
    "datos": {
-    "t": "Recoge los abanicos y mete el ventanal",
-    "quien": "Rocío",
-    "lado": "izq"
+    "t": "Mesa servida en el centro y ventanal",
+    "mov": "queda"
    }
   },
   {
-   "id": "85694747-6a3f-4829-81da-80f8086d6cca",
+   "id": "dcc56d65-e3e9-42af-b73a-2b2b5a5595aa",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 14,
    "datos": {
-    "t": "La silla que preside por la izquierda y las 2 de la izquierda de la fila, con la de Bernarda (con alza) en el segundo puesto",
-    "quien": "Rocío",
-    "lado": "izq"
+    "t": "6 sillas en la mesa: 4 en fila y 2 que presiden",
+    "mov": "queda"
    }
   },
   {
-   "id": "598c67b4-8c0f-4723-b02e-5e7bcaba936f",
+   "id": "21fd8775-d036-4326-a1f7-11bd06919e0c",
+   "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
+   "tipo": "tarea",
+   "pos": 15,
+   "datos": {
+    "t": "Bernarda: la segunda de la fila empezando por la izquierda (vista desde el público), sin contar la que preside. Silla con alza",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "2a64b43b-edd8-4a49-82ba-4e78f245202b",
+   "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
+   "tipo": "tarea",
+   "pos": 16,
+   "datos": {
+    "t": "Silla gris a la derecha, un poco más cerca del público. En total, 7 sillas",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "df4463fe-7ef4-4b5b-9068-8b691bc48976",
+   "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
+   "tipo": "tarea",
+   "pos": 17,
+   "datos": {
+    "t": "Cabecero apartado para el último acto",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "61011878-791e-4c0a-b82c-c0b989e0b041",
    "padre": null,
    "tipo": "ficha",
    "pos": 9,
@@ -707,14 +834,14 @@
    }
   },
   {
-   "id": "713cc6c2-41ae-465c-a852-6d148d6210f4",
-   "padre": "598c67b4-8c0f-4723-b02e-5e7bcaba936f",
+   "id": "da6082a5-7e39-4ebf-ab7e-3f409c118768",
+   "padre": "61011878-791e-4c0a-b82c-c0b989e0b041",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
     "t": "Ayuda a Elena a preparar el caballo",
     "quien": "Cristina",
-    "lado": "prep"
+    "mov": "acto"
    }
   },
   {
@@ -731,103 +858,136 @@
    }
   },
   {
-   "id": "ebddb138-b835-41fe-be7e-25b51c2bd50c",
+   "id": "a1d57449-beb7-4295-8517-2d4c71606766",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
-    "t": "Fuera la mesa entera, las 7 sillas y el ventanal",
-    "lado": "queda"
+    "t": "Banco, sin cabecero, en el lateral izquierdo",
+    "quien": "Rocío,Cristina",
+    "mov": "listo"
    }
   },
   {
-   "id": "1461bc81-cb87-4c83-877d-a8d1f430638f",
+   "id": "44403b5c-3f63-4f3b-bd2b-a8ec7e42c9f4",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
-    "t": "Banco en el centro, sin cabecero",
-    "lado": "queda"
+    "t": "Escopeta para Bernarda",
+    "quien": "Cristina",
+    "mov": "listo"
    }
   },
   {
-   "id": "03ed4ca9-fa45-490c-8e62-1d6061ff3f11",
+   "id": "b163e70f-5af4-4120-9561-162caedca2a4",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
-    "t": "Escopeta preparada para Bernarda",
-    "lado": "queda"
+    "t": "Comprobar la paja en el vestido de Adela",
+    "quien": "Rocío",
+    "mov": "listo"
    }
   },
   {
-   "id": "dd76fabd-5ae4-41de-9d67-67add95e8afb",
+   "id": "27acafcc-58ad-46cf-876e-2426e5c3994a",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
-    "t": "Fuera la mesa, rodando",
+    "t": "La mesa entera, rodando, con todo encima",
     "quien": "Marcos,Luisa",
-    "lado": "der"
+    "mov": "sale"
    }
   },
   {
-   "id": "cd59b0ed-2534-4084-adf6-e7923d18ab2e",
+   "id": "5d9b24bc-3e79-4406-8282-5192ed34ddb2",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 5,
    "datos": {
-    "t": "Fuera las sillas de la derecha y la silla gris",
+    "t": "Sillas de la derecha y la silla gris",
     "quien": "Luisa",
-    "lado": "der"
+    "mov": "sale"
    }
   },
   {
-   "id": "6ecb9f29-3954-4b8a-833b-d7d356408780",
+   "id": "5e1f806b-c491-49dc-bfe8-82d2008f062d",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 6,
    "datos": {
-    "t": "Fuera las sillas de la izquierda, con la de Bernarda, y el ventanal",
+    "t": "Sillas de la izquierda, con la de Bernarda",
     "quien": "Rocío",
-    "lado": "izq"
+    "mov": "sale"
    }
   },
   {
-   "id": "f280e1c8-519a-4a81-a8e0-02690dd539b6",
+   "id": "90288364-3ef5-43ee-a4b5-d00c42070a7f",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 7,
    "datos": {
-    "t": "Banco al centro, sin cabecero",
-    "quien": "Rocío,Cristina",
-    "lado": "izq"
+    "t": "Ventanal",
+    "quien": "Rocío",
+    "mov": "sale"
    }
   },
   {
-   "id": "bbd23cdd-5d49-4b0e-830c-add6763d5f2e",
+   "id": "83dd026e-b740-479e-a94f-92932c9f83ba",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 8,
    "datos": {
-    "t": "Escopeta preparada para Bernarda",
-    "quien": "Cristina",
-    "lado": "izq"
+    "t": "Banco al centro, sin cabecero",
+    "quien": "Rocío,Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "cf4838eb-3ed8-4941-8719-f9f25058613c",
+   "id": "b836a175-46ea-48d8-bf5d-0b834f0fb4e3",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 9,
    "datos": {
-    "t": "Comprueba la paja en el vestido de Adela",
-    "quien": "Rocío",
-    "lado": "izq"
+    "t": "Escopeta, preparada para Bernarda",
+    "quien": "Cristina",
+    "mov": "entra"
    }
   },
   {
-   "id": "9643cc78-ceb5-402c-a8e8-6373086d750a",
+   "id": "a47f1b30-98e8-4b8e-b942-0557219429be",
+   "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+   "tipo": "tarea",
+   "pos": 10,
+   "datos": {
+    "t": "Banco en el centro, sin cabecero",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "7a531aed-9dfa-4adb-8b90-9789e8bb2766",
+   "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+   "tipo": "tarea",
+   "pos": 11,
+   "datos": {
+    "t": "Escopeta preparada para Bernarda",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "4bd97429-ae55-499a-aa18-5981cc4b0f27",
+   "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
+   "tipo": "tarea",
+   "pos": 12,
+   "datos": {
+    "t": "Nada más en escena",
+    "mov": "queda"
+   }
+  },
+  {
+   "id": "0f5c0300-758e-4a8b-bffc-2ee4851c48d5",
    "padre": null,
    "tipo": "ficha",
    "pos": 11,
@@ -840,7 +1000,7 @@
    }
   },
   {
-   "id": "41ee05a7-9301-404a-87fd-c59cee2207af",
+   "id": "8d319336-a1c1-4969-900a-75abab7881cf",
    "padre": null,
    "tipo": "ficha",
    "pos": 12,
@@ -853,18 +1013,18 @@
    }
   },
   {
-   "id": "be86d613-96a5-46bd-9a51-5ae46c054e41",
-   "padre": "41ee05a7-9301-404a-87fd-c59cee2207af",
+   "id": "d6f2684b-c729-4ba2-b14e-5bfeb0ac7f78",
+   "padre": "8d319336-a1c1-4969-900a-75abab7881cf",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
-    "t": "Colocan el caballo antes de empezar y lo retiran al terminar, si no lo lleva Elena",
+    "t": "Entra el caballo antes de empezar y sale al terminar, si no lo lleva Elena",
     "quien": "Marcos,Cristina",
-    "lado": "prep"
+    "mov": "acto"
    }
   },
   {
-   "id": "abd16260-adc3-42e4-9d1d-2835fc9dfbc5",
+   "id": "64dadcae-1d99-4964-a78f-29532390bcbd",
    "padre": null,
    "tipo": "ficha",
    "pos": 13,
@@ -876,7 +1036,7 @@
    }
   },
   {
-   "id": "f0564ded-444f-4b96-8b5e-4c891222b6e4",
+   "id": "62c7251b-46f8-4bca-bc58-59db62d18cad",
    "padre": null,
    "tipo": "ficha",
    "pos": 14,
@@ -886,8 +1046,8 @@
    }
   },
   {
-   "id": "47f73291-4a7a-4e7e-a9e9-4869886c59b7",
-   "padre": "f0564ded-444f-4b96-8b5e-4c891222b6e4",
+   "id": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
+   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
    "tipo": "bloque",
    "pos": 1,
    "datos": {
@@ -895,8 +1055,8 @@
    }
   },
   {
-   "id": "226f1fe0-e5e2-4bd7-b7b2-5fca8f0b8671",
-   "padre": "47f73291-4a7a-4e7e-a9e9-4869886c59b7",
+   "id": "e39b0312-7a91-458c-a5de-ae7fb4b5280b",
+   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -904,8 +1064,8 @@
    }
   },
   {
-   "id": "999a7b11-eff7-41ef-947b-e96863649996",
-   "padre": "47f73291-4a7a-4e7e-a9e9-4869886c59b7",
+   "id": "722acff2-4858-4367-bdc3-e2a216afcea4",
+   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
@@ -913,8 +1073,8 @@
    }
   },
   {
-   "id": "354695ba-d27a-4b84-adad-17578ab8555e",
-   "padre": "47f73291-4a7a-4e7e-a9e9-4869886c59b7",
+   "id": "56a61701-f83f-4fbc-b322-410838b18bbd",
+   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
@@ -922,8 +1082,8 @@
    }
   },
   {
-   "id": "36f61b76-07e4-4738-b643-136ee723beba",
-   "padre": "47f73291-4a7a-4e7e-a9e9-4869886c59b7",
+   "id": "dd0baa8f-54c5-47c1-8d0c-59b300ec5485",
+   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
@@ -931,8 +1091,8 @@
    }
   },
   {
-   "id": "26c9f60c-2291-4d1d-a127-4f7645f7f22d",
-   "padre": "f0564ded-444f-4b96-8b5e-4c891222b6e4",
+   "id": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
+   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
    "tipo": "bloque",
    "pos": 2,
    "datos": {
@@ -940,8 +1100,8 @@
    }
   },
   {
-   "id": "7ca86bb2-bfce-4f65-93a4-4fc6374f60b8",
-   "padre": "26c9f60c-2291-4d1d-a127-4f7645f7f22d",
+   "id": "c9c2ddb9-dcad-41de-be87-74f46fdd3167",
+   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -949,8 +1109,8 @@
    }
   },
   {
-   "id": "b2eb3f43-0762-44b8-810c-04bea22c11c7",
-   "padre": "26c9f60c-2291-4d1d-a127-4f7645f7f22d",
+   "id": "e30ccc19-a9d0-4f27-96a3-b4beb216a3cf",
+   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
@@ -958,8 +1118,8 @@
    }
   },
   {
-   "id": "474c578e-9d3a-46dd-b0cc-8e66e5244041",
-   "padre": "26c9f60c-2291-4d1d-a127-4f7645f7f22d",
+   "id": "1336d567-d3a4-4659-a8e1-60dafb8c218a",
+   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
@@ -967,8 +1127,8 @@
    }
   },
   {
-   "id": "faabb6e8-5ff6-4693-a28b-f6846e00471f",
-   "padre": "26c9f60c-2291-4d1d-a127-4f7645f7f22d",
+   "id": "a562c1ce-220e-4d82-96ef-7ab5a4b9fc2e",
+   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
@@ -976,8 +1136,8 @@
    }
   },
   {
-   "id": "ddeeaf1f-242d-4708-827d-f5bfa046c38e",
-   "padre": "f0564ded-444f-4b96-8b5e-4c891222b6e4",
+   "id": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
+   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
    "tipo": "bloque",
    "pos": 3,
    "datos": {
@@ -985,8 +1145,8 @@
    }
   },
   {
-   "id": "6397fef2-9078-4ac7-912e-a6614140337b",
-   "padre": "ddeeaf1f-242d-4708-827d-f5bfa046c38e",
+   "id": "e7dbf135-20e4-4f97-9a5e-e2593cd86ecf",
+   "padre": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -994,8 +1154,8 @@
    }
   },
   {
-   "id": "2218b1d7-e492-4c4b-8749-3c0998d9827b",
-   "padre": "ddeeaf1f-242d-4708-827d-f5bfa046c38e",
+   "id": "72ef6728-2d62-4e37-997d-741b00c2a71d",
+   "padre": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
@@ -1003,8 +1163,8 @@
    }
   },
   {
-   "id": "8f1481d7-4f90-4dc0-9ee3-e76999631dc1",
-   "padre": "ddeeaf1f-242d-4708-827d-f5bfa046c38e",
+   "id": "c983314a-4bb9-47bf-a14a-1d46af378dde",
+   "padre": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
@@ -1012,8 +1172,8 @@
    }
   },
   {
-   "id": "dd6f8ab6-d3c1-41e3-8f9b-a42d14d1812d",
-   "padre": "f0564ded-444f-4b96-8b5e-4c891222b6e4",
+   "id": "0b617ef6-5aae-4a3a-b4e7-c6741f961e65",
+   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
    "tipo": "bloque",
    "pos": 4,
    "datos": {
@@ -1021,12 +1181,21 @@
    }
   },
   {
-   "id": "762d3497-51e0-4be8-b950-387ff275e878",
-   "padre": "dd6f8ab6-d3c1-41e3-8f9b-a42d14d1812d",
+   "id": "def3b045-b89e-44ca-9aa4-7cfd073a5334",
+   "padre": "0b617ef6-5aae-4a3a-b4e7-c6741f961e65",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
-    "t": "Por qué lado salen el baúl, el galán, el perchero, el cubo de la criada, la mesa y el ventanal (aquí van por el lado que parece más cercano)"
+    "t": "Por qué lado salen el baúl, el galán, el perchero, el cubo de la criada, la mesa, el ventanal y el banco (aquí van por el lado que parece más cercano)"
+   }
+  },
+  {
+   "id": "c93845b3-3acb-4c95-aec3-d930d6199ea1",
+   "padre": "0b617ef6-5aae-4a3a-b4e7-c6741f961e65",
+   "tipo": "tarea",
+   "pos": 2,
+   "datos": {
+    "t": "Si las 2 sillas de las rejas se quedan para la cena o salen en el cambio 3"
    }
   },
   {

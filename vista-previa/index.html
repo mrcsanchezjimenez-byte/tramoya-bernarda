@@ -95,10 +95,17 @@ button.danger.solid{background:var(--change);border-color:var(--change);color:va
 .chip.fuera{background:var(--line);color:var(--fg)}
 .nota{margin:10px 0 0;font-size:15px;color:var(--muted)}
 .bloque{margin-top:16px}
-.queda{background:var(--bg);border-radius:10px;padding:10px 6px 8px 12px;margin-top:14px}
-.lados{display:grid;gap:4px}
-.lado h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:700 15px/1.2 var(--f-body);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.lado h4 small{font:400 13px/1.2 var(--f-body);color:var(--muted)}
+/* Secciones de un cambio: tener listo antes · sale · entra · se mueve en escena */
+.sec{margin-top:16px}
+.sec h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:700 17px/1.2 var(--f-body);margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid currentColor}
+.sec h4 small{font:400 13px/1.2 var(--f-body);color:var(--muted)}
+.sec-listo h4{color:var(--muted)}
+.sec-sale h4{color:var(--change)}
+.sec-entra h4{color:var(--accent)}
+.sec-mueve h4{color:var(--fg)}
+.side{display:inline-block;font:500 11px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 5px;margin-right:6px;vertical-align:1px}
+details.queda{background:var(--bg);border-radius:10px;padding:4px 6px 4px 12px;margin-top:16px}
+details.queda > summary{cursor:pointer;padding:8px 0;font:500 12px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sena{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
 .sena b{font-weight:700}
 
@@ -279,10 +286,13 @@ const YO_KEY = "tramoya-bernarda-yo";
 const CLAVE_KEY = "tramoya-bernarda-clave";
 const CACHE_KEY = "tramoya-vista-previa-cache";
 const PERSONAS = ["Marcos", "Javier", "Luisa", "Elena", "Rocío", "Cristina"];
-const LADOS = {
-  der: {nombre: "Derecha", gente: "Marcos · Javier · Luisa"},
-  izq: {nombre: "Izquierda", gente: "Elena · Rocío · Cristina"},
-};
+// Secciones de cada cambio, en el orden en que se trabaja
+const SECCIONES = [
+  ["listo", "Tener listo antes", "entre bastidores"],
+  ["sale", "Sale", "del escenario"],
+  ["entra", "Entra", "al escenario"],
+  ["mueve", "Se mueve en escena", "ya está y se recoloca"],
+];
 const LADO_DE = {Marcos: "der", Javier: "der", Luisa: "der", Elena: "izq", "Rocío": "izq", Cristina: "izq"};
 
 const $ = id => document.getElementById(id);
@@ -357,7 +367,15 @@ async function poll(){
 // ---------- Personas ----------
 const quienes = n => String(D(n).quien || "").split(",").map(s => s.trim()).filter(Boolean);
 const juntar = l => l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
-const esMia = n => !!yo && (quienes(n).includes(yo) || D(n).lado === "todos");
+const esMia = n => !!yo && quienes(n).includes(yo);
+// El lado se deduce de quién lo hace
+function lado(n){
+  const q = quienes(n);
+  if(!q.length) return "";
+  if(q.length === PERSONAS.length) return "";
+  const l = new Set(q.map(p => LADO_DE[p]));
+  return l.size > 1 ? "Ambos lados" : l.has("der") ? "Dcha" : "Izda";
+}
 const faltaYo = c => !!yo && String(D(c).faltan || "").includes(yo);
 
 // ---------- Vista ----------
@@ -366,23 +384,22 @@ const addBtn = (parent, tipo, label, datos) =>
   `<button type="button" class="add" data-add="${tipo}" data-parent="${parent || ""}"${datos ? ` data-datos="${esc(JSON.stringify(datos))}"` : ""}>+ ${esc(label)}</button>`;
 
 function tarea(t){
-  const q = quienes(t), cls = !yo ? "" : esMia(t) ? "mia" : "otra";
-  return `<li class="${cls}"><label for="k-${t.id}"><input type="checkbox" id="k-${t.id}" data-key="${t.id}"><span>${q.length ? `<span class="who">${esc(juntar(q))}</span> ` : ""}${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`;
+  const q = quienes(t), cls = !yo ? "" : esMia(t) ? "mia" : "otra", l = lado(t);
+  const quien = q.length === PERSONAS.length ? "Todos" : juntar(q);
+  return `<li class="${cls}"><label for="k-${t.id}"><input type="checkbox" id="k-${t.id}" data-key="${t.id}"><span>${l ? `<span class="side">${esc(l)}</span>` : ""}${q.length ? `<span class="who">${esc(quien)}</span> ` : ""}${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`;
 }
-const tareas = (padre, lado) => childrenOf(padre, "tarea").filter(t => (D(t).lado || "") === lado);
+const tareas = (padre, mov) => childrenOf(padre, "tarea").filter(t => (D(t).mov || "") === mov);
 const lista = items => items.length ? `<ul class="check">${items.map(tarea).join("")}</ul>` : "";
 const plana = items => `<ul class="plain">${items.map(t => `<li><span>${esc(D(t).t)}</span>${moreBtn(t.id, "Editar línea")}</li>`).join("")}</ul>`;
 
 function cambioView(c){
   const d = D(c);
-  const mias = yo ? childrenOf(c.id, "tarea").filter(t => D(t).lado !== "queda" && esMia(t)).length : 0;
+  const mias = yo ? childrenOf(c.id, "tarea").filter(t => D(t).mov !== "queda" && esMia(t)).length : 0;
   const chips = [];
   if(d.faltan) chips.push(`<span class="chip">Sin ${esc(d.faltan)}</span>`);
   if(yo) chips.push(faltaYo(c) ? `<span class="chip fuera">No estás en este cambio</span>`
                                : `<span class="chip mia">${mias === 1 ? "Tú: 1 tarea" : `Tú: ${mias} tareas`}</span>`);
-  // Tu lado primero
-  const orden = yo && LADO_DE[yo] === "izq" ? ["izq", "der"] : ["der", "izq"];
-  const todos = tareas(c.id, "todos"), fotos = childrenOf(c.id, "foto");
+  const fotos = childrenOf(c.id, "foto");
   return `<section class="momento cambio" id="${c.id}">
     <div class="c-head"><div class="t">
       <div class="c-n"><span>${esc(d.n || "Cambio")}</span><span class="time">${esc(d.time)}</span></div>
@@ -390,11 +407,11 @@ function cambioView(c){
       ${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}
     </div>${moreBtn(c.id, "Editar cambio")}</div>
     ${d.nota ? `<p class="nota">${esc(d.nota)}</p>` : ""}
-    <div class="queda"><div class="lab">Así queda el escenario</div>${plana(tareas(c.id, "queda"))}
-      <div class="adds">${addBtn(c.id, "tarea", "Línea", {lado:"queda"})}</div></div>
-    ${todos.length ? `<div class="bloque"><div class="lab">Todos</div>${lista(todos)}</div>` : ""}
-    <div class="lados">${orden.map(l => `<div class="lado bloque"><h4>${LADOS[l].nombre} <small>${LADOS[l].gente}</small></h4>
-      ${lista(tareas(c.id, l))}<div class="adds">${addBtn(c.id, "tarea", "Tarea " + LADOS[l].nombre.toLowerCase(), {lado:l})}</div></div>`).join("")}</div>
+    ${SECCIONES.map(([mov, titulo, sub]) => { const items = tareas(c.id, mov);
+      return items.length ? `<div class="sec sec-${mov}"><h4>${titulo} <small>${sub}</small></h4>${lista(items)}</div>` : ""; }).join("")}
+    <div class="adds">${SECCIONES.map(([mov, titulo]) => addBtn(c.id, "tarea", titulo, {mov})).join("")}</div>
+    <details class="queda"><summary>Así queda el escenario</summary>${plana(tareas(c.id, "queda"))}
+      <div class="adds">${addBtn(c.id, "tarea", "Línea", {mov:"queda"})}</div></details>
     <div class="fotos"><div class="lab">Fotos${fotos.length ? ` · ${fotos.length}` : ""}</div><div class="fgrid">
       ${fotos.map(f => `<div class="foto"><button type="button" class="ver" data-ver="${f.id}" aria-label="Ver foto"><img src="${esc(fotoUrl(f, 400))}" alt="Foto de ${esc(d.title)}" loading="lazy"></button><button type="button" class="x" data-del="${f.id}" aria-label="Quitar foto">✕</button></div>`).join("")}
       <label class="upl" data-upl="${c.id}"><input type="file" accept="image/*" multiple data-cambio="${c.id}">+ Subir foto</label>
@@ -404,13 +421,13 @@ function cambioView(c){
 }
 
 function actoView(a){
-  const d = D(a), prep = tareas(a.id, "prep");
+  const d = D(a), prep = tareas(a.id, "acto");
   return `<section class="momento acto" id="${a.id}">
     <div class="a-head"><div class="t"><span class="a-label">${esc(d.label)}</span><h3>${esc(d.title || "Sin título")}</h3><span class="time">${esc(d.time)}</span></div>${moreBtn(a.id, "Editar acto")}</div>
     ${d.music ? `<p class="info"><span class="k">Música</span><span class="music">${esc(d.music)}</span></p>` : ""}
     ${d.escena ? `<p class="info escena"><span class="k">Escena</span>${esc(d.escena)}</p>` : ""}
     ${prep.length ? `<div class="prep"><div class="lab">En este acto</div>${lista(prep)}</div>` : ""}
-    <div class="adds">${addBtn(a.id, "tarea", "Tarea en este acto", {lado:"prep"})}</div>
+    <div class="adds">${addBtn(a.id, "tarea", "Tarea en este acto", {mov:"acto"})}</div>
   </section>`;
 }
 
@@ -556,7 +573,7 @@ async function rpc(fn, args){
 }
 
 // ---------- Editar y añadir ----------
-const LADO_OPC = [["der","Derecha"],["izq","Izquierda"],["todos","Todos"],["queda","Así queda el escenario (sin casilla)"]];
+const MOV_OPC = [...SECCIONES.map(([m, t]) => [m, t]), ["queda", "Así queda el escenario (sin casilla)"]];
 function campos(tipo, padre, d){
   if(tipo === "meta") return [["eyebrow","Encabezado"],["lede","Presentación","area"]];
   if(tipo === "cambio") return [["n","Nombre corto (Cambio 1…)"],["title","Título o música"],["time","Tiempo"],["faltan","Quién no está"],["nota","Aviso","area"],["sena","Quién hace la seña"]];
@@ -566,15 +583,15 @@ function campos(tipo, padre, d){
   const p = padre && byId.get(padre);
   if(!p || p.tipo === "bloque") return [["t","Texto","area"]];
   if(p.tipo === "ficha") return [["t","Tarea","area"],["quien","Quién","people"]];
-  return d.lado === "queda" ? [["t","Cómo queda","area"],["lado","Dónde va","lado"]]
-                            : [["t","Tarea","area"],["quien","Quién","people"],["lado","Lado","lado"]];
+  return d.mov === "queda" ? [["t","Cómo queda","area"],["mov","Sección","mov"]]
+                           : [["t","Tarea","area"],["quien","Quién (el lado sale solo)","people"],["mov","Sección","mov"]];
 }
 const NOMBRE = {meta:"portada", cambio:"cambio", ficha:"acto", bloque:"apartado", tarea:"tarea"};
 
 function describe(n){
   const d = D(n);
   switch(n.tipo){
-    case "tarea": return d.lado === "queda" || !d.lado && byId.get(n.padre)?.tipo === "bloque" ? `la línea «${d.t}»` : `la tarea «${d.t}»`;
+    case "tarea": return d.mov === "queda" || byId.get(n.padre)?.tipo === "bloque" ? `la línea «${d.t}»` : `la tarea «${d.t}»`;
     case "bloque": return `el apartado «${d.h || "sin título"}» con todas sus líneas`;
     case "ficha": return d.k === "normas" ? `«${d.title}» entero` : `«${d.label || "el acto"} · ${d.title || "sin título"}» con sus tareas`;
     case "cambio": return `«${d.n || "el cambio"} · ${d.title || "sin título"}» con todas sus tareas y fotos`;
@@ -605,7 +622,7 @@ async function quitar(n){
 // Hermanos con los que se puede subir o bajar
 function hermanos(n){
   if(!n.padre) return linea();
-  if(n.tipo === "tarea" && byId.get(n.padre)?.tipo !== "bloque") return tareas(n.padre, D(n).lado || "");
+  if(n.tipo === "tarea" && byId.get(n.padre)?.tipo !== "bloque") return tareas(n.padre, D(n).mov || "");
   return childrenOf(n.padre, n.tipo);
 }
 
@@ -624,8 +641,8 @@ function openSheet(ctx){
       return `<div class="f"><span>${esc(label)}</span><div class="people" data-k="${k}" data-kind="people">${PERSONAS.map(p =>
         `<label><input type="checkbox" value="${esc(p)}"${sel.includes(p) ? " checked" : ""}> ${esc(p)}</label>`).join("")}</div></div>`;
     }
-    if(kind === "lado") return `<label class="f"><span>${esc(label)}</span><select id="f-${k}" data-k="${k}">${LADO_OPC.map(([o, t]) =>
-      `<option value="${o}"${o === (v || "der") ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+    if(kind === "mov") return `<label class="f"><span>${esc(label)}</span><select id="f-${k}" data-k="${k}">${MOV_OPC.map(([o, t]) =>
+      `<option value="${o}"${o === (v || "sale") ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
     return `<label class="f"><span>${esc(label)}</span><input type="text" id="f-${k}" data-k="${k}" value="${esc(v)}"></label>`;
   }).join("");
   const movable = ctx.mode === "edit" && ctx.tipo !== "meta" && !esNormas(ctx.node);
