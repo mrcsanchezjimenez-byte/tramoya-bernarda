@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tramoya · vista previa</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: la función como una sola línea. Los cambios son tarjetas grandes (así queda + quién hace qué
+   por lado); los actos, tarjetas mínimas entre medias. Arriba, «¿Quién eres?» resalta lo tuyo. */
+:root{
+  --bg:#f6f6f2; --surface:#ffffff; --fg:#141413; --muted:#6a6a62; --line:#dcdcd4;
+  --accent:#2f5b3c; --accent-soft:#e3ece4; --change:#7a2e2e; --change-soft:#f3e6e4;
+  --scrim:rgba(20,20,19,.55);
+  --f-display:"Bodoni Moda", "Didot", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f0f0e; --surface:#181816; --fg:#ecebe4; --muted:#9a998f; --line:#2c2c28;
+  --accent:#8cc49a; --accent-soft:#1d2b20; --change:#e39a8f; --change-soft:#2e1c1a; --scrim:rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f0f0e; --surface:#181816; --fg:#ecebe4; --muted:#9a998f; --line:#2c2c28;
+  --accent:#8cc49a; --accent-soft:#1d2b20; --change:#e39a8f; --change-soft:#2e1c1a; --scrim:rgba(0,0,0,.7); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 80px}
+header .eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(32px,7vw,52px)/1.02 var(--f-display);margin:10px 0 8px;text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-weight:500}
+.lede{color:var(--muted);max-width:60ch;margin:0}
+.sync{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--f-mono);color:var(--muted);margin-top:12px}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.sync.live::before{background:var(--accent)}
+.sync.off::before{background:var(--change)}
+
+/* ¿Quién eres? */
+.yo{margin-top:18px}
+.yo .lab{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.yo .opts{display:flex;flex-wrap:wrap;gap:6px}
+.yo button{font:700 14px/1 var(--f-body);padding:9px 14px}
+.yo button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+nav.acts{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:18px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.acts::-webkit-scrollbar{display:none}
+nav.acts a{flex:none;font:500 13px/1 var(--f-mono);color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--surface)}
+nav.acts a:hover,nav.acts a:focus-visible{border-color:var(--accent);outline:none}
+nav.acts a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+button{font:700 14px/1 var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--fg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button.danger{color:var(--change);border-color:color-mix(in srgb,var(--change) 40%,var(--line))}
+button.danger.solid{background:var(--change);border-color:var(--change);color:var(--bg)}
+.more{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border-color:transparent;background:transparent;color:var(--muted);font:700 18px/1 var(--f-body);letter-spacing:.05em;display:grid;place-items:center}
+.more:hover{border-color:var(--line);background:var(--surface);color:var(--fg)}
+.add{font:700 13px/1 var(--f-body);padding:8px 12px;border-style:dashed;background:transparent;color:var(--muted)}
+.add:hover{color:var(--fg)}
+.adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.time{font:500 14px/1 var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab{font:500 12px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+
+/* Línea de la función */
+.momento{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+
+/* Actos: tarjeta mínima entre cambios */
+.acto{margin-top:22px;padding:12px 0 4px;border-top:1px solid var(--line)}
+.a-head{display:flex;align-items:flex-start;gap:8px}
+.a-head .t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.a-label{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.acto h3{font:700 22px/1.15 var(--f-display);margin:0}
+.acto .info{margin:4px 0 0;font-size:15px}
+.acto .info .k{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.music{font-family:var(--f-display);font-style:italic;font-size:17px}
+.escena{color:var(--muted);font-size:14px}
+.acto .prep{margin-top:8px}
+
+/* Cambios: la tarjeta importante */
+.cambio{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.c-head{display:flex;align-items:flex-start;gap:8px}
+.c-head .t{flex:1;min-width:0}
+.c-n{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--change)}
+.cambio h3{font:700 clamp(24px,5.5vw,30px)/1.1 var(--f-display);margin:6px 0 0;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:700 13px/1 var(--f-body);padding:6px 10px;border-radius:999px;background:var(--change-soft);color:var(--change)}
+.chip.mia{background:var(--accent);color:var(--bg)}
+.chip.fuera{background:var(--line);color:var(--fg)}
+.nota{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.bloque{margin-top:16px}
+.queda{background:var(--bg);border-radius:10px;padding:10px 6px 8px 12px;margin-top:14px}
+.lados{display:grid;gap:4px}
+.lado h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:700 15px/1.2 var(--f-body);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.lado h4 small{font:400 13px/1.2 var(--f-body);color:var(--muted)}
+.sena{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.sena b{font-weight:700}
+
+ul.plain,ul.check{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+ul.plain li{display:flex;align-items:flex-start;gap:4px;padding:5px 0}
+ul.plain li > span{flex:1;min-width:0;padding-top:4px}
+ul.plain li > span::before{content:"·";margin-right:8px;color:var(--muted)}
+ul.check li{display:flex;align-items:flex-start;gap:2px;border-radius:8px}
+ul.check label{flex:1;min-width:0;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:9px 8px;border-radius:8px;cursor:pointer}
+ul.check li .more{margin-top:4px}
+ul.check label:hover{background:var(--accent-soft)}
+ul.check input{appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--fg);border-radius:4px;display:grid;place-content:center;cursor:pointer;background:var(--surface)}
+ul.check input:checked{background:var(--accent);border-color:var(--accent)}
+ul.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ul.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.who{font-weight:700}
+.who::after{content:" ·"}
+li.mia{background:var(--accent-soft)}
+li.mia .who{color:var(--accent)}
+li.otra{opacity:.45}
+
+.fotos{margin-top:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.foto{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--bg);max-width:100%}
+.foto > button.ver{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}
+.foto > button.ver:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .x{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border-radius:50%;background:var(--scrim);border:0;color:#fff;font:700 14px/1 var(--f-body);display:grid;place-items:center}
+.upl{aspect-ratio:1;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;text-align:center;font:700 13px/1.3 var(--f-body);color:var(--muted);cursor:pointer;padding:8px}
+.upl:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+.upl.busy{opacity:.6;cursor:progress}
+
+/* Normas, plegadas al final */
+details.normas{margin-top:36px;border-top:2px solid var(--fg);padding-top:6px}
+details.normas > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 0}
+details.normas > summary::-webkit-details-marker{display:none}
+details.normas > summary h2{flex:1;margin:0;font:700 24px/1.1 var(--f-display)}
+details.normas > summary::after{content:"Ver";font:700 13px/1 var(--f-body);color:var(--muted)}
+details.normas[open] > summary::after{content:"Ocultar"}
+.normas .bh{display:flex;align-items:center;gap:6px;margin-top:14px}
+.normas .bh h4{flex:1;margin:0;font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.foot-btns{display:flex;flex-wrap:wrap;gap:8px}
+.progress{font:500 13px/1 var(--f-mono)}
+
+/* Ventanas emergentes */
+dialog{border:0;padding:0;background:var(--surface);color:var(--fg);border-radius:14px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:var(--scrim)}
+@media (max-width:560px){
+  dialog.sheet{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:16px 16px 0 0;max-height:92dvh}
+}
+.dlg{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+.dlg h2{margin:0;font:700 22px/1.15 var(--f-display);color:var(--fg)}
+.dlg p{margin:0}
+.dlg .f{display:grid;gap:4px}
+.dlg .f > span{font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dlg input[type=text],.dlg input[type=password],.dlg textarea,.dlg select{width:100%;font:16px/1.4 var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.dlg textarea{resize:vertical;min-height:84px}
+.dlg .people{display:flex;flex-wrap:wrap;gap:6px}
+.dlg .people label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:15px;cursor:pointer}
+.dlg .people input{accent-color:var(--accent)}
+.dlg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.dlg .row .g{display:flex;flex-wrap:wrap;gap:8px}
+.dlg .err{color:var(--change);font-size:14px}
+.dlg .hint{color:var(--muted);font-size:13px}
+#sheetForm > .row:last-child{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--surface);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-18px - env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+#visor{width:min(960px,calc(100vw - 16px));background:#000}
+#visor img{display:block;max-width:100%;max-height:calc(100dvh - 110px);margin:0 auto}
+
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast.bad{background:var(--change)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9;background:#7a2e2e;color:#fff;font:700 14px/1.3 system-ui,sans-serif;padding:10px 16px;text-align:center">VISTA PREVIA · copia de los datos, no guarda cambios. La app de verdad sigue igual.</div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow">Taller de Teatro · Valverde del Camino</div>
+    <h1>La Casa de <em>Bernarda Alba</em></h1>
+    <p class="lede" id="lede"></p>
+    <span class="sync" id="sync">Conectando…</span>
+    <div class="yo">
+      <div class="lab">¿Quién eres?</div>
+      <div class="opts" id="yo" role="group" aria-label="Elige tu nombre"></div>
+    </div>
+  </header>
+
+  <nav class="acts" id="nav" aria-label="Ir a un momento de la función"></nav>
+
+  <main id="main"><p class="nota">Cargando el guion…</p></main>
+
+  <footer>
+    <span class="progress" id="progress"></span>
+    <span class="foot-btns">
+      <button type="button" id="editMeta">Editar portada</button>
+      <button type="button" id="reset">Desmarcar todo</button>
+      <button type="button" id="logout" hidden>Olvidar clave</button>
+    </span>
+  </footer>
+</div>
+
+<!-- Editar o añadir un elemento -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <form class="dlg" id="sheetForm" method="dialog">
+    <h2 id="sheetTitle"></h2>
+    <div id="sheetFields" style="display:grid;gap:12px"></div>
+    <div class="row" id="sheetTools">
+      <span class="g">
+        <button type="button" id="sheetUp">↑ Subir</button>
+        <button type="button" id="sheetDown">↓ Bajar</button>
+      </span>
+      <button type="button" class="danger" id="sheetDel">Quitar</button>
+    </div>
+    <p class="err" id="sheetErr" role="alert" hidden></p>
+    <div class="row">
+      <span></span>
+      <span class="g">
+        <button type="button" id="sheetCancel">Cancelar</button>
+        <button type="submit" class="primary" id="sheetSave">Guardar</button>
+      </span>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirmación antes de quitar -->
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <div class="dlg">
+    <h2 id="confirmTitle">¿Seguro que quieres quitarlo?</h2>
+    <p id="confirmText"></p>
+    <p class="hint">Desaparece para todo el elenco y no se puede deshacer.</p>
+    <div class="row">
+      <span></span>
+      <span class="g">
+        <button type="button" id="confirmNo">Cancelar</button>
+        <button type="button" class="danger solid" id="confirmYes">Sí, quitar</button>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<!-- Clave del elenco -->
+<dialog id="claveDlg" aria-labelledby="claveTitle">
+  <form class="dlg" id="claveForm">
+    <h2 id="claveTitle">Clave del elenco</h2>
+    <p>Para cambiar cosas hace falta la clave del elenco. Se pide una sola vez en este móvil.</p>
+    <label class="f"><span>Clave</span><input id="claveInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <p class="err" id="claveErr" role="alert" hidden></p>
+    <div class="row">
+      <span></span>
+      <span class="g">
+        <button type="button" id="claveCancel">Cancelar</button>
+        <button type="submit" class="primary" id="claveGo">Entrar</button>
+      </span>
+    </div>
+  </form>
+</dialog>
+
+<!-- Foto a pantalla completa -->
+<dialog id="visor" aria-label="Foto">
+  <img id="visorImg" alt="">
+  <div class="row dlg" style="padding:10px">
+    <button type="button" class="danger" id="visorDel">Quitar foto</button>
+    <button type="button" id="visorClose">Cerrar</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+// ---------- Configuración ----------
+// Dirección del script de Google (google/Code.gs) publicado como aplicación web
+const API = "datos.json"; // vista previa: copia de solo lectura
+const KEY = "tramoya-vista-previa";        // casillas marcadas en este móvil
+const YO_KEY = "tramoya-bernarda-yo";
+const CLAVE_KEY = "tramoya-bernarda-clave";
+const CACHE_KEY = "tramoya-vista-previa-cache";
+const PERSONAS = ["Marcos", "Javier", "Luisa", "Elena", "Rocío", "Cristina"];
+const LADOS = {
+  der: {nombre: "Derecha", gente: "Marcos · Javier · Luisa"},
+  izq: {nombre: "Izquierda", gente: "Elena · Rocío · Cristina"},
+};
+const LADO_DE = {Marcos: "der", Javier: "der", Luisa: "der", Elena: "izq", "Rocío": "izq", Cristina: "izq"};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} },
+  del(k){ try { localStorage.removeItem(k); } catch(e) {} },
+};
+const D = n => n.datos || {};
+const fotoUrl = (n, size) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(D(n).file || "")}&sz=w${size}`;
+
+// GET para leer; POST como texto plano para que el navegador no pida permisos extra a Google
+async function apiGet(accion){
+  const r = await fetch(`${API}?accion=${accion}&t=${Date.now()}`, {cache:"no-store"});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function apiPost(body){
+  const r = await fetch(API, {method:"POST", body:JSON.stringify(body)});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+let nodes = [], byId = new Map(), kids = new Map();
+let observer = null;
+let state = {};
+try { state = JSON.parse(store.get(KEY) || "{}"); } catch(e) {}
+let yo = store.get(YO_KEY) || "";
+if(!PERSONAS.includes(yo)) yo = "";
+
+function toast(msg, bad){
+  const t = $("toast"); t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, bad ? 6000 : 3000);
+}
+function setSync(cls, text){ const s = $("sync"); s.className = "sync " + cls; s.textContent = text; }
+
+// ---------- Datos ----------
+function index(list){
+  nodes = list; byId = new Map(); kids = new Map();
+  list.forEach(n => byId.set(n.id, n));
+  list.forEach(n => { const k = n.padre || "root"; if(!kids.has(k)) kids.set(k, []); kids.get(k).push(n); });
+  kids.forEach(a => a.sort((x,y) => x.pos - y.pos));
+}
+const childrenOf = (id, tipo) => (kids.get(id || "root") || []).filter(n => !tipo || n.tipo === tipo);
+const esNormas = n => n.tipo === "ficha" && D(n).k === "normas";
+// La función: cambios y actos del nivel superior, en orden (las normas van aparte, al final)
+const linea = () => childrenOf(null).filter(n => (n.tipo === "cambio" || n.tipo === "ficha") && !esNormas(n));
+
+let version = 0;
+function apply(res){
+  version = res.v;
+  index(res.nodos);
+  store.set(CACHE_KEY, JSON.stringify(res.nodos));
+  render();
+}
+async function load(){
+  if(!API){ setSync("off", "Sin conexión configurada"); return; }
+  try { apply(await apiGet("leer")); setSync("live", "Al día · se actualiza solo cada 20 s"); }
+  catch(e) { setSync("off", "Sin conexión · mostrando lo último guardado en este móvil"); }
+}
+// Pregunta cada 20 s si alguien ha cambiado algo; solo descarga el guion si hay versión nueva
+async function poll(){
+  if(document.hidden || !API) return;
+  try {
+    const r = await apiGet("version");
+    if(r.v !== version) await load();
+    else setSync("live", "Al día · se actualiza solo cada 20 s");
+  } catch(e) { setSync("off", "Sin conexión · mostrando lo último guardado en este móvil"); }
+}
+
+// ---------- Personas ----------
+const quienes = n => String(D(n).quien || "").split(",").map(s => s.trim()).filter(Boolean);
+const juntar = l => l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
+const esMia = n => !!yo && (quienes(n).includes(yo) || D(n).lado === "todos");
+const faltaYo = c => !!yo && String(D(c).faltan || "").includes(yo);
+
+// ---------- Vista ----------
+const moreBtn = (id, label) => `<button type="button" class="more" data-edit="${id}" aria-label="${esc(label)}">⋯</button>`;
+const addBtn = (parent, tipo, label, datos) =>
+  `<button type="button" class="add" data-add="${tipo}" data-parent="${parent || ""}"${datos ? ` data-datos="${esc(JSON.stringify(datos))}"` : ""}>+ ${esc(label)}</button>`;
+
+function tarea(t){
+  const q = quienes(t), cls = !yo ? "" : esMia(t) ? "mia" : "otra";
+  return `<li class="${cls}"><label for="k-${t.id}"><input type="checkbox" id="k-${t.id}" data-key="${t.id}"><span>${q.length ? `<span class="who">${esc(juntar(q))}</span> ` : ""}${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`;
+}
+const tareas = (padre, lado) => childrenOf(padre, "tarea").filter(t => (D(t).lado || "") === lado);
+const lista = items => items.length ? `<ul class="check">${items.map(tarea).join("")}</ul>` : "";
+const plana = items => `<ul class="plain">${items.map(t => `<li><span>${esc(D(t).t)}</span>${moreBtn(t.id, "Editar línea")}</li>`).join("")}</ul>`;
+
+function cambioView(c){
+  const d = D(c);
+  const mias = yo ? childrenOf(c.id, "tarea").filter(t => D(t).lado !== "queda" && esMia(t)).length : 0;
+  const chips = [];
+  if(d.faltan) chips.push(`<span class="chip">Sin ${esc(d.faltan)}</span>`);
+  if(yo) chips.push(faltaYo(c) ? `<span class="chip fuera">No estás en este cambio</span>`
+                               : `<span class="chip mia">${mias === 1 ? "Tú: 1 tarea" : `Tú: ${mias} tareas`}</span>`);
+  // Tu lado primero
+  const orden = yo && LADO_DE[yo] === "izq" ? ["izq", "der"] : ["der", "izq"];
+  const todos = tareas(c.id, "todos"), fotos = childrenOf(c.id, "foto");
+  return `<section class="momento cambio" id="${c.id}">
+    <div class="c-head"><div class="t">
+      <div class="c-n"><span>${esc(d.n || "Cambio")}</span><span class="time">${esc(d.time)}</span></div>
+      <h3>${esc(d.title || "Sin título")}</h3>
+      ${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}
+    </div>${moreBtn(c.id, "Editar cambio")}</div>
+    ${d.nota ? `<p class="nota">${esc(d.nota)}</p>` : ""}
+    <div class="queda"><div class="lab">Así queda el escenario</div>${plana(tareas(c.id, "queda"))}
+      <div class="adds">${addBtn(c.id, "tarea", "Línea", {lado:"queda"})}</div></div>
+    ${todos.length ? `<div class="bloque"><div class="lab">Todos</div>${lista(todos)}</div>` : ""}
+    <div class="lados">${orden.map(l => `<div class="lado bloque"><h4>${LADOS[l].nombre} <small>${LADOS[l].gente}</small></h4>
+      ${lista(tareas(c.id, l))}<div class="adds">${addBtn(c.id, "tarea", "Tarea " + LADOS[l].nombre.toLowerCase(), {lado:l})}</div></div>`).join("")}</div>
+    <div class="fotos"><div class="lab">Fotos${fotos.length ? ` · ${fotos.length}` : ""}</div><div class="fgrid">
+      ${fotos.map(f => `<div class="foto"><button type="button" class="ver" data-ver="${f.id}" aria-label="Ver foto"><img src="${esc(fotoUrl(f, 400))}" alt="Foto de ${esc(d.title)}" loading="lazy"></button><button type="button" class="x" data-del="${f.id}" aria-label="Quitar foto">✕</button></div>`).join("")}
+      <label class="upl" data-upl="${c.id}"><input type="file" accept="image/*" multiple data-cambio="${c.id}">+ Subir foto</label>
+    </div></div>
+    ${d.sena ? `<p class="sena"><b>Seña:</b> ${esc(d.sena)}</p>` : ""}
+  </section>`;
+}
+
+function actoView(a){
+  const d = D(a), prep = tareas(a.id, "prep");
+  return `<section class="momento acto" id="${a.id}">
+    <div class="a-head"><div class="t"><span class="a-label">${esc(d.label)}</span><h3>${esc(d.title || "Sin título")}</h3><span class="time">${esc(d.time)}</span></div>${moreBtn(a.id, "Editar acto")}</div>
+    ${d.music ? `<p class="info"><span class="k">Música</span><span class="music">${esc(d.music)}</span></p>` : ""}
+    ${d.escena ? `<p class="info escena"><span class="k">Escena</span>${esc(d.escena)}</p>` : ""}
+    ${prep.length ? `<div class="prep"><div class="lab">En este acto</div>${lista(prep)}</div>` : ""}
+    <div class="adds">${addBtn(a.id, "tarea", "Tarea en este acto", {lado:"prep"})}</div>
+  </section>`;
+}
+
+function normasView(f){
+  return `<details class="normas momento" id="normas">
+    <summary><h2>${esc(D(f).title || "Normas")}</h2>${moreBtn(f.id, "Editar título")}</summary>
+    ${childrenOf(f.id, "bloque").map(b => `<div class="bh"><h4>${esc(D(b).h || "Apartado")}</h4>${moreBtn(b.id, "Editar apartado")}</div>
+      ${plana(childrenOf(b.id, "tarea"))}<div class="adds">${addBtn(b.id, "tarea", "Línea")}</div>`).join("")}
+    <div class="adds" style="margin-top:14px">${addBtn(f.id, "bloque", "Apartado")}</div>
+  </details>`;
+}
+
+function navLabel(n){
+  if(n.tipo === "cambio") return /^cambio/i.test(D(n).n || "") ? D(n).n : "Previo";
+  return null;
+}
+function renderYo(){
+  $("yo").innerHTML = [["", "Todos"], ...PERSONAS.map(p => [p, p])]
+    .map(([v, t]) => `<button type="button" data-yo="${esc(v)}" aria-pressed="${v === yo}">${esc(t)}</button>`).join("");
+}
+
+function render(){
+  const meta = childrenOf(null, "meta")[0];
+  $("eyebrow").textContent = meta && D(meta).eyebrow || "";
+  $("lede").textContent = meta && D(meta).lede || "";
+  renderYo();
+  const items = linea(), normas = childrenOf(null, "ficha").find(esNormas);
+
+  const nav = [];
+  items.forEach(n => { const l = navLabel(n); if(l) nav.push([n.id, l]); });
+  const ultimo = items.map(n => n.tipo).lastIndexOf("cambio");
+  const fin = items.slice(ultimo + 1).find(n => n.tipo === "ficha");
+  if(fin) nav.push([fin.id, "Final"]);
+  if(normas) nav.push(["normas", "Normas"]);
+  $("nav").innerHTML = nav.map(([id, l]) => `<a href="#${id}" data-to="${id}">${esc(l)}</a>`).join("");
+
+  $("main").innerHTML = items.map(n => n.tipo === "cambio" ? cambioView(n) : actoView(n)).join("") +
+    `<div class="adds" style="margin-top:24px">${addBtn(null, "cambio", "Cambio")}${addBtn(null, "ficha", "Acto", {k:"acto"})}</div>` +
+    (normas ? normasView(normas) : "");
+
+  document.querySelectorAll("ul.check input").forEach(b => { b.checked = !!state[b.dataset.key]; });
+  updateProgress();
+  watchNav();
+}
+
+function updateProgress(){
+  let boxes = [...document.querySelectorAll("ul.check input")];
+  if(yo) boxes = boxes.filter(b => b.closest("li").classList.contains("mia"));
+  const hechas = boxes.filter(b => b.checked).length;
+  $("progress").textContent = yo ? `${yo}: ${hechas} de ${boxes.length} tareas marcadas` : `${hechas} de ${boxes.length} tareas marcadas`;
+}
+
+function watchNav(){
+  if(observer) observer.disconnect();
+  const links = [...document.querySelectorAll("#nav a")];
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){
+      const on = links.find(l => l.dataset.to === e.target.id);
+      if(!on) return;
+      links.forEach(l => l.classList.toggle("on", l === on));
+      $("nav").scrollLeft = on.offsetLeft - 16;
+    }});
+  }, {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".momento").forEach(s => observer.observe(s));
+}
+
+$("yo").addEventListener("click", e => {
+  const b = e.target.closest("[data-yo]");
+  if(!b) return;
+  yo = b.dataset.yo;
+  if(yo) store.set(YO_KEY, yo); else store.del(YO_KEY);
+  render();
+});
+
+$("main").addEventListener("change", e => {
+  if(e.target.matches("ul.check input")){
+    state[e.target.dataset.key] = e.target.checked;
+    store.set(KEY, JSON.stringify(state));
+    updateProgress();
+  } else if(e.target.matches("input[data-cambio]")){
+    subirFotos(e.target.dataset.cambio, [...e.target.files]);
+    e.target.value = "";
+  }
+});
+$("reset").addEventListener("click", () => {
+  document.querySelectorAll("ul.check input").forEach(b => b.checked = false);
+  state = {}; store.del(KEY); updateProgress();
+});
+
+// ---------- Clave del elenco ----------
+let claveWaiter = null;
+function pedirClave(){
+  return new Promise(resolve => {
+    claveWaiter = resolve;
+    $("claveErr").hidden = true; $("claveInput").value = "";
+    $("claveDlg").showModal(); $("claveInput").focus();
+  });
+}
+async function clave(){
+  const c = store.get(CLAVE_KEY);
+  return c || await pedirClave();
+}
+$("claveForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const c = $("claveInput").value.trim();
+  if(!c) return;
+  $("claveGo").disabled = true;
+  let res = null;
+  try { res = await apiPost({accion:"comprobar", clave:c}); } catch(err) {}
+  $("claveGo").disabled = false;
+  if(!res){ $("claveErr").textContent = "No hay conexión. Inténtalo de nuevo."; $("claveErr").hidden = false; return; }
+  if(!res.valida){ $("claveErr").textContent = "Esa no es la clave del elenco."; $("claveErr").hidden = false; return; }
+  store.set(CLAVE_KEY, c); $("logout").hidden = false;
+  $("claveDlg").close();
+  const w = claveWaiter; claveWaiter = null; if(w) w(c);
+});
+$("claveCancel").addEventListener("click", () => $("claveDlg").close());
+$("claveDlg").addEventListener("close", () => { const w = claveWaiter; claveWaiter = null; if(w) w(null); });
+$("logout").hidden = !store.get(CLAVE_KEY);
+$("logout").addEventListener("click", () => { store.del(CLAVE_KEY); $("logout").hidden = true; toast("Clave olvidada en este móvil."); });
+
+// Manda un cambio a Google con la clave; si la clave ya no vale, la vuelve a pedir
+const ACCION = {nodo_crear:"crear", nodo_editar:"editar", nodo_borrar:"borrar", nodo_intercambiar:"intercambiar", foto:"foto"};
+async function rpc(fn, args){
+  if(!API){ toast("La app no está conectada todavía.", true); return null; }
+  let c = await clave();
+  if(!c) return null;
+  toast("Guardando…");
+  const send = async c => { try { return await apiPost({accion:ACCION[fn], clave:c, ...args}); } catch(e) { return null; } };
+  let res = await send(c);
+  if(res && res.error === "clave"){
+    store.del(CLAVE_KEY); $("logout").hidden = true;
+    c = await pedirClave();
+    if(!c) return null;
+    res = await send(c);
+  }
+  if(!res || !res.ok){
+    toast(res && res.error && res.error !== "clave" ? `No se ha podido guardar: ${res.error}` : "No se ha podido guardar. Comprueba la conexión y vuelve a intentarlo.", true);
+    return null;
+  }
+  apply(res);
+  return res.id || true;
+}
+
+// ---------- Editar y añadir ----------
+const LADO_OPC = [["der","Derecha"],["izq","Izquierda"],["todos","Todos"],["queda","Así queda el escenario (sin casilla)"]];
+function campos(tipo, padre, d){
+  if(tipo === "meta") return [["eyebrow","Encabezado"],["lede","Presentación","area"]];
+  if(tipo === "cambio") return [["n","Nombre corto (Cambio 1…)"],["title","Título o música"],["time","Tiempo"],["faltan","Quién no está"],["nota","Aviso","area"],["sena","Quién hace la seña"]];
+  if(tipo === "ficha") return d.k === "normas" ? [["title","Título"]] : [["label","Acto (Acto 1…)"],["title","Título"],["time","Tiempo"],["music","Música"],["escena","Referencias de escena","area"]];
+  if(tipo === "bloque") return [["h","Título del apartado"]];
+  // Tareas: en las normas son líneas sueltas; en un acto, tareas de «En este acto»
+  const p = padre && byId.get(padre);
+  if(!p || p.tipo === "bloque") return [["t","Texto","area"]];
+  if(p.tipo === "ficha") return [["t","Tarea","area"],["quien","Quién","people"]];
+  return d.lado === "queda" ? [["t","Cómo queda","area"],["lado","Dónde va","lado"]]
+                            : [["t","Tarea","area"],["quien","Quién","people"],["lado","Lado","lado"]];
+}
+const NOMBRE = {meta:"portada", cambio:"cambio", ficha:"acto", bloque:"apartado", tarea:"tarea"};
+
+function describe(n){
+  const d = D(n);
+  switch(n.tipo){
+    case "tarea": return d.lado === "queda" || !d.lado && byId.get(n.padre)?.tipo === "bloque" ? `la línea «${d.t}»` : `la tarea «${d.t}»`;
+    case "bloque": return `el apartado «${d.h || "sin título"}» con todas sus líneas`;
+    case "ficha": return d.k === "normas" ? `«${d.title}» entero` : `«${d.label || "el acto"} · ${d.title || "sin título"}» con sus tareas`;
+    case "cambio": return `«${d.n || "el cambio"} · ${d.title || "sin título"}» con todas sus tareas y fotos`;
+    case "foto": return "esta foto";
+    default: return "este elemento";
+  }
+}
+
+function confirmar(texto){
+  return new Promise(resolve => {
+    $("confirmText").textContent = `Vas a quitar ${texto}.`;
+    const dlg = $("confirm");
+    const done = v => { dlg.close(); $("confirmYes").onclick = $("confirmNo").onclick = dlg.oncancel = null; resolve(v); };
+    $("confirmYes").onclick = () => done(true);
+    $("confirmNo").onclick = () => done(false);
+    dlg.oncancel = e => { e.preventDefault(); done(false); };
+    dlg.showModal(); $("confirmNo").focus();
+  });
+}
+async function quitar(n){
+  if(!n) return false;
+  if(!await confirmar(describe(n))) return false;
+  const ok = await rpc("nodo_borrar", {id:n.id});
+  if(ok) toast("Quitado.");
+  return !!ok;
+}
+
+// Hermanos con los que se puede subir o bajar
+function hermanos(n){
+  if(!n.padre) return linea();
+  if(n.tipo === "tarea" && byId.get(n.padre)?.tipo !== "bloque") return tareas(n.padre, D(n).lado || "");
+  return childrenOf(n.padre, n.tipo);
+}
+
+let sheetCtx = null; // {mode:"edit"|"add", node?, tipo, parent?, preset?}
+function openSheet(ctx){
+  sheetCtx = ctx;
+  const d = ctx.node ? D(ctx.node) : (ctx.preset || {});
+  const padre = ctx.node ? ctx.node.padre : ctx.parent;
+  const nombre = ctx.tipo === "ficha" && d.k === "normas" ? "normas" : NOMBRE[ctx.tipo];
+  $("sheetTitle").textContent = ctx.mode === "edit" ? `Editar ${nombre}` : `Añadir ${nombre}`;
+  $("sheetFields").innerHTML = campos(ctx.tipo, padre, d).map(([k, label, kind]) => {
+    const v = d[k] ?? "";
+    if(kind === "area") return `<label class="f"><span>${esc(label)}</span><textarea id="f-${k}" data-k="${k}">${esc(v)}</textarea></label>`;
+    if(kind === "people"){
+      const sel = String(v).split(",").map(s => s.trim());
+      return `<div class="f"><span>${esc(label)}</span><div class="people" data-k="${k}" data-kind="people">${PERSONAS.map(p =>
+        `<label><input type="checkbox" value="${esc(p)}"${sel.includes(p) ? " checked" : ""}> ${esc(p)}</label>`).join("")}</div></div>`;
+    }
+    if(kind === "lado") return `<label class="f"><span>${esc(label)}</span><select id="f-${k}" data-k="${k}">${LADO_OPC.map(([o, t]) =>
+      `<option value="${o}"${o === (v || "der") ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+    return `<label class="f"><span>${esc(label)}</span><input type="text" id="f-${k}" data-k="${k}" value="${esc(v)}"></label>`;
+  }).join("");
+  const movable = ctx.mode === "edit" && ctx.tipo !== "meta" && !esNormas(ctx.node);
+  $("sheetTools").hidden = ctx.mode !== "edit" || ctx.tipo === "meta";
+  $("sheetUp").hidden = $("sheetDown").hidden = !movable;
+  if(movable){
+    const sib = hermanos(ctx.node), i = sib.findIndex(s => s.id === ctx.node.id);
+    $("sheetUp").disabled = i <= 0; $("sheetDown").disabled = i >= sib.length - 1;
+  }
+  $("sheetErr").hidden = true;
+  $("sheet").showModal();
+  const first = $("sheetFields").querySelector("input[type=text],textarea");
+  if(first && ctx.mode === "add") first.focus();
+}
+
+function readSheet(){
+  const out = {...(sheetCtx.mode === "add" ? sheetCtx.preset || {} : {})};
+  $("sheetFields").querySelectorAll("[data-k]").forEach(el => {
+    const k = el.dataset.k;
+    if(el.dataset.kind === "people"){
+      const sel = [...el.querySelectorAll("input:checked")].map(i => i.value);
+      out[k] = sel.length ? sel.join(",") : null;
+    } else { const v = el.value.trim(); out[k] = v === "" ? null : v; }
+  });
+  return out;
+}
+
+$("sheetForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ctx = sheetCtx, datos = readSheet();
+  if(ctx.tipo === "tarea" && !datos.t){
+    $("sheetErr").textContent = "Escribe algo antes de guardar."; $("sheetErr").hidden = false; return;
+  }
+  $("sheetSave").disabled = true;
+  let ok;
+  if(ctx.mode === "edit") ok = await rpc("nodo_editar", {id:ctx.node.id, cambios:datos});
+  else {
+    const args = {padre:ctx.parent || null, tipo:ctx.tipo, datos};
+    // Lo nuevo del nivel superior va al final de la función
+    if(!ctx.parent) args.pos = Math.max(0, ...linea().map(n => n.pos)) + 1;
+    ok = await rpc("nodo_crear", args);
+  }
+  $("sheetSave").disabled = false;
+  if(ok){ $("sheet").close(); toast(ctx.mode === "edit" ? "Guardado para todo el elenco." : "Añadido para todo el elenco."); }
+});
+$("sheetCancel").addEventListener("click", () => $("sheet").close());
+$("sheetDel").addEventListener("click", async () => {
+  const n = sheetCtx && sheetCtx.node;
+  $("sheet").close();
+  await quitar(n);
+});
+async function mover(dir){
+  const n = sheetCtx.node, sib = hermanos(n), i = sib.findIndex(s => s.id === n.id), j = i + dir;
+  if(j < 0 || j >= sib.length) return;
+  $("sheet").close();
+  await rpc("nodo_intercambiar", {a:n.id, b:sib[j].id});
+}
+$("sheetUp").addEventListener("click", () => mover(-1));
+$("sheetDown").addEventListener("click", () => mover(1));
+
+$("editMeta").addEventListener("click", () => {
+  const meta = childrenOf(null, "meta")[0];
+  if(meta) openSheet({mode:"edit", node:meta, tipo:"meta"});
+  else openSheet({mode:"add", tipo:"meta", parent:null});
+});
+
+document.addEventListener("click", async e => {
+  const ed = e.target.closest("[data-edit]");
+  if(ed){ e.preventDefault(); const n = byId.get(ed.dataset.edit); if(n) openSheet({mode:"edit", node:n, tipo:n.tipo}); return; }
+  const ad = e.target.closest("[data-add]");
+  if(ad){ openSheet({mode:"add", tipo:ad.dataset.add, parent:ad.dataset.parent || null, preset:JSON.parse(ad.dataset.datos || "{}")}); return; }
+  const del = e.target.closest("[data-del]");
+  if(del){ await quitar(byId.get(del.dataset.del)); return; }
+  const ver = e.target.closest("[data-ver]");
+  if(ver){ abrirVisor(byId.get(ver.dataset.ver)); }
+});
+
+// ---------- Fotos ----------
+let visorNode = null;
+function abrirVisor(n){
+  if(!n) return;
+  visorNode = n;
+  $("visorImg").src = fotoUrl(n, 1600);
+  $("visor").showModal();
+}
+$("visorClose").addEventListener("click", () => $("visor").close());
+$("visorDel").addEventListener("click", async () => {
+  const n = visorNode;
+  $("visor").close();
+  await quitar(n);
+});
+
+// Reduce la foto a 1600 px para que suba rápido con poca cobertura
+async function comprimir(file){
+  let bmp;
+  try { bmp = await createImageBitmap(file, {imageOrientation:"from-image"}); }
+  catch(e) {
+    bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  }
+  const w0 = bmp.width, h0 = bmp.height, s = Math.min(1, 1600 / Math.max(w0, h0));
+  const w = Math.round(w0 * s), h = Math.round(h0 * s);
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .82));
+  return {blob, w, h};
+}
+
+async function subirFotos(cambioId, files){
+  if(!files.length) return;
+  if(!API){ toast("La app no está conectada todavía.", true); return; }
+  const c = await clave();
+  if(!c) return;
+  const box = document.querySelector(`[data-upl="${cambioId}"]`);
+  if(box) box.classList.add("busy");
+  let ok = 0;
+  for(const [i, f] of files.entries()){
+    toast(`Subiendo foto ${i + 1} de ${files.length}…`);
+    try {
+      const {blob, w, h} = await comprimir(f);
+      const b64 = await new Promise((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => res(String(fr.result).split(",")[1]);
+        fr.onerror = rej;
+        fr.readAsDataURL(blob);
+      });
+      const r = await rpc("foto", {padre:cambioId, b64, w, h});
+      if(r) ok++;
+    } catch(err) {
+      toast("No se ha podido subir una foto. Comprueba la conexión.", true);
+    }
+  }
+  const b2 = document.querySelector(`[data-upl="${cambioId}"]`);
+  if(b2) b2.classList.remove("busy");
+  if(ok) toast(ok === 1 ? "Foto subida para todo el elenco." : `${ok} fotos subidas para todo el elenco.`);
+}
+
+// ---------- Arranque ----------
+try {
+  const cached = JSON.parse(store.get(CACHE_KEY) || "null");
+  if(cached){ index(cached); render(); }
+} catch(e) {}
+
+if(API){
+  setInterval(poll, 20000);
+  window.addEventListener("online", load);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) poll(); });
+}
+load().then(() => {
+  let h = location.hash.slice(1);
+  if(h === "reparto"){ const c = linea().find(n => n.tipo === "cambio"); h = c ? c.id : ""; } // enlace antiguo
+  if(h === "normas" && $("normas")) $("normas").open = true;
+  if(h && $(h)) $(h).scrollIntoView();
+});
+</script>
+</body>
+</html>
