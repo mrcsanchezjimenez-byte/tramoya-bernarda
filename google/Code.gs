@@ -1300,3 +1300,183 @@ function reparto20261207() {
     lock.releaseLock();
   }
 }
+
+// ---------- Reorganización 2026-12-07 ----------
+// La función como una sola línea: cambios (tipo 'cambio') y actos/normas (tipo 'ficha', datos.k)
+// en el nivel superior, ordenados por pos. Cada tarea de un cambio lleva quien ('Marcos,Javier')
+// y mov: listo (tener listo antes) | sale | entra | mueve (se mueve en escena) | queda (resumen,
+// sin casilla). El lado (derecha/izquierda) se deduce de las personas. Las tareas de un acto
+// llevan mov: acto. Se reutilizan los ids de los cambios existentes para no perder sus fotos.
+const FUNCION_20261207 = [
+  { tipo: 'cambio', reusa: 'previo', datos: { n: 'Antes de empezar', title: 'Montaje previo', time: '5 min' },
+    listo: [['Luisa', 'Encajes preparados en el lateral derecho, fuera de escena'],
+            ['Rocío', 'Las 2 cestas (sábanas, costurero y abanicos) dentro del baúl']],
+    entra: [['Marcos,Javier,Luisa,Elena,Rocío,Cristina', 'Las 3 plataformas'],
+            ['Marcos,Javier,Luisa,Elena,Rocío,Cristina', 'Las 6 sillas del centro, desordenadas; bajo la tercera empezando por la izquierda, el canasto pequeño vacío'],
+            ['Marcos,Javier', 'Las 4 sillas del fondo de la derecha y la central'],
+            ['Elena', 'Las 4 sillas del fondo de la izquierda'],
+            ['Elena', 'Silla gris, junto al baúl'],
+            ['Rocío,Cristina', 'Baúl, con las telas dentro y las botas delante'],
+            ['Cristina', 'Galán de noche con la chaqueta y perchero con el sombrero gris'],
+            ['Cristina', 'Cubo y avíos de limpieza de la criada']],
+    queda: ['3 plataformas', '9 sillas del fondo: 1 centrada y 4 a cada lado', '6 sillas desordenadas en el centro, con el canasto',
+            'Baúl con las botas delante y la silla gris al lado', 'Galán con la chaqueta y perchero con el sombrero', 'Cubo de la criada'] },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 1', title: 'Duelo', time: '28 min',
+      escena: 'Abanicos; maltrato a Angustias; «Suave dulzarrona»; Bernarda / Poncia; Martirio / Amelia / Magdalena; entra Adela; María Josefa.' } },
+
+  { tipo: 'cambio', reusa: 'c1', datos: { n: 'Cambio 1', title: 'La tarara', time: '4 min', faltan: 'Luisa (actúa en el acto 1)', sena: 'Marcos / Elena' },
+    listo: [['Marcos', 'Lebrillo, jarra y taburete en el lateral derecho'],
+            ['Marcos', 'Cesta pequeña con encajes a mano']],
+    sale:  [['Elena,Cristina', 'Baúl, en cuanto Rocío saque las cestas'],
+            ['Elena', 'Silla gris y botas'],
+            ['Cristina', 'Galán con la chaqueta y perchero con el sombrero'],
+            ['Cristina', 'Cubo y avíos de la criada']],
+    entra: [['Marcos', 'Lebrillo, jarra y taburete'],
+            ['Marcos', 'Cesta pequeña con encajes, al lateral derecho']],
+    mueve: [['Rocío', 'Saca las 2 cestas del baúl y las deja delante de las sillas'],
+            ['Javier,Rocío', '5 de las 6 sillas del centro, en semicírculo'],
+            ['Javier', 'La sexta silla, un poco retirada en la esquina derecha']],
+    queda: ['Siguen las 3 plataformas y las 9 sillas del fondo', '5 sillas en semicírculo y la sexta en la esquina derecha',
+            'Las 2 cestas delante de las sillas', 'Lebrillo, jarra y taburete', 'Cesta de encajes en el lateral derecho'] },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 2', title: 'Cosen', time: '15 min', music: 'Anda jaleo', escena: 'Todas; Poncia / Adela / Martirio.' } },
+
+  { tipo: 'cambio', reusa: 'c2', datos: { n: 'Cambio 2', title: 'Descanso', time: '', faltan: 'Javier (entra en el acto 3)', sena: 'Marcos / Elena',
+      nota: 'Sin telón y con el público en la sala: todo con calma y en silencio.' },
+    listo: [['Marcos,Luisa', 'Reja y cama derechas, en el lateral derecho'],
+            ['Elena,Rocío,Cristina', 'Reja y cama izquierdas, en el lateral izquierdo']],
+    sale:  [['Marcos', 'Las 4 sillas del fondo de la derecha y la central'],
+            ['Elena', 'Las 4 sillas del fondo de la izquierda'],
+            ['Luisa', 'Sillas del semicírculo de la derecha y la de la esquina, menos una (se queda para la reja)'],
+            ['Rocío,Cristina', 'Sillas del semicírculo de la izquierda, menos una (se queda para la reja)'],
+            ['Rocío,Cristina', 'Las 2 cestas'],
+            ['Marcos,Luisa', 'Lebrillo, jarra, taburete y cesta de encajes']],
+    entra: [['Marcos,Luisa', 'Reja y cama derechas'],
+            ['Elena,Rocío,Cristina', 'Reja y cama izquierdas']],
+    mueve: [['Luisa', 'Una silla delante de la reja derecha'],
+            ['Rocío', 'Una silla delante de la reja izquierda, enfrentada a la de la derecha'],
+            ['Rocío', 'Abanicos a mano en el lateral izquierdo para la escena 20']],
+    queda: ['Siguen las 3 plataformas', '2 rejas y 2 camas, una de cada a cada lado', '2 sillas, una delante de cada reja, enfrentadas',
+            'Nada más en escena'] },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 3', title: 'Las rejas', time: '4 min', music: 'Herida de amor' } },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 4', title: 'El retrato', time: '14 min',
+      escena: 'Martirio / Amelia; entra Bernarda; los velos; maltrato a Martirio; Bernarda / Poncia; cotilleo.' } },
+
+  { tipo: 'cambio', reusa: 'c3', datos: { n: 'Cambio 3', title: 'Nana del caballo grande (El lagarto)', time: '4 min', sena: 'Marcos / Elena' },
+    listo: [['Marcos', 'Mesa de la cena montada y servida (están en los postres), lista para entrar rodando'],
+            ['Marcos', 'Encender la piedra de la olla justo antes del cambio'],
+            ['Rocío', 'Ventanal en el lateral izquierdo'],
+            ['Rocío', 'Silla de Bernarda con su alza'],
+            ['Luisa', 'Sillas de la derecha de la mesa y la silla gris']],
+    sale:  [['Marcos,Javier', 'Reja y cama derechas'],
+            ['Elena,Cristina', 'Reja y cama izquierdas; ya fuera, desatornillan el cabecero de una cama para el último acto (con la música, sin herramientas eléctricas)'],
+            ['Rocío', 'Abanicos']],
+    entra: [['Marcos,Javier', 'La mesa, rodando, ya montada'],
+            ['Rocío', 'Ventanal'],
+            ['Luisa', 'La silla que preside por la derecha, las 2 de la derecha de la fila y la silla gris (a la derecha, un poco más cerca del público que la mesa)'],
+            ['Rocío', 'La silla que preside por la izquierda y las 2 de la izquierda de la fila. La de Bernarda, con alza, en el segundo puesto empezando por la izquierda']],
+    queda: ['Mesa servida en el centro y ventanal', '6 sillas en la mesa: 4 en fila y 2 que presiden',
+            'Bernarda: la segunda de la fila empezando por la izquierda (vista desde el público), sin contar la que preside. Silla con alza',
+            'Silla gris a la derecha, un poco más cerca del público. En total, 7 sillas', 'Cabecero apartado para el último acto'] },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 5', title: 'Cena', time: '11 min', escena: '«Estética Leonardo da Vinci»; Poncia / Criada.' },
+    acto: [['Cristina', 'Ayuda a Elena a preparar el caballo']] },
+
+  { tipo: 'cambio', reusa: 'c4', datos: { n: 'Cambio 4', title: 'Romance de la luna luna', time: '4 min', faltan: 'Elena y Javier', sena: 'Marcos / Rocío' },
+    listo: [['Rocío,Cristina', 'Banco, sin cabecero, en el lateral izquierdo'],
+            ['Cristina', 'Escopeta para Bernarda'],
+            ['Rocío', 'Comprobar la paja en el vestido de Adela']],
+    sale:  [['Marcos,Luisa', 'La mesa entera, rodando, con todo encima'],
+            ['Luisa', 'Sillas de la derecha y la silla gris'],
+            ['Rocío', 'Sillas de la izquierda, con la de Bernarda'],
+            ['Rocío', 'Ventanal']],
+    entra: [['Rocío,Cristina', 'Banco al centro, sin cabecero'],
+            ['Cristina', 'Escopeta, preparada para Bernarda']],
+    queda: ['Banco en el centro, sin cabecero', 'Escopeta preparada para Bernarda', 'Nada más en escena'] },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 6', title: 'Disparo', time: '15 min', escena: 'María Josefa; Martirio / Adela.' } },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 7', title: 'Coreografía de movimientos', time: '5 min', music: 'Verde que te quiero verde' },
+    acto: [['Marcos,Cristina', 'Entra el caballo antes de empezar y sale al terminar, si no lo lleva Elena']] },
+
+  { tipo: 'ficha', datos: { k: 'acto', label: 'Acto 8', title: 'Telón y saludo', music: 'La tarara' } },
+
+  { tipo: 'ficha', datos: { k: 'normas', title: 'Normas y ensayos' },
+    bloques: [
+      ['La seña de «listos»', [
+        'Cada lado termina su lista y comprueba que no queda nada suyo en escena',
+        'Marcos en la derecha y Elena en la izquierda (Rocío en el cambio 4) encienden una linterna pequeña con luz azul hacia el suelo, mirando al otro lateral',
+        'Con los dos lados encendidos, quien da paso a las actrices les hace la señal (toque en el hombro o pulgar arriba). Nunca de palabra',
+        'Si un lado no ha encendido, nadie sale, aunque la música esté acabando',
+      ]],
+      ['Ruido', [
+        'Levantar siempre, nunca arrastrar. Sillas de una en una o de dos en dos, apoyando las cuatro patas a la vez',
+        'Mover solo mientras suena la música del cambio. Durante las escenas, entre cajas solo se prepara lo que está lejos del escenario',
+        'Calzado de suela blanda, ropa negra y nada que suene: llaves, pulseras, móvil en silencio y sin pantalla',
+        'Idea, sabiendo que vamos tarde: fieltros en las patas de sillas, banco, taburete y bases de las rejas. Si no da tiempo, lo suplimos levantando y apoyando con cuidado',
+      ]],
+      ['Ensayos de esta semana', [
+        'Martes 8: cambios a cámara lenta y cronometrados. Marcamos con cinta de carrocero dónde va cada cosa y confirmamos por qué lado sale',
+        'Miércoles 9: cambios a velocidad real con su música. Una persona escucha desde el patio de butacas y apunta cada ruido',
+        'Jueves 10: pasada completa como en la función, sin parar. Comprobamos que cada cambio cabe en su música y que la seña funciona en los dos lados',
+      ]],
+      ['Por confirmar el martes', [
+        'Por qué lado salen el baúl, el galán, el perchero, el cubo de la criada, la mesa, el ventanal y el banco (aquí van por el lado que parece más cercano)',
+        'Si las 2 sillas de las rejas se quedan para la cena o salen en el cambio 3',
+      ]],
+    ] },
+];
+
+// Construye la nueva lista de nodos a partir de los datos actuales (sin tocar nada fuera de la función)
+function nuevaFuncion20261207(d, uuid) {
+  const cambios = d.nodos.filter(n => n.tipo === 'cambio');
+  const busca = {
+    previo: cambios.find(n => (n.datos.kind || '') === 'Montaje tramoya'),
+    c1: cambios.find(n => (n.datos.title || '') === 'La tarara'),
+    c2: cambios.find(n => (n.datos.kind || '') === 'Telón y descanso'),
+    c3: cambios.find(n => /^Nana/.test(n.datos.title || '')),
+    c4: cambios.find(n => /^Romance/.test(n.datos.title || '')),
+  };
+  Object.keys(busca).forEach(k => { if (!busca[k]) throw new Error('No encuentro el cambio ' + k); });
+  const meta = d.nodos.find(n => n.tipo === 'meta');
+  const reusados = Object.keys(busca).map(k => busca[k].id);
+  const fotos = d.nodos.filter(n => n.tipo === 'foto' && reusados.indexOf(n.padre) >= 0);
+  const nodos = [];
+  if (meta) nodos.push({ id: meta.id, padre: null, tipo: 'meta', pos: 0, datos: {
+    eyebrow: meta.datos.eyebrow || 'Taller de Teatro · Valverde del Camino',
+    lede: 'Guion de tramoya, cambio a cambio. Elige tu nombre y verás primero tu lista de tareas; debajo, el guion completo. Las casillas se guardan solo en tu móvil.' } });
+  const add = (id, padre, tipo, pos, datos) => { nodos.push({ id: id || uuid(), padre: padre, tipo: tipo, pos: pos, datos: limpio(datos) }); return nodos[nodos.length - 1].id; };
+  FUNCION_20261207.forEach((it, i) => {
+    const id = add(it.reusa ? busca[it.reusa].id : null, null, it.tipo, i + 1, it.datos);
+    let p = 1;
+    ['listo', 'sale', 'entra', 'mueve', 'acto'].forEach(mov => (it[mov] || []).forEach(([q, t]) => add(null, id, 'tarea', p++, { t: t, quien: q, mov: mov })));
+    (it.queda || []).forEach(t => add(null, id, 'tarea', p++, { t: t, mov: 'queda' }));
+    (it.bloques || []).forEach(([h, lineas], j) => {
+      const b = add(null, id, 'bloque', j + 1, { h: h });
+      lineas.forEach((t, k) => add(null, b, 'tarea', k + 1, { t: t }));
+    });
+  });
+  fotos.forEach(f => nodos.push(f));
+  return nodos;
+}
+
+function reorganizar20261207() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    if (d.nodos.some(n => n.tipo === 'ficha' && n.datos.k === 'normas')) throw new Error('Ya está reorganizado; no se repite.');
+    // Copia de seguridad en la carpeta de la app antes de cambiar nada
+    subirArchivo({ name: 'respaldo-antes-de-reorganizar-2026-12-07.json', parents: [props().getProperty('FOLDER_ID')], mimeType: 'application/json' },
+      Utilities.newBlob(JSON.stringify(d), 'application/json').getBytes(), 'application/json');
+    const antes = d.nodos.length;
+    d.nodos = nuevaFuncion20261207(d, () => Utilities.getUuid());
+    guardar(d);
+    Logger.log('Reorganizado: ' + antes + ' elementos antes, ' + d.nodos.length + ' ahora. Copia de seguridad guardada en la carpeta Tramoya · app.');
+  } finally {
+    lock.releaseLock();
+  }
+}

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: muro encalado; una columna de "fichas de regiduría" por acto, con barra de actos fija arriba para saltar en la función.
-   Todo se edita en el sitio: cada elemento lleva su botón ⋯ y cada lista su botón para añadir. */
+/* Layout: la función como una sola línea. Los cambios son tarjetas grandes (así queda + quién hace qué
+   por lado); los actos, tarjetas mínimas entre medias. Arriba, «¿Quién eres?» resalta lo tuyo. */
 :root{
   --bg:#f6f6f2; --surface:#ffffff; --fg:#141413; --muted:#6a6a62; --line:#dcdcd4;
   --accent:#2f5b3c; --accent-soft:#e3ece4; --change:#7a2e2e; --change-soft:#f3e6e4;
@@ -39,18 +39,22 @@ h1 em{font-weight:500}
 .sync.live::before{background:var(--accent)}
 .sync.off::before{background:var(--change)}
 
+/* ¿Quién eres? */
+.yo{margin-top:18px}
+.yo .lab{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.yo .opts{display:flex;flex-wrap:wrap;gap:6px}
+.yo button{font:700 14px/1 var(--f-body);padding:9px 14px}
+.yo button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
 nav.acts{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:18px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 nav.acts::-webkit-scrollbar{display:none}
 nav.acts a{flex:none;font:500 13px/1 var(--f-mono);color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--surface)}
 nav.acts a:hover,nav.acts a:focus-visible{border-color:var(--accent);outline:none}
 nav.acts a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
-h2{font:500 13px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:36px 0 12px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
-
-/* Botones de edición: discretos pero siempre a mano */
 button{font:700 14px/1 var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
 button:hover{border-color:var(--fg)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.55;cursor:default}
 button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 button.danger{color:var(--change);border-color:color-mix(in srgb,var(--change) 40%,var(--line))}
@@ -60,80 +64,102 @@ button.danger.solid{background:var(--change);border-color:var(--change);color:va
 .add{font:700 13px/1 var(--f-body);padding:8px 12px;border-style:dashed;background:transparent;color:var(--muted)}
 .add:hover{color:var(--fg)}
 .adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-
-/* Orden de función */
-ol.order{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-ol.order li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px}
-ol.order a{flex:1;min-width:0;display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:baseline;padding:12px 4px;color:inherit;text-decoration:none}
-ol.order a:hover .what{text-decoration:underline;text-underline-offset:3px}
-.tag{font:500 12px/1 var(--f-mono);color:var(--muted)}
-li.chg .tag{color:var(--change)}
-li.chg .what{font-style:italic}
-.what{min-width:0}
 .time{font:500 14px/1 var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.note{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:62ch}
+.lab{font:500 12px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 
-/* Fichas */
-section.act{margin-top:40px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
-.act-head{display:flex;align-items:flex-end;gap:8px;border-bottom:2px solid var(--fg);padding-bottom:8px}
-.act-head .t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-.act-head h3{font:700 clamp(26px,5.5vw,36px)/1.05 var(--f-display);margin:0;text-wrap:balance}
-.act-head h3 small{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.act-head .time{font-size:16px}
-.block{margin-top:18px}
-.bh{display:flex;align-items:center;gap:6px;margin:0 0 4px}
-.bh h4{flex:1;min-width:0;font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;margin:0}
-.keep{font-size:14px;color:var(--muted);margin:0 0 8px}
-.keep b{color:var(--fg);font-weight:700}
+/* Línea de la función */
+.momento{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
 
-ul.check{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-ul.check li{display:flex;align-items:flex-start;gap:2px}
-ul.check label{flex:1;min-width:0;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:9px 10px;border-radius:8px;cursor:pointer}
+/* Actos: tarjeta mínima entre cambios */
+.acto{margin-top:22px;padding:12px 0 4px;border-top:1px solid var(--line)}
+.a-head{display:flex;align-items:flex-start;gap:8px}
+.a-head .t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.a-label{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.acto h3{font:700 22px/1.15 var(--f-display);margin:0}
+.acto .info{margin:4px 0 0;font-size:15px}
+.acto .info .k{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.music{font-family:var(--f-display);font-style:italic;font-size:17px}
+.escena{color:var(--muted);font-size:14px}
+.acto .prep{margin-top:8px}
+
+/* Cambios: la tarjeta importante */
+.cambio{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.c-head{display:flex;align-items:flex-start;gap:8px}
+.c-head .t{flex:1;min-width:0}
+.c-n{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--change)}
+.cambio h3{font:700 clamp(24px,5.5vw,30px)/1.1 var(--f-display);margin:6px 0 0;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:700 13px/1 var(--f-body);padding:6px 10px;border-radius:999px;background:var(--change-soft);color:var(--change)}
+.chip.mia{background:var(--accent);color:var(--bg)}
+.chip.fuera{background:var(--line);color:var(--fg)}
+.nota{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.bloque{margin-top:16px}
+/* Secciones de un cambio: tener listo antes · sale · entra · se mueve en escena */
+.sec{margin-top:16px}
+.sec h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:700 17px/1.2 var(--f-body);margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid currentColor}
+.sec h4 small{font:400 13px/1.2 var(--f-body);color:var(--muted)}
+.sec-listo h4{color:var(--muted)}
+.sec-sale h4{color:var(--change)}
+.sec-entra h4{color:var(--accent)}
+.sec-mueve h4{color:var(--fg)}
+.side{display:inline-block;font:500 11px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 5px;margin-right:6px;vertical-align:1px}
+details.queda{background:var(--bg);border-radius:10px;padding:4px 6px 4px 12px;margin-top:16px}
+details.queda > summary{cursor:pointer;padding:8px 0;font:500 12px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sena{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.sena b{font-weight:700}
+
+ul.plain,ul.check{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+ul.plain li{display:flex;align-items:flex-start;gap:4px;padding:5px 0}
+ul.plain li > span{flex:1;min-width:0;padding-top:4px}
+ul.plain li > span::before{content:"·";margin-right:8px;color:var(--muted)}
+ul.check li{display:flex;align-items:flex-start;gap:2px;border-radius:8px}
+ul.check label{flex:1;min-width:0;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:9px 8px;border-radius:8px;cursor:pointer}
 ul.check li .more{margin-top:4px}
 ul.check label:hover{background:var(--accent-soft)}
 ul.check input{appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--fg);border-radius:4px;display:grid;place-content:center;cursor:pointer;background:var(--surface)}
 ul.check input:checked{background:var(--accent);border-color:var(--accent)}
 ul.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 ul.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.who{font-weight:700}
+.who::after{content:" ·"}
+li.mia{background:var(--accent-soft)}
+li.mia .who{color:var(--accent)}
+li.otra{opacity:.45}
 
-.refs{display:grid;gap:8px;font-size:15px;margin-top:6px}
-.refs p{margin:0}
-.refs .k{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px}
-.music{font-family:var(--f-display);font-style:italic;font-size:18px}
-.ptext{margin:0 0 6px}
-
-.change{margin-top:22px;background:var(--change-soft);border-radius:10px;padding:12px 12px 12px 14px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
-.change .ch-head{display:flex;align-items:flex-start;gap:8px}
-.change .ch-head .t{flex:1;min-width:0}
-.change .ch-kind{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
-.change .ch-kind span:first-child{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--change)}
-.change .ch-title{font:500 italic 20px/1.2 var(--f-display);margin:6px 0 8px}
-.change ul.check label:hover{background:color-mix(in srgb,var(--change) 12%,transparent)}
-.change ul.check input:checked{background:var(--change);border-color:var(--change)}
-.change .add{border-color:color-mix(in srgb,var(--change) 35%,var(--line))}
-
-.fotos{margin-top:12px}
-.fotos .lab{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--change);margin-bottom:8px}
+.fotos{margin-top:14px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.foto{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--surface);max-width:100%}
+.foto{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--bg);max-width:100%}
 .foto > button.ver{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}
 .foto > button.ver:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .foto img{width:100%;height:100%;object-fit:cover;display:block}
 .foto .x{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border-radius:50%;background:var(--scrim);border:0;color:#fff;font:700 14px/1 var(--f-body);display:grid;place-items:center}
-.upl{aspect-ratio:1;border:1px dashed color-mix(in srgb,var(--change) 45%,var(--line));border-radius:8px;display:grid;place-items:center;text-align:center;font:700 13px/1.3 var(--f-body);color:var(--change);cursor:pointer;padding:8px}
+.upl{aspect-ratio:1;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;text-align:center;font:700 13px/1.3 var(--f-body);color:var(--muted);cursor:pointer;padding:8px}
 .upl:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .upl input{position:absolute;width:1px;height:1px;opacity:0}
 .upl.busy{opacity:.6;cursor:progress}
 
-/* Reparto de tramoyistas: líneas «Persona: tarea», sin casillas */
-section.reparto{background:var(--accent-soft);border-radius:12px;padding:14px 14px 16px}
-section.reparto .act-head{border-color:var(--accent)}
-ul.lines{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-ul.lines li{display:flex;align-items:flex-start;gap:4px;padding:7px 4px 7px 10px;border-radius:8px}
-ul.lines li > span{flex:1;min-width:0;padding-top:4px}
-ul.lines li b{font-weight:700}
-ul.lines li:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.count{margin-top:10px;font:500 13px/1.3 var(--f-mono);color:var(--fg);background:var(--accent-soft);padding:8px 10px;border-radius:6px}
+/* Tus tareas: lo tuyo, en orden de función, antes del guion completo */
+section.mias{margin-top:22px;background:var(--accent-soft);border-radius:14px;padding:14px 14px 10px}
+section.mias h2{font:700 clamp(24px,5.5vw,30px)/1.1 var(--f-display);margin:0}
+section.mias > .nota{margin:6px 0 4px}
+.mi-mom{margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.mi-mom h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;font:700 18px/1.2 var(--f-display);margin:0 0 4px}
+.mi-mom h3 a{font:700 13px/1 var(--f-body);color:var(--accent)}
+.mi-mom .lab{margin-top:8px}
+section.mias li.mia{background:var(--surface)}
+.guion-t{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:32px 0 0;padding-top:14px;border-top:2px solid var(--fg)}
+#quienDlg .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#quienDlg .opts button{padding:14px 10px;font-size:17px}
+
+/* Normas, plegadas al final */
+details.normas{margin-top:36px;border-top:2px solid var(--fg);padding-top:6px}
+details.normas > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 0}
+details.normas > summary::-webkit-details-marker{display:none}
+details.normas > summary h2{flex:1;margin:0;font:700 24px/1.1 var(--f-display)}
+details.normas > summary::after{content:"Ver";font:700 13px/1 var(--f-body);color:var(--muted)}
+details.normas[open] > summary::after{content:"Ocultar"}
+.normas .bh{display:flex;align-items:center;gap:6px;margin-top:14px}
+.normas .bh h4{flex:1;margin:0;font:700 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
 
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
 .foot-btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -146,22 +172,22 @@ dialog::backdrop{background:var(--scrim)}
   dialog.sheet{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:16px 16px 0 0;max-height:92dvh}
 }
 .dlg{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
-.dlg h2{margin:0;font:700 22px/1.15 var(--f-display);letter-spacing:0;text-transform:none;color:var(--fg)}
+.dlg h2{margin:0;font:700 22px/1.15 var(--f-display);color:var(--fg)}
 .dlg p{margin:0}
 .dlg .f{display:grid;gap:4px}
 .dlg .f > span{font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dlg input[type=text],.dlg input[type=password],.dlg textarea,.dlg select{width:100%;font:16px/1.4 var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .dlg textarea{resize:vertical;min-height:84px}
-.dlg .chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.dlg .people{display:flex;flex-wrap:wrap;gap:6px}
+.dlg .people label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:15px;cursor:pointer}
+.dlg .people input{accent-color:var(--accent)}
 .dlg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 .dlg .row .g{display:flex;flex-wrap:wrap;gap:8px}
-/* Guardar y Cancelar siempre a la vista aunque la hoja sea larga */
-#sheetForm > .row:last-child{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--surface);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-18px - env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .dlg .err{color:var(--change);font-size:14px}
 .dlg .hint{color:var(--muted);font-size:13px}
+#sheetForm > .row:last-child{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--surface);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-18px - env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 #visor{width:min(960px,calc(100vw - 16px));background:#000}
 #visor img{display:block;max-width:100%;max-height:calc(100dvh - 110px);margin:0 auto}
-#visor .row{padding:10px;background:var(--surface)}
 
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 #toast.bad{background:var(--change)}
@@ -175,11 +201,15 @@ dialog::backdrop{background:var(--scrim)}
     <h1>La Casa de <em>Bernarda Alba</em></h1>
     <p class="lede" id="lede"></p>
     <span class="sync" id="sync">Conectando…</span>
+    <div class="yo">
+      <div class="lab">¿Quién eres?</div>
+      <div class="opts" id="yo" role="group" aria-label="Elige tu nombre"></div>
+    </div>
   </header>
 
-  <nav class="acts" id="nav" aria-label="Ir a un acto"></nav>
+  <nav class="acts" id="nav" aria-label="Ir a un momento de la función"></nav>
 
-  <main id="main"><p class="note">Cargando el guion…</p></main>
+  <main id="main"><p class="nota">Cargando el guion…</p></main>
 
   <footer>
     <span class="progress" id="progress"></span>
@@ -212,6 +242,16 @@ dialog::backdrop{background:var(--scrim)}
       </span>
     </div>
   </form>
+</dialog>
+
+<!-- Primera vez: ¿quién eres? -->
+<dialog id="quienDlg" aria-labelledby="quienTitle">
+  <div class="dlg">
+    <h2 id="quienTitle">¿Quién eres?</h2>
+    <p>Te enseño primero tu lista de tareas. Debajo tienes el guion completo con las de todos, y puedes cambiar de nombre arriba cuando quieras.</p>
+    <div class="opts" id="quienOpts"></div>
+    <button type="button" id="quienTodos">Solo quiero mirarlo todo</button>
+  </div>
 </dialog>
 
 <!-- Confirmación antes de quitar -->
@@ -262,9 +302,19 @@ dialog::backdrop{background:var(--scrim)}
 // ---------- Configuración ----------
 // Dirección del script de Google (google/Code.gs) publicado como aplicación web
 const API = "https://script.google.com/macros/s/AKfycbwKr2G5yQF8MqNw1vRCW0zxkMqQuVqiW4BQ0tAf7jvNhXRrIgjO7_OHWOR8SxCHqDRK/exec";
-const KEY = "tramoya-bernarda-v3";        // casillas marcadas en este móvil
+const KEY = "tramoya-bernarda-v4";        // casillas marcadas en este móvil
+const YO_KEY = "tramoya-bernarda-yo";
 const CLAVE_KEY = "tramoya-bernarda-clave";
 const CACHE_KEY = "tramoya-bernarda-cache";
+const PERSONAS = ["Marcos", "Javier", "Luisa", "Elena", "Rocío", "Cristina"];
+// Secciones de cada cambio, en el orden en que se trabaja
+const SECCIONES = [
+  ["listo", "Tener listo antes", "entre bastidores"],
+  ["sale", "Sale", "del escenario"],
+  ["entra", "Entra", "al escenario"],
+  ["mueve", "Se mueve en escena", "ya está y se recoloca"],
+];
+const LADO_DE = {Marcos: "der", Javier: "der", Luisa: "der", Elena: "izq", "Rocío": "izq", Cristina: "izq"};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -273,6 +323,7 @@ const store = {
   set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} },
   del(k){ try { localStorage.removeItem(k); } catch(e) {} },
 };
+const D = n => n.datos || {};
 const fotoUrl = (n, size) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(D(n).file || "")}&sz=w${size}`;
 
 // GET para leer; POST como texto plano para que el navegador no pida permisos extra a Google
@@ -291,7 +342,9 @@ let nodes = [], byId = new Map(), kids = new Map();
 let observer = null;
 let state = {};
 try { state = JSON.parse(store.get(KEY) || "{}"); } catch(e) {}
-store.del("tramoya-bernarda-llave"); // llave de GitHub de la versión anterior, ya no se usa
+// yo: nombre elegido en este móvil; "todos" guardado significa que ya eligió «mirarlo todo»
+const yoGuardado = store.get(YO_KEY);
+let yo = PERSONAS.includes(yoGuardado) ? yoGuardado : "";
 
 function toast(msg, bad){
   const t = $("toast"); t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
@@ -307,6 +360,9 @@ function index(list){
   kids.forEach(a => a.sort((x,y) => x.pos - y.pos));
 }
 const childrenOf = (id, tipo) => (kids.get(id || "root") || []).filter(n => !tipo || n.tipo === tipo);
+const esNormas = n => n.tipo === "ficha" && D(n).k === "normas";
+// La función: cambios y actos del nivel superior, en orden (las normas van aparte, al final)
+const linea = () => childrenOf(null).filter(n => (n.tipo === "cambio" || n.tipo === "ficha") && !esNormas(n));
 
 let version = 0;
 function apply(res){
@@ -330,100 +386,132 @@ async function poll(){
   } catch(e) { setSync("off", "Sin conexión · mostrando lo último guardado en este móvil"); }
 }
 
+// ---------- Personas ----------
+const quienes = n => String(D(n).quien || "").split(",").map(s => s.trim()).filter(Boolean);
+const juntar = l => l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
+const esMia = n => !!yo && quienes(n).includes(yo);
+// El lado se deduce de quién lo hace
+function lado(n){
+  const q = quienes(n);
+  if(!q.length) return "";
+  if(q.length === PERSONAS.length) return "";
+  const l = new Set(q.map(p => LADO_DE[p]));
+  return l.size > 1 ? "Ambos lados" : l.has("der") ? "Dcha" : "Izda";
+}
+const faltaYo = c => !!yo && String(D(c).faltan || "").includes(yo);
+
 // ---------- Vista ----------
-const D = n => n.datos || {};
 const moreBtn = (id, label) => `<button type="button" class="more" data-edit="${id}" aria-label="${esc(label)}">⋯</button>`;
-const addBtn = (parent, tipo, label, cls = "add") => `<button type="button" class="${cls}" data-add="${tipo}" data-parent="${parent || ""}">+ ${esc(label)}</button>`;
+const addBtn = (parent, tipo, label, datos) =>
+  `<button type="button" class="add" data-add="${tipo}" data-parent="${parent || ""}"${datos ? ` data-datos="${esc(JSON.stringify(datos))}"` : ""}>+ ${esc(label)}</button>`;
 
-function tasks(parentId){
-  const list = childrenOf(parentId, "tarea");
-  if(!list.length) return "";
-  return `<ul class="check">${list.map(t => `<li><label for="k-${t.id}"><input type="checkbox" id="k-${t.id}" data-key="${t.id}"><span>${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`).join("")}</ul>`;
+function tarea(t, pref = ""){
+  const q = quienes(t), cls = !yo ? "" : esMia(t) ? "mia" : "otra", l = lado(t);
+  const quien = q.length === PERSONAS.length ? "Todos" : juntar(q);
+  return `<li class="${cls}"><label for="${pref}k-${t.id}"><input type="checkbox" id="${pref}k-${t.id}" data-key="${t.id}"><span>${l ? `<span class="side">${esc(l)}</span>` : ""}${q.length ? `<span class="who">${esc(quien)}</span> ` : ""}${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`;
 }
+const tareas = (padre, mov) => childrenOf(padre, "tarea").filter(t => (D(t).mov || "") === mov);
+const lista = (items, pref = "") => items.length ? `<ul class="check">${items.map(t => tarea(t, pref)).join("")}</ul>` : "";
 
-function blockView(b){
-  const d = D(b);
-  let h = `<div class="block"><div class="bh"><h4>${esc(d.h || "Bloque")}</h4>${moreBtn(b.id, "Editar bloque")}</div>`;
-  if(d.text) h += `<p class="ptext">${esc(d.text)}</p>`;
-  h += tasks(b.id);
-  if(d.count) h += `<div class="count">${esc(d.count)}</div>`;
-  if(d.music || d.escena){
-    h += `<div class="refs">`;
-    if(d.music) h += `<p><span class="k">Música</span><span class="music">${esc(d.music)}</span></p>`;
-    if(d.escena) h += `<p><span class="k">Escena</span>${esc(d.escena)}</p>`;
-    h += `</div>`;
-  }
-  h += `<div class="adds">${addBtn(b.id, "tarea", "Tarea")}</div>`;
-  return h + `</div>`;
-}
-
-function changeView(c){
-  const d = D(c), fotos = childrenOf(c.id, "foto");
-  return `<div class="change" id="${c.id}">
-    <div class="ch-head"><div class="t">
-      <div class="ch-kind"><span>${esc(d.kind || "Cambio de tramoya")}</span><span class="time">${esc(d.time)}</span></div>
-      <div class="ch-title">${esc(d.title)}</div>
-    </div>${moreBtn(c.id, "Editar cambio")}</div>
-    ${d.keep ? `<p class="keep"><b>Se queda:</b> ${esc(d.keep)}</p>` : ""}
-    ${tasks(c.id)}
-    <div class="adds">${addBtn(c.id, "tarea", "Tarea")}</div>
-    <div class="fotos">
-      <div class="lab">Fotos del cambio${fotos.length ? ` · ${fotos.length}` : ""}</div>
-      <div class="fgrid">
-        ${fotos.map(f => `<div class="foto"><button type="button" class="ver" data-ver="${f.id}" aria-label="Ver foto"><img src="${esc(fotoUrl(f, 400))}" alt="Foto del cambio ${esc(d.title)}" loading="lazy"></button><button type="button" class="x" data-del="${f.id}" aria-label="Quitar foto">✕</button></div>`).join("")}
-        <label class="upl" data-upl="${c.id}"><input type="file" accept="image/*" multiple data-cambio="${c.id}">+ Subir foto</label>
-      </div>
-    </div>
-  </div>`;
-}
-
-// El apartado de reparto es una ficha marcada con reparto:true; su enlace fijo es #reparto
-const aid = f => D(f).reparto ? "reparto" : f.id;
-function linea(t){
-  t = String(t ?? ""); const i = t.indexOf(":");
-  return i > 0 && i < 40 ? `<b>${esc(t.slice(0, i))}</b>${esc(t.slice(i))}` : esc(t);
-}
-function repartoView(f){
-  const d = D(f);
-  return `<section class="act reparto" id="reparto">
-    <div class="act-head"><div class="t"><h3><small>${esc(d.label)}</small>${esc(d.title || "Reparto")}</h3></div>${moreBtn(f.id, "Editar reparto")}</div>
-    ${childrenOf(f.id, "bloque").map(b => { const bd = D(b);
-      return `<div class="block"><div class="bh"><h4>${esc(bd.h || "Apartado")}</h4>${moreBtn(b.id, "Editar apartado")}</div>
-        ${bd.text ? `<p class="ptext">${esc(bd.text)}</p>` : ""}
-        <ul class="lines">${childrenOf(b.id, "tarea").map(t => `<li><span>${linea(D(t).t)}</span>${moreBtn(t.id, "Editar línea")}</li>`).join("")}</ul>
-        <div class="adds">${addBtn(b.id, "tarea", "Línea")}</div>
-      </div>`; }).join("")}
-    <div class="adds" style="margin-top:14px">${addBtn(f.id, "bloque", "Apartado")}</div>
+// Lo tuyo, en orden de función: por cada cambio o acto, tus tareas agrupadas por sección
+function misTareasView(){
+  if(!yo) return "";
+  const bloques = linea().map(n => {
+    const d = D(n), titulo = n.tipo === "cambio" ? `${d.n || "Cambio"} · ${d.title || ""}` : `${d.label || "Acto"} · ${d.title || ""}`;
+    const cab = `<h3><span>${esc(titulo)}</span><a href="#${n.id}">Ver entero</a></h3>`;
+    if(n.tipo === "cambio" && faltaYo(n)) return `<div class="mi-mom">${cab}<p class="nota">No estás en este cambio.</p></div>`;
+    const mias = childrenOf(n.id, "tarea").filter(t => D(t).mov !== "queda" && esMia(t));
+    if(!mias.length) return "";
+    const grupos = n.tipo === "cambio" ? SECCIONES : [["acto", "En este acto"]];
+    return `<div class="mi-mom">${cab}${grupos.map(([mov, t]) => {
+      const it = mias.filter(x => D(x).mov === mov);
+      return it.length ? `<div class="lab">${esc(t)}</div>${lista(it, "m-")}` : "";
+    }).join("")}</div>`;
+  }).join("");
+  return `<section class="momento mias" id="mias">
+    <h2>Tus tareas, ${esc(yo)}</h2>
+    <p class="nota">En orden de función. Debajo tienes el guion completo con lo de todos.</p>
+    ${bloques || `<p class="nota">No tienes tareas asignadas todavía.</p>`}
   </section>`;
+}
+const plana = items => `<ul class="plain">${items.map(t => `<li><span>${esc(D(t).t)}</span>${moreBtn(t.id, "Editar línea")}</li>`).join("")}</ul>`;
+
+function cambioView(c){
+  const d = D(c);
+  const mias = yo ? childrenOf(c.id, "tarea").filter(t => D(t).mov !== "queda" && esMia(t)).length : 0;
+  const chips = [];
+  if(d.faltan) chips.push(`<span class="chip">Sin ${esc(d.faltan)}</span>`);
+  if(yo) chips.push(faltaYo(c) ? `<span class="chip fuera">No estás en este cambio</span>`
+                               : `<span class="chip mia">${mias === 1 ? "Tú: 1 tarea" : `Tú: ${mias} tareas`}</span>`);
+  const fotos = childrenOf(c.id, "foto");
+  return `<section class="momento cambio" id="${c.id}">
+    <div class="c-head"><div class="t">
+      <div class="c-n"><span>${esc(d.n || "Cambio")}</span><span class="time">${esc(d.time)}</span></div>
+      <h3>${esc(d.title || "Sin título")}</h3>
+      ${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}
+    </div>${moreBtn(c.id, "Editar cambio")}</div>
+    ${d.nota ? `<p class="nota">${esc(d.nota)}</p>` : ""}
+    ${SECCIONES.map(([mov, titulo, sub]) => { const items = tareas(c.id, mov);
+      return items.length ? `<div class="sec sec-${mov}"><h4>${titulo} <small>${sub}</small></h4>${lista(items)}</div>` : ""; }).join("")}
+    <div class="adds">${SECCIONES.map(([mov, titulo]) => addBtn(c.id, "tarea", titulo, {mov})).join("")}</div>
+    <details class="queda"><summary>Así queda el escenario</summary>${plana(tareas(c.id, "queda"))}
+      <div class="adds">${addBtn(c.id, "tarea", "Línea", {mov:"queda"})}</div></details>
+    <div class="fotos"><div class="lab">Fotos${fotos.length ? ` · ${fotos.length}` : ""}</div><div class="fgrid">
+      ${fotos.map(f => `<div class="foto"><button type="button" class="ver" data-ver="${f.id}" aria-label="Ver foto"><img src="${esc(fotoUrl(f, 400))}" alt="Foto de ${esc(d.title)}" loading="lazy"></button><button type="button" class="x" data-del="${f.id}" aria-label="Quitar foto">✕</button></div>`).join("")}
+      <label class="upl" data-upl="${c.id}"><input type="file" accept="image/*" multiple data-cambio="${c.id}">+ Subir foto</label>
+    </div></div>
+    ${d.sena ? `<p class="sena"><b>Seña:</b> ${esc(d.sena)}</p>` : ""}
+  </section>`;
+}
+
+function actoView(a){
+  const d = D(a), prep = tareas(a.id, "acto");
+  return `<section class="momento acto" id="${a.id}">
+    <div class="a-head"><div class="t"><span class="a-label">${esc(d.label)}</span><h3>${esc(d.title || "Sin título")}</h3><span class="time">${esc(d.time)}</span></div>${moreBtn(a.id, "Editar acto")}</div>
+    ${d.music ? `<p class="info"><span class="k">Música</span><span class="music">${esc(d.music)}</span></p>` : ""}
+    ${d.escena ? `<p class="info escena"><span class="k">Escena</span>${esc(d.escena)}</p>` : ""}
+    ${prep.length ? `<div class="prep"><div class="lab">En este acto</div>${lista(prep)}</div>` : ""}
+    <div class="adds">${addBtn(a.id, "tarea", "Tarea en este acto", {mov:"acto"})}</div>
+  </section>`;
+}
+
+function normasView(f){
+  return `<details class="normas momento" id="normas">
+    <summary><h2>${esc(D(f).title || "Normas")}</h2>${moreBtn(f.id, "Editar título")}</summary>
+    ${childrenOf(f.id, "bloque").map(b => `<div class="bh"><h4>${esc(D(b).h || "Apartado")}</h4>${moreBtn(b.id, "Editar apartado")}</div>
+      ${plana(childrenOf(b.id, "tarea"))}<div class="adds">${addBtn(b.id, "tarea", "Línea")}</div>`).join("")}
+    <div class="adds" style="margin-top:14px">${addBtn(f.id, "bloque", "Apartado")}</div>
+  </details>`;
+}
+
+function navLabel(n){
+  if(n.tipo === "cambio") return /^cambio/i.test(D(n).n || "") ? D(n).n : "Previo";
+  return null;
+}
+function renderYo(){
+  $("yo").innerHTML = [["", "Todos"], ...PERSONAS.map(p => [p, p])]
+    .map(([v, t]) => `<button type="button" data-yo="${esc(v)}" aria-pressed="${v === yo}">${esc(t)}</button>`).join("");
 }
 
 function render(){
   const meta = childrenOf(null, "meta")[0];
-  const m = meta ? D(meta) : {};
-  $("eyebrow").textContent = m.eyebrow || "";
-  $("lede").textContent = m.lede || "";
-  const fichas = childrenOf(null, "ficha");
-  const orden = childrenOf(null, "orden");
+  $("eyebrow").textContent = meta && D(meta).eyebrow || "";
+  $("lede").textContent = meta && D(meta).lede || "";
+  renderYo();
+  const items = linea(), normas = childrenOf(null, "ficha").find(esNormas);
 
-  $("nav").innerHTML = `<a href="#orden" data-to="orden">Orden</a>` +
-    fichas.map(f => `<a href="#${aid(f)}" data-to="${aid(f)}">${esc(D(f).nav || D(f).title || "Ficha")}</a>`).join("");
+  const nav = yo ? [["mias", "Mis tareas"]] : [];
+  items.forEach(n => { const l = navLabel(n); if(l) nav.push([n.id, l]); });
+  const ultimo = items.map(n => n.tipo).lastIndexOf("cambio");
+  const fin = items.slice(ultimo + 1).find(n => n.tipo === "ficha");
+  if(fin) nav.push([fin.id, "Final"]);
+  if(normas) nav.push(["normas", "Normas"]);
+  $("nav").innerHTML = nav.map(([id, l]) => `<a href="#${id}" data-to="${id}">${esc(l)}</a>`).join("");
 
-  $("main").innerHTML = `
-    <h2 id="orden">Orden de función</h2>
-    <ol class="order">${orden.map(o => { const d = D(o); return `<li class="${d.chg ? "chg" : ""}">
-      <a href="${d.to && byId.has(d.to) ? "#" + d.to : "#orden"}"><span class="tag">${esc(d.tag)}</span><span class="what">${esc(d.what)}</span><span class="time">${esc(d.time)}</span></a>
-      ${moreBtn(o.id, "Editar fila")}</li>`; }).join("")}</ol>
-    <div class="adds">${addBtn(null, "orden", "Fila en el orden")}</div>
-    ${m.nota ? `<p class="note">${esc(m.nota)}</p>` : ""}
-    ${fichas.map(f => { const d = D(f);
-      if(d.reparto) return repartoView(f);
-      return `<section class="act" id="${f.id}">
-        <div class="act-head"><div class="t"><h3><small>${esc(d.label)}</small>${esc(d.title || "Sin título")}</h3><span class="time">${esc(d.time)}</span></div>${moreBtn(f.id, "Editar ficha")}</div>
-        ${childrenOf(f.id, "bloque").map(blockView).join("")}
-        ${childrenOf(f.id, "cambio").map(changeView).join("")}
-        <div class="adds" style="margin-top:14px">${addBtn(f.id, "bloque", "Bloque")}${addBtn(f.id, "cambio", "Cambio de tramoya")}</div>
-      </section>`; }).join("")}
-    <div class="adds" style="margin-top:32px">${addBtn(null, "ficha", "Ficha de acto")}</div>`;
+  $("main").innerHTML = misTareasView() + (yo ? `<h2 class="guion-t">Guion completo</h2>` : "") +
+    items.map(n => n.tipo === "cambio" ? cambioView(n) : actoView(n)).join("") +
+    `<div class="adds" style="margin-top:24px">${addBtn(null, "cambio", "Cambio")}${addBtn(null, "ficha", "Acto", {k:"acto"})}</div>` +
+    (normas ? normasView(normas) : "");
 
   document.querySelectorAll("ul.check input").forEach(b => { b.checked = !!state[b.dataset.key]; });
   updateProgress();
@@ -431,8 +519,13 @@ function render(){
 }
 
 function updateProgress(){
-  const boxes = [...document.querySelectorAll("ul.check input")];
-  $("progress").textContent = `${boxes.filter(b => b.checked).length} de ${boxes.length} tareas marcadas`;
+  // Cada tarea cuenta una vez aunque aparezca también en «Tus tareas»
+  const claves = new Map();
+  document.querySelectorAll("ul.check input").forEach(b => {
+    if(!yo || b.closest("li").classList.contains("mia")) claves.set(b.dataset.key, b.checked);
+  });
+  const hechas = [...claves.values()].filter(Boolean).length;
+  $("progress").textContent = yo ? `${yo}: ${hechas} de ${claves.size} tareas marcadas` : `${hechas} de ${claves.size} tareas marcadas`;
 }
 
 function watchNav(){
@@ -440,18 +533,42 @@ function watchNav(){
   const links = [...document.querySelectorAll("#nav a")];
   observer = new IntersectionObserver(entries => {
     entries.forEach(e => { if(e.isIntersecting){
-      links.forEach(l => l.classList.toggle("on", l.dataset.to === e.target.id));
       const on = links.find(l => l.dataset.to === e.target.id);
-      if(on) $("nav").scrollLeft = on.offsetLeft - 16;
+      if(!on) return;
+      links.forEach(l => l.classList.toggle("on", l === on));
+      $("nav").scrollLeft = on.offsetLeft - 16;
     }});
   }, {rootMargin:"-30% 0px -60% 0px"});
-  links.forEach(l => { const t = $(l.dataset.to); if(t) observer.observe(t); });
+  document.querySelectorAll(".momento").forEach(s => observer.observe(s));
 }
+
+function elegir(nombre, irArriba){
+  yo = PERSONAS.includes(nombre) ? nombre : "";
+  store.set(YO_KEY, yo || "todos");
+  render();
+  if(irArriba && yo && $("mias")) $("mias").scrollIntoView();
+}
+$("yo").addEventListener("click", e => {
+  const b = e.target.closest("[data-yo]");
+  if(b) elegir(b.dataset.yo, false);
+});
+// La primera vez que se abre en un móvil, pregunta quién eres
+$("quienOpts").innerHTML = PERSONAS.map(p => `<button type="button" data-quien="${esc(p)}">${esc(p)}</button>`).join("");
+$("quienOpts").addEventListener("click", e => {
+  const b = e.target.closest("[data-quien]");
+  if(!b) return;
+  $("quienDlg").close();
+  elegir(b.dataset.quien, true);
+});
+$("quienTodos").addEventListener("click", () => { $("quienDlg").close(); elegir("", false); });
+$("quienDlg").addEventListener("cancel", () => store.set(YO_KEY, "todos"));
 
 $("main").addEventListener("change", e => {
   if(e.target.matches("ul.check input")){
     state[e.target.dataset.key] = e.target.checked;
     store.set(KEY, JSON.stringify(state));
+    // La misma tarea puede estar en «Tus tareas» y en el guion completo
+    document.querySelectorAll(`ul.check input[data-key="${e.target.dataset.key}"]`).forEach(b => b.checked = e.target.checked);
     updateProgress();
   } else if(e.target.matches("input[data-cambio]")){
     subirFotos(e.target.dataset.cambio, [...e.target.files]);
@@ -519,25 +636,28 @@ async function rpc(fn, args){
 }
 
 // ---------- Editar y añadir ----------
-const FIELDS = {
-  meta:   [["eyebrow","Encabezado"],["lede","Presentación","area"],["nota","Nota bajo el orden de función","area"]],
-  orden:  [["tag","Etiqueta (1º, Tramoya, Descanso…)"],["what","Qué"],["time","Tiempo"],["to","Al tocarla lleva a","to"],["chg","Es un cambio de tramoya","check"]],
-  ficha:  [["label","Antetítulo (Acto 1…)"],["title","Título"],["time","Tiempo"],["nav","Nombre corto en la barra de arriba"]],
-  bloque: [["h","Título del bloque"],["text","Nota","area"],["music","Música"],["escena","Referencias de escena","area"],["count","Recuento"]],
-  cambio: [["kind","Tipo (Cambio de tramoya, Telón y descanso…)"],["title","Título o música del cambio"],["time","Tiempo"],["keep","Se queda","area"]],
-  tarea:  [["t","Tarea","area"]],
-};
-const NOMBRE = {meta:"portada", orden:"fila", ficha:"ficha de acto", bloque:"bloque", cambio:"cambio de tramoya", tarea:"tarea"};
-const NUEVO = {ficha:{label:"Acto", title:""}, bloque:{h:"Montaje"}, cambio:{kind:"Cambio de tramoya"}};
+const MOV_OPC = [...SECCIONES.map(([m, t]) => [m, t]), ["queda", "Así queda el escenario (sin casilla)"]];
+function campos(tipo, padre, d){
+  if(tipo === "meta") return [["eyebrow","Encabezado"],["lede","Presentación","area"]];
+  if(tipo === "cambio") return [["n","Nombre corto (Cambio 1…)"],["title","Título o música"],["time","Tiempo"],["faltan","Quién no está"],["nota","Aviso","area"],["sena","Quién hace la seña"]];
+  if(tipo === "ficha") return d.k === "normas" ? [["title","Título"]] : [["label","Acto (Acto 1…)"],["title","Título"],["time","Tiempo"],["music","Música"],["escena","Referencias de escena","area"]];
+  if(tipo === "bloque") return [["h","Título del apartado"]];
+  // Tareas: en las normas son líneas sueltas; en un acto, tareas de «En este acto»
+  const p = padre && byId.get(padre);
+  if(!p || p.tipo === "bloque") return [["t","Texto","area"]];
+  if(p.tipo === "ficha") return [["t","Tarea","area"],["quien","Quién","people"]];
+  return d.mov === "queda" ? [["t","Cómo queda","area"],["mov","Sección","mov"]]
+                           : [["t","Tarea","area"],["quien","Quién (el lado sale solo)","people"],["mov","Sección","mov"]];
+}
+const NOMBRE = {meta:"portada", cambio:"cambio", ficha:"acto", bloque:"apartado", tarea:"tarea"};
 
 function describe(n){
   const d = D(n);
   switch(n.tipo){
-    case "tarea": return `la tarea «${d.t}»`;
-    case "bloque": return `el bloque «${d.h || "sin título"}» con todas sus tareas`;
-    case "ficha": return `la ficha «${d.title || "sin título"}» con todos sus bloques, cambios y fotos`;
-    case "cambio": return `el cambio «${d.title || d.kind || "sin título"}» con sus tareas y fotos`;
-    case "orden": return `la fila «${d.what || d.tag}» del orden de función`;
+    case "tarea": return d.mov === "queda" || byId.get(n.padre)?.tipo === "bloque" ? `la línea «${d.t}»` : `la tarea «${d.t}»`;
+    case "bloque": return `el apartado «${d.h || "sin título"}» con todas sus líneas`;
+    case "ficha": return d.k === "normas" ? `«${d.title}» entero` : `«${d.label || "el acto"} · ${d.title || "sin título"}» con sus tareas`;
+    case "cambio": return `«${d.n || "el cambio"} · ${d.title || "sin título"}» con todas sus tareas y fotos`;
     case "foto": return "esta foto";
     default: return "este elemento";
   }
@@ -554,7 +674,6 @@ function confirmar(texto){
     dlg.showModal(); $("confirmNo").focus();
   });
 }
-
 async function quitar(n){
   if(!n) return false;
   if(!await confirmar(describe(n))) return false;
@@ -563,27 +682,37 @@ async function quitar(n){
   return !!ok;
 }
 
-let sheetCtx = null; // {mode:"edit"|"add", node?, tipo, parent?}
+// Hermanos con los que se puede subir o bajar
+function hermanos(n){
+  if(!n.padre) return linea();
+  if(n.tipo === "tarea" && byId.get(n.padre)?.tipo !== "bloque") return tareas(n.padre, D(n).mov || "");
+  return childrenOf(n.padre, n.tipo);
+}
+
+let sheetCtx = null; // {mode:"edit"|"add", node?, tipo, parent?, preset?}
 function openSheet(ctx){
   sheetCtx = ctx;
-  const tipo = ctx.tipo, d = ctx.node ? D(ctx.node) : (NUEVO[tipo] || {});
-  $("sheetTitle").textContent = ctx.mode === "edit" ? `Editar ${NOMBRE[tipo]}` : `Añadir ${NOMBRE[tipo]}`;
-  const destinos = [];
-  childrenOf(null, "ficha").forEach(f => {
-    destinos.push([f.id, D(f).title || "Ficha sin título"]);
-    childrenOf(f.id, "cambio").forEach(c => destinos.push([c.id, `   Cambio: ${D(c).title || D(c).kind || ""}`]));
-  });
-  $("sheetFields").innerHTML = FIELDS[tipo].map(([k, label, kind]) => {
+  const d = ctx.node ? D(ctx.node) : (ctx.preset || {});
+  const padre = ctx.node ? ctx.node.padre : ctx.parent;
+  const nombre = ctx.tipo === "ficha" && d.k === "normas" ? "normas" : NOMBRE[ctx.tipo];
+  $("sheetTitle").textContent = ctx.mode === "edit" ? `Editar ${nombre}` : `Añadir ${nombre}`;
+  $("sheetFields").innerHTML = campos(ctx.tipo, padre, d).map(([k, label, kind]) => {
     const v = d[k] ?? "";
     if(kind === "area") return `<label class="f"><span>${esc(label)}</span><textarea id="f-${k}" data-k="${k}">${esc(v)}</textarea></label>`;
-    if(kind === "check") return `<label class="chk"><input type="checkbox" id="f-${k}" data-k="${k}"${v ? " checked" : ""}> ${esc(label)}</label>`;
-    if(kind === "to") return `<label class="f"><span>${esc(label)}</span><select id="f-${k}" data-k="${k}"><option value="">(ninguna parte)</option>${destinos.map(([id, t]) => `<option value="${id}"${id === v ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+    if(kind === "people"){
+      const sel = String(v).split(",").map(s => s.trim());
+      return `<div class="f"><span>${esc(label)}</span><div class="people" data-k="${k}" data-kind="people">${PERSONAS.map(p =>
+        `<label><input type="checkbox" value="${esc(p)}"${sel.includes(p) ? " checked" : ""}> ${esc(p)}</label>`).join("")}</div></div>`;
+    }
+    if(kind === "mov") return `<label class="f"><span>${esc(label)}</span><select id="f-${k}" data-k="${k}">${MOV_OPC.map(([o, t]) =>
+      `<option value="${o}"${o === (v || "sale") ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
     return `<label class="f"><span>${esc(label)}</span><input type="text" id="f-${k}" data-k="${k}" value="${esc(v)}"></label>`;
   }).join("");
-  const movable = ctx.mode === "edit" && tipo !== "meta";
-  $("sheetTools").hidden = !movable;
+  const movable = ctx.mode === "edit" && ctx.tipo !== "meta" && !esNormas(ctx.node);
+  $("sheetTools").hidden = ctx.mode !== "edit" || ctx.tipo === "meta";
+  $("sheetUp").hidden = $("sheetDown").hidden = !movable;
   if(movable){
-    const sib = childrenOf(ctx.node.padre, tipo), i = sib.findIndex(s => s.id === ctx.node.id);
+    const sib = hermanos(ctx.node), i = sib.findIndex(s => s.id === ctx.node.id);
     $("sheetUp").disabled = i <= 0; $("sheetDown").disabled = i >= sib.length - 1;
   }
   $("sheetErr").hidden = true;
@@ -593,11 +722,13 @@ function openSheet(ctx){
 }
 
 function readSheet(){
-  const out = {};
+  const out = {...(sheetCtx.mode === "add" ? sheetCtx.preset || {} : {})};
   $("sheetFields").querySelectorAll("[data-k]").forEach(el => {
     const k = el.dataset.k;
-    if(el.type === "checkbox") out[k] = el.checked ? true : null;
-    else { const v = el.value.trim(); out[k] = v === "" ? null : v; }
+    if(el.dataset.kind === "people"){
+      const sel = [...el.querySelectorAll("input:checked")].map(i => i.value);
+      out[k] = sel.length ? sel.join(",") : null;
+    } else { const v = el.value.trim(); out[k] = v === "" ? null : v; }
   });
   return out;
 }
@@ -611,7 +742,12 @@ $("sheetForm").addEventListener("submit", async e => {
   $("sheetSave").disabled = true;
   let ok;
   if(ctx.mode === "edit") ok = await rpc("nodo_editar", {id:ctx.node.id, cambios:datos});
-  else ok = await rpc("nodo_crear", {padre:ctx.parent || null, tipo:ctx.tipo, datos});
+  else {
+    const args = {padre:ctx.parent || null, tipo:ctx.tipo, datos};
+    // Lo nuevo del nivel superior va al final de la función
+    if(!ctx.parent) args.pos = Math.max(0, ...linea().map(n => n.pos)) + 1;
+    ok = await rpc("nodo_crear", args);
+  }
   $("sheetSave").disabled = false;
   if(ok){ $("sheet").close(); toast(ctx.mode === "edit" ? "Guardado para todo el elenco." : "Añadido para todo el elenco."); }
 });
@@ -622,7 +758,7 @@ $("sheetDel").addEventListener("click", async () => {
   await quitar(n);
 });
 async function mover(dir){
-  const n = sheetCtx.node, sib = childrenOf(n.padre, n.tipo), i = sib.findIndex(s => s.id === n.id), j = i + dir;
+  const n = sheetCtx.node, sib = hermanos(n), i = sib.findIndex(s => s.id === n.id), j = i + dir;
   if(j < 0 || j >= sib.length) return;
   $("sheet").close();
   await rpc("nodo_intercambiar", {a:n.id, b:sib[j].id});
@@ -630,17 +766,17 @@ async function mover(dir){
 $("sheetUp").addEventListener("click", () => mover(-1));
 $("sheetDown").addEventListener("click", () => mover(1));
 
-$("editMeta").addEventListener("click", async () => {
-  let meta = childrenOf(null, "meta")[0];
+$("editMeta").addEventListener("click", () => {
+  const meta = childrenOf(null, "meta")[0];
   if(meta) openSheet({mode:"edit", node:meta, tipo:"meta"});
   else openSheet({mode:"add", tipo:"meta", parent:null});
 });
 
 document.addEventListener("click", async e => {
   const ed = e.target.closest("[data-edit]");
-  if(ed){ const n = byId.get(ed.dataset.edit); if(n) openSheet({mode:"edit", node:n, tipo:n.tipo}); return; }
+  if(ed){ e.preventDefault(); const n = byId.get(ed.dataset.edit); if(n) openSheet({mode:"edit", node:n, tipo:n.tipo}); return; }
   const ad = e.target.closest("[data-add]");
-  if(ad){ openSheet({mode:"add", tipo:ad.dataset.add, parent:ad.dataset.parent || null}); return; }
+  if(ad){ openSheet({mode:"add", tipo:ad.dataset.add, parent:ad.dataset.parent || null, preset:JSON.parse(ad.dataset.datos || "{}")}); return; }
   const del = e.target.closest("[data-del]");
   if(del){ await quitar(byId.get(del.dataset.del)); return; }
   const ver = e.target.closest("[data-ver]");
@@ -718,7 +854,10 @@ if(API){
   document.addEventListener("visibilitychange", () => { if(!document.hidden) poll(); });
 }
 load().then(() => {
-  const h = location.hash.slice(1);
+  if(yoGuardado === null){ $("quienDlg").showModal(); return; }
+  let h = location.hash.slice(1);
+  if(h === "reparto"){ const c = linea().find(n => n.tipo === "cambio"); h = c ? c.id : ""; } // enlace antiguo
+  if(h === "normas" && $("normas")) $("normas").open = true;
   if(h && $(h)) $(h).scrollIntoView();
 });
 </script>
