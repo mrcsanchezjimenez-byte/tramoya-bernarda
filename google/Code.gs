@@ -1263,3 +1263,40 @@ function reparto20261206b() {
     lock.releaseLock();
   }
 }
+
+// 2026-12-07: Luisa actúa en el acto 1 y no está en el cambio del acto 1 al 2 (La tarara).
+// Sus tareas de ese cambio pasan a Javier y a Marcos; el cubo de la criada, a Cristina.
+const TARARA_20261207 = [
+  'Marcos: lebrillo, jarra y taburete al escenario; después, la cesta pequeña con encajes al lateral derecho',
+  'Javier: semicírculo con Rocío con 5 de las 6 sillas del centro; la sexta, un poco retirada en la esquina derecha',
+  'Rocío: saca las 2 cestas del baúl (sábanas, costurero y abanicos) y las deja delante de las sillas; después, semicírculo con Javier',
+  'Elena y Cristina: fuera el baúl, en cuanto Rocío saque las cestas',
+  'Elena: fuera la silla gris y las botas',
+  'Cristina: fuera el galán con la chaqueta, el perchero con el sombrero, y el cubo y los avíos de la criada',
+];
+
+function reparto20261207() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    const ficha = d.nodos.find(n => n.tipo === 'ficha' && n.datos.reparto);
+    if (!ficha) throw new Error('No existe el apartado Reparto.');
+    const bloques = d.nodos.filter(n => n.padre === ficha.id && n.tipo === 'bloque');
+    const tarara = bloques.find(b => /^La tarara/.test(b.datos.h || ''));
+    const equipos = bloques.find(b => b.datos.h === 'Equipos');
+    if (!tarara || !equipos) throw new Error('No encuentro los apartados Equipos o La tarara.');
+    tarara.datos.h = 'La tarara · del acto 1 al 2 · 4 min · sin Luisa';
+    d.nodos = d.nodos.filter(n => !(n.padre === tarara.id && n.tipo === 'tarea'));
+    TARARA_20261207.forEach((t, j) => d.nodos.push({ id: Utilities.getUuid(), padre: tarara.id, tipo: 'tarea', pos: j + 1, datos: { t: t } }));
+    const posEq = d.nodos.filter(n => n.padre === equipos.id).reduce((m, n) => Math.max(m, n.pos), 0);
+    if (!d.nodos.some(n => n.padre === equipos.id && /^Luisa actúa/.test(n.datos.t || ''))) {
+      d.nodos.push({ id: Utilities.getUuid(), padre: equipos.id, tipo: 'tarea', pos: posEq + 1,
+        datos: { t: 'Luisa actúa en el acto 1: no está en el cambio del acto 1 al 2 (La tarara)' } });
+    }
+    guardar(d);
+    Logger.log('La tarara sin Luisa: ' + TARARA_20261207.length + ' tareas; aviso añadido en Equipos');
+  } finally {
+    lock.releaseLock();
+  }
+}
