@@ -1480,3 +1480,32 @@ function reorganizar20261207() {
     lock.releaseLock();
   }
 }
+
+// 2026-12-07: la cama izquierda se convierte en el banco del acto 6 quitándole el cabecero
+// nada más salir en el cambio 3. Se deja explícito en el cambio 3 y en el 4.
+function camaBanco20261207() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    const cambio = n => d.nodos.find(x => x.tipo === 'cambio' && x.datos.n === n);
+    const c3 = cambio('Cambio 3'), c4 = cambio('Cambio 4');
+    if (!c3 || !c4) throw new Error('No encuentro los cambios 3 y 4');
+    const tarea = (c, ini) => {
+      const t = d.nodos.find(x => x.padre === c.id && x.tipo === 'tarea' && (x.datos.t || '').indexOf(ini) === 0);
+      if (!t) throw new Error('No encuentro la tarea «' + ini + '»; puede que alguien la haya cambiado');
+      return t;
+    };
+    const sale = tarea(c3, 'Reja y cama izquierdas; ya fuera, desatornillan');
+    sale.datos.t = 'Reja y cama izquierdas';
+    d.nodos.push({ id: Utilities.getUuid(), padre: c3.id, tipo: 'tarea', pos: sale.pos + 0.5, datos: {
+      t: 'Nada más salir, desatornillan el cabecero de la cama izquierda: así la cama se convierte en el banco del acto 6 (con la música, sin herramientas eléctricas)',
+      quien: 'Elena,Cristina', mov: 'sale' } });
+    tarea(c3, 'Cabecero apartado para el último acto').datos.t = 'La cama izquierda, ya sin cabecero, convertida en banco y lista entre bastidores';
+    tarea(c4, 'Banco, sin cabecero, en el lateral izquierdo').datos.t = 'El banco (la cama izquierda sin cabecero) en el lateral izquierdo';
+    guardar(d);
+    Logger.log('Cama convertida en banco: cambio 3 y cambio 4 actualizados');
+  } finally {
+    lock.releaseLock();
+  }
+}
