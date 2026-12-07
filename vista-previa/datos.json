@@ -9,7 +9,7 @@
    "pos": 0,
    "datos": {
     "eyebrow": "Taller de Teatro · Valverde del Camino",
-    "lede": "Guion de tramoya, cambio a cambio. Elige tu nombre para ver resaltado lo tuyo. Las casillas se guardan solo en tu móvil."
+    "lede": "Guion de tramoya, cambio a cambio. Elige tu nombre y verás primero tu lista de tareas; debajo, el guion completo. Las casillas se guardan solo en tu móvil."
    }
   },
   {
@@ -24,7 +24,7 @@
    }
   },
   {
-   "id": "281b2607-fea7-47d8-97fa-4c14d24408c9",
+   "id": "fb72cbae-fe79-4222-9f3e-67cfea45ad15",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 1,
@@ -35,7 +35,7 @@
    }
   },
   {
-   "id": "e7797b6a-8c63-473f-b6eb-d18cf08ee2bb",
+   "id": "a2e886b6-6796-498e-a58c-559e8d78139c",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 2,
@@ -46,7 +46,7 @@
    }
   },
   {
-   "id": "92e83c71-7ac9-46e5-b9ea-62384549a51b",
+   "id": "7e06dd1b-5a17-4ac1-a377-82a520cc4e1e",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 3,
@@ -57,7 +57,7 @@
    }
   },
   {
-   "id": "4463fa9b-da9b-45d3-8357-7a734db9261d",
+   "id": "366c29af-61c6-42aa-b461-2ab81f5941af",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 4,
@@ -68,7 +68,7 @@
    }
   },
   {
-   "id": "30165657-53fe-40c2-94da-2aa79220f95c",
+   "id": "e9d327c2-1bd1-4035-8b6a-7ce9bfe304ad",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 5,
@@ -79,7 +79,7 @@
    }
   },
   {
-   "id": "4e57ffde-7ff0-4668-a841-4405cabb791a",
+   "id": "9a10fbec-8b30-4052-accf-eb16c32dbd8b",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 6,
@@ -90,7 +90,7 @@
    }
   },
   {
-   "id": "52de97d8-9ea6-41d7-80dd-754b06e4165c",
+   "id": "9337d280-ac3a-499a-bd1d-01093a90f0e6",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 7,
@@ -101,7 +101,7 @@
    }
   },
   {
-   "id": "f3ec2a78-af27-43cf-8c75-3fc3b75c8240",
+   "id": "f913c4d3-92b6-4b95-a2c0-0360fc411c79",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 8,
@@ -112,7 +112,7 @@
    }
   },
   {
-   "id": "3243a2a1-df93-4693-9d6a-f17c1fde7f94",
+   "id": "3113b41d-8a16-496f-b8f2-fc664d95942e",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 9,
@@ -123,7 +123,7 @@
    }
   },
   {
-   "id": "e1f56601-bfa5-4d2b-9120-b1be95129965",
+   "id": "2db34d4b-8ffb-4ddf-98f9-5a5fa4828adc",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 10,
@@ -134,7 +134,7 @@
    }
   },
   {
-   "id": "74b95cf1-647f-4008-9e80-2e6b1db26114",
+   "id": "c5f0282d-c0af-4df7-be7a-07bfb7a23805",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 11,
@@ -144,7 +144,7 @@
    }
   },
   {
-   "id": "d45d8e50-750d-4295-a101-fd489c65b99d",
+   "id": "1dd4ade3-aa37-4270-969e-dd15468ef1a3",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 12,
@@ -154,7 +154,7 @@
    }
   },
   {
-   "id": "aa09d192-c840-4642-b0dd-5d4aba2b9cbd",
+   "id": "c9de7a4e-c78d-49d8-94cd-e195d6f99846",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 13,
@@ -164,7 +164,7 @@
    }
   },
   {
-   "id": "459cbe1e-dc17-40f2-9cf7-35fc71ad2d8a",
+   "id": "fc0e54bb-e094-4ea4-921b-34d33ac2cbc3",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 14,
@@ -174,7 +174,7 @@
    }
   },
   {
-   "id": "382971b1-8926-48d2-a9e4-4e500026df29",
+   "id": "cc99fe1f-b112-4c73-88bf-6b47289bc851",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 15,
@@ -184,7 +184,7 @@
    }
   },
   {
-   "id": "574b6e0c-017e-454e-883e-48d03eaca29f",
+   "id": "95045c09-ed6b-409b-9b69-485d819a4f8a",
    "padre": "95605f18-85fd-4ef1-99be-ca67ab265867",
    "tipo": "tarea",
    "pos": 16,
@@ -194,7 +194,7 @@
    }
   },
   {
-   "id": "12ecd2c3-9118-4f30-8b9c-b77c8e7e6d53",
+   "id": "f5039d19-a8d0-4496-8ce3-bad45a8a99aa",
    "padre": null,
    "tipo": "ficha",
    "pos": 2,
@@ -220,7 +220,7 @@
    }
   },
   {
-   "id": "6e57ffeb-3668-40dd-8a36-b7f96cbfec81",
+   "id": "cf76341f-c2e3-4f91-96ba-ad3bf3215ca7",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 1,
@@ -231,7 +231,7 @@
    }
   },
   {
-   "id": "efbb11b0-6ca4-41fb-b815-74c1d136a9e1",
+   "id": "624af195-5871-42fa-a8f7-c4733e20441a",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 2,
@@ -242,7 +242,7 @@
    }
   },
   {
-   "id": "f2a46e37-6d57-41f4-8993-fd2aa2249251",
+   "id": "94cd957f-401b-4503-bb0e-3b180601875a",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 3,
@@ -253,7 +253,7 @@
    }
   },
   {
-   "id": "dd8b48f2-44fa-4800-aaef-7f5f03cd64d2",
+   "id": "c1c11dc1-7a09-4e7f-82e6-a98c44c8b108",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 4,
@@ -264,7 +264,7 @@
    }
   },
   {
-   "id": "dff78494-089b-4e08-8fe1-b3fe4848a686",
+   "id": "305a8ccb-ec9a-48c9-9a16-023f5c50671a",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 5,
@@ -275,7 +275,7 @@
    }
   },
   {
-   "id": "d3f944e5-72b4-4b23-a21a-022c2dbc05c4",
+   "id": "1102f8b5-4524-4567-8040-701fbebfaf23",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 6,
@@ -286,7 +286,7 @@
    }
   },
   {
-   "id": "3ef9f777-8394-46db-b85b-9b01e3e8bb7d",
+   "id": "e390d358-6662-4586-a9dd-c52a46a594c4",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 7,
@@ -297,7 +297,7 @@
    }
   },
   {
-   "id": "3c642d56-6e67-4481-95cd-c97833b2ebc0",
+   "id": "bc5c52d5-fd65-4e92-9bfc-043496a4b68d",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 8,
@@ -308,7 +308,7 @@
    }
   },
   {
-   "id": "65619e64-f6ce-45a6-a851-ea8c79d824a4",
+   "id": "f468e0c6-2bbe-47a0-b9c6-02261d49a594",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 9,
@@ -319,7 +319,7 @@
    }
   },
   {
-   "id": "b93b7cfc-be51-483e-bdc5-b8546eac6902",
+   "id": "7ffeb160-b7c4-4244-a9d8-518d81846790",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 10,
@@ -330,7 +330,7 @@
    }
   },
   {
-   "id": "879bb4f2-01df-4672-ba84-ed11317ecdfa",
+   "id": "d97abd36-50b7-43a4-83c5-38cd7973d2e6",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 11,
@@ -341,7 +341,7 @@
    }
   },
   {
-   "id": "a7030f19-70d2-476e-8395-1b6b50cc77b8",
+   "id": "76bb808d-8c01-40e6-84f2-7ebfe6e3c0fa",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 12,
@@ -351,7 +351,7 @@
    }
   },
   {
-   "id": "e384c71e-ff76-4d7d-a431-fc41f01e9043",
+   "id": "d0ac93e0-c153-43fa-88d7-4294a194fc0d",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 13,
@@ -361,7 +361,7 @@
    }
   },
   {
-   "id": "356d2418-1179-485b-b7a3-0da2b489c7e9",
+   "id": "8117470c-c615-4bce-94e3-508a0c589bf8",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 14,
@@ -371,7 +371,7 @@
    }
   },
   {
-   "id": "4033b34a-e2ce-40e1-9721-d50870f0c25f",
+   "id": "d3ab469f-b8e4-41ba-941d-659c331f6f7c",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 15,
@@ -381,7 +381,7 @@
    }
   },
   {
-   "id": "7355a443-0fa1-4240-9f51-e02952237861",
+   "id": "ca39caba-829c-48c3-a953-3b47612baff3",
    "padre": "43f91dcd-0eef-4e65-86c6-8e206e187794",
    "tipo": "tarea",
    "pos": 16,
@@ -391,7 +391,7 @@
    }
   },
   {
-   "id": "42e23dd7-9019-437c-bac3-bb36e32d5409",
+   "id": "c37b7967-f9fb-4527-943c-5e53d98e7309",
    "padre": null,
    "tipo": "ficha",
    "pos": 4,
@@ -418,7 +418,7 @@
    }
   },
   {
-   "id": "eefe339b-ef8e-4321-9e3b-ef7ffab5c915",
+   "id": "4d87590b-dd1b-47d2-9843-1accad599320",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 1,
@@ -429,7 +429,7 @@
    }
   },
   {
-   "id": "b6a6cea8-5b12-4f5e-b79c-e92ee98c4284",
+   "id": "599bbd8d-decd-4e9a-ae25-14e128ba5395",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 2,
@@ -440,7 +440,7 @@
    }
   },
   {
-   "id": "2654c99c-67f4-48a5-b329-cc029601ccd2",
+   "id": "fbf68732-6c0a-4e40-a505-dd904fb57547",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 3,
@@ -451,7 +451,7 @@
    }
   },
   {
-   "id": "f8752cc0-b4bc-421d-8fe0-878209294f20",
+   "id": "98c2361d-f5ad-4aa7-9500-f8c03ab0e820",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 4,
@@ -462,7 +462,7 @@
    }
   },
   {
-   "id": "7eccca4a-9553-456c-ba4c-1d055cf8afc5",
+   "id": "c978bf08-dddc-45cb-9eb6-902145bf343f",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 5,
@@ -473,7 +473,7 @@
    }
   },
   {
-   "id": "31b2fa73-a93d-4be9-aefd-b9c9b5993f45",
+   "id": "7a775576-6992-42ab-89d1-accf043eeb80",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 6,
@@ -484,7 +484,7 @@
    }
   },
   {
-   "id": "9e2b5c8a-520d-4a9d-9b99-1dac8f3e3e32",
+   "id": "6a7783d9-4d80-47e4-b63f-0903b0793cef",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 7,
@@ -495,7 +495,7 @@
    }
   },
   {
-   "id": "f9ff61b4-e450-4f62-83a1-d0d52f2064fc",
+   "id": "40c51539-d2cf-4799-84d8-f03c78e1e45c",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 8,
@@ -506,7 +506,7 @@
    }
   },
   {
-   "id": "bc196cbb-233d-4205-aba1-57682f9818d2",
+   "id": "af9be1d7-180f-4129-b47b-b93e42e139df",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 9,
@@ -517,7 +517,7 @@
    }
   },
   {
-   "id": "44b408c6-1eec-497d-b7e5-b57ae98ae1dd",
+   "id": "b0c3e1ee-fa78-44cf-832a-910d32c68579",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 10,
@@ -528,7 +528,7 @@
    }
   },
   {
-   "id": "642b4780-d41f-45aa-8701-029305fff13b",
+   "id": "ddb3b5d9-8f8a-4487-8c56-4102c07da9fa",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 11,
@@ -539,7 +539,7 @@
    }
   },
   {
-   "id": "21492b1d-a31b-4401-94cb-3e47ef36626e",
+   "id": "b44d7dee-f04d-4dc4-b699-b901965ecd61",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 12,
@@ -550,7 +550,7 @@
    }
   },
   {
-   "id": "1abc662c-8900-428d-9e16-f2916a8eb27c",
+   "id": "74ab98e9-bf64-43b8-9090-c69313d357d9",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 13,
@@ -561,7 +561,7 @@
    }
   },
   {
-   "id": "ffa4c651-2684-4d3d-bb98-25d370b75324",
+   "id": "2ea8adfc-66f8-4798-b5cb-fb01db8d52fb",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 14,
@@ -571,7 +571,7 @@
    }
   },
   {
-   "id": "22ebae72-cd17-4490-9765-9d7fc1373063",
+   "id": "f1240ee6-4cb1-4f9f-97b4-e400e045dc35",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 15,
@@ -581,7 +581,7 @@
    }
   },
   {
-   "id": "50d7a6fa-7e72-45ef-8b32-c5e55f1118de",
+   "id": "f7526c6c-c3d5-4b29-858d-de18b77708b8",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 16,
@@ -591,7 +591,7 @@
    }
   },
   {
-   "id": "fd35eec9-e1e0-4b5a-bc2a-0a3a7919619b",
+   "id": "9d63a2c8-57ec-465f-92e9-b8fd91e4312b",
    "padre": "9fe616d3-7ea0-4c42-bf60-47482d9f4570",
    "tipo": "tarea",
    "pos": 17,
@@ -601,7 +601,7 @@
    }
   },
   {
-   "id": "6babd563-ec05-4e63-bd7a-b97b144d4446",
+   "id": "8520a4c5-3b44-4faf-b688-24343d89a9b8",
    "padre": null,
    "tipo": "ficha",
    "pos": 6,
@@ -614,7 +614,7 @@
    }
   },
   {
-   "id": "90e96e2b-94fc-4f4c-a40d-2d9449bc6b92",
+   "id": "15dc6f2b-3885-43a9-8bb1-207c561fba83",
    "padre": null,
    "tipo": "ficha",
    "pos": 7,
@@ -639,7 +639,7 @@
    }
   },
   {
-   "id": "cb47f323-8cd2-447a-98ee-b138c4d92df0",
+   "id": "f271e166-b50a-4b65-a0c3-764341db8576",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 1,
@@ -650,7 +650,7 @@
    }
   },
   {
-   "id": "9e8d6695-e748-44d2-a774-bfa94bf0fda1",
+   "id": "a30a6888-5a26-4bbc-83af-6a5334ba0414",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 2,
@@ -661,7 +661,7 @@
    }
   },
   {
-   "id": "0a975eaf-ef55-4654-86ce-44183fafdfb9",
+   "id": "9406e798-cc53-438c-a3cf-c56aa3321203",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 3,
@@ -672,7 +672,7 @@
    }
   },
   {
-   "id": "959262ba-9169-438c-96b3-ed8890befd11",
+   "id": "6be48079-19ef-440f-89b5-eac5bbb1ee68",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 4,
@@ -683,7 +683,7 @@
    }
   },
   {
-   "id": "cac15a1f-041c-42a7-afec-96af49809b8f",
+   "id": "1654632c-ab42-4421-9ce0-508b5e3c3c5e",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 5,
@@ -694,7 +694,7 @@
    }
   },
   {
-   "id": "93be2906-1235-4b45-ae36-004224cbeb8a",
+   "id": "f5171483-35c8-41ec-b7b8-6521292ea827",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 6,
@@ -705,7 +705,7 @@
    }
   },
   {
-   "id": "54afab19-b60b-4feb-900a-7bcc0a21e83d",
+   "id": "b3b74ad2-d0e3-4e39-8668-391a0b0b15a9",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 7,
@@ -716,7 +716,7 @@
    }
   },
   {
-   "id": "3d0e9b1e-956f-42e4-a9ed-1607388460cb",
+   "id": "fdcda98f-64e7-42dc-be7f-f590941a06ec",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 8,
@@ -727,7 +727,7 @@
    }
   },
   {
-   "id": "548b66f8-e56d-4bbd-b1e5-d738a3ff9a5d",
+   "id": "f53362c7-1ed2-45b7-be40-52ecc5b68b1d",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 9,
@@ -738,7 +738,7 @@
    }
   },
   {
-   "id": "874af49e-d058-4b28-9456-33e54d36165a",
+   "id": "1a0cc6b0-4018-423c-a2b9-49a13386c230",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 10,
@@ -749,7 +749,7 @@
    }
   },
   {
-   "id": "afa1785a-2491-4848-bace-985c91c209b6",
+   "id": "b6c9d64c-364e-408c-a224-e44c6b8da03d",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 11,
@@ -760,7 +760,7 @@
    }
   },
   {
-   "id": "0e2af91f-be45-4457-94e9-cae625b782b3",
+   "id": "4aaaa336-9aa9-4b22-b427-1b5e5230173d",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 12,
@@ -771,7 +771,7 @@
    }
   },
   {
-   "id": "8a477767-a019-430f-9521-065051356fee",
+   "id": "9d7be2d2-ec10-441b-acab-1edd529b5667",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 13,
@@ -781,7 +781,7 @@
    }
   },
   {
-   "id": "dcc56d65-e3e9-42af-b73a-2b2b5a5595aa",
+   "id": "ce5705a7-3360-49ba-9f5a-9302d80e4f50",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 14,
@@ -791,7 +791,7 @@
    }
   },
   {
-   "id": "21fd8775-d036-4326-a1f7-11bd06919e0c",
+   "id": "7131f1f5-16dc-4dae-845d-2408d7d965a4",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 15,
@@ -801,7 +801,7 @@
    }
   },
   {
-   "id": "2a64b43b-edd8-4a49-82ba-4e78f245202b",
+   "id": "de699b23-834a-4e3e-a8b6-96a2f5d49316",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 16,
@@ -811,7 +811,7 @@
    }
   },
   {
-   "id": "df4463fe-7ef4-4b5b-9068-8b691bc48976",
+   "id": "7b528199-885c-492a-857d-ef597d772672",
    "padre": "0e0e6288-e743-4963-b964-3ad64d542429",
    "tipo": "tarea",
    "pos": 17,
@@ -821,7 +821,7 @@
    }
   },
   {
-   "id": "61011878-791e-4c0a-b82c-c0b989e0b041",
+   "id": "2a1cd357-049c-4971-ac4d-7ff35805ae4a",
    "padre": null,
    "tipo": "ficha",
    "pos": 9,
@@ -834,8 +834,8 @@
    }
   },
   {
-   "id": "da6082a5-7e39-4ebf-ab7e-3f409c118768",
-   "padre": "61011878-791e-4c0a-b82c-c0b989e0b041",
+   "id": "79c072bf-7e37-427a-8eb1-1454d9a68045",
+   "padre": "2a1cd357-049c-4971-ac4d-7ff35805ae4a",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -858,7 +858,7 @@
    }
   },
   {
-   "id": "a1d57449-beb7-4295-8517-2d4c71606766",
+   "id": "97d73671-bfc4-489a-bf20-574a33324170",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 1,
@@ -869,7 +869,7 @@
    }
   },
   {
-   "id": "44403b5c-3f63-4f3b-bd2b-a8ec7e42c9f4",
+   "id": "fdcbcd46-82ca-4a39-b0c4-0777876683f0",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 2,
@@ -880,7 +880,7 @@
    }
   },
   {
-   "id": "b163e70f-5af4-4120-9561-162caedca2a4",
+   "id": "fcec0bd4-db7d-4717-83df-1cca62cc2bd5",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 3,
@@ -891,7 +891,7 @@
    }
   },
   {
-   "id": "27acafcc-58ad-46cf-876e-2426e5c3994a",
+   "id": "d40b3100-6e69-4296-9455-e891bfd92fbb",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 4,
@@ -902,7 +902,7 @@
    }
   },
   {
-   "id": "5d9b24bc-3e79-4406-8282-5192ed34ddb2",
+   "id": "d81809d6-9bf4-4ed2-a771-d9931ec923a2",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 5,
@@ -913,7 +913,7 @@
    }
   },
   {
-   "id": "5e1f806b-c491-49dc-bfe8-82d2008f062d",
+   "id": "2cb9fafb-df5a-4fc7-9aba-8c97d64ed6a0",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 6,
@@ -924,7 +924,7 @@
    }
   },
   {
-   "id": "90288364-3ef5-43ee-a4b5-d00c42070a7f",
+   "id": "83e87cff-c13b-4d57-92b1-3e2bb93ca98f",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 7,
@@ -935,7 +935,7 @@
    }
   },
   {
-   "id": "83dd026e-b740-479e-a94f-92932c9f83ba",
+   "id": "0127418f-95d7-4a6b-8bfd-ac790d89dae0",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 8,
@@ -946,7 +946,7 @@
    }
   },
   {
-   "id": "b836a175-46ea-48d8-bf5d-0b834f0fb4e3",
+   "id": "5ef48ee7-25c1-4149-86e0-ee13b034b512",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 9,
@@ -957,7 +957,7 @@
    }
   },
   {
-   "id": "a47f1b30-98e8-4b8e-b942-0557219429be",
+   "id": "6422ba2b-30a3-4507-bb6f-f3745cd71005",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 10,
@@ -967,7 +967,7 @@
    }
   },
   {
-   "id": "7a531aed-9dfa-4adb-8b90-9789e8bb2766",
+   "id": "42ee48cf-b9d7-4a83-afc9-5a5c621b62e6",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 11,
@@ -977,7 +977,7 @@
    }
   },
   {
-   "id": "4bd97429-ae55-499a-aa18-5981cc4b0f27",
+   "id": "be18d4ea-5615-4908-b2cb-a70a371623bd",
    "padre": "39a31ceb-758e-4b38-8be2-1a8feece84d5",
    "tipo": "tarea",
    "pos": 12,
@@ -987,7 +987,7 @@
    }
   },
   {
-   "id": "0f5c0300-758e-4a8b-bffc-2ee4851c48d5",
+   "id": "b7bc23ea-cce3-4a00-abe8-06cac130e5e5",
    "padre": null,
    "tipo": "ficha",
    "pos": 11,
@@ -1000,7 +1000,7 @@
    }
   },
   {
-   "id": "8d319336-a1c1-4969-900a-75abab7881cf",
+   "id": "ba1a1e38-23d3-4b71-893a-7d5c4e2f7397",
    "padre": null,
    "tipo": "ficha",
    "pos": 12,
@@ -1013,8 +1013,8 @@
    }
   },
   {
-   "id": "d6f2684b-c729-4ba2-b14e-5bfeb0ac7f78",
-   "padre": "8d319336-a1c1-4969-900a-75abab7881cf",
+   "id": "ff45a31f-6156-4e08-a011-511ef96ce1fc",
+   "padre": "ba1a1e38-23d3-4b71-893a-7d5c4e2f7397",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -1024,7 +1024,7 @@
    }
   },
   {
-   "id": "64dadcae-1d99-4964-a78f-29532390bcbd",
+   "id": "d461984b-475b-4b38-b3eb-499a54b4b3f4",
    "padre": null,
    "tipo": "ficha",
    "pos": 13,
@@ -1036,7 +1036,7 @@
    }
   },
   {
-   "id": "62c7251b-46f8-4bca-bc58-59db62d18cad",
+   "id": "b5788721-0009-4369-b3f8-5de511da304d",
    "padre": null,
    "tipo": "ficha",
    "pos": 14,
@@ -1046,8 +1046,8 @@
    }
   },
   {
-   "id": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
-   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
+   "id": "37562d3e-6987-4c4a-8af7-47c05f115892",
+   "padre": "b5788721-0009-4369-b3f8-5de511da304d",
    "tipo": "bloque",
    "pos": 1,
    "datos": {
@@ -1055,8 +1055,8 @@
    }
   },
   {
-   "id": "e39b0312-7a91-458c-a5de-ae7fb4b5280b",
-   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
+   "id": "9f8865ee-77c5-48d3-9ed7-576851dde137",
+   "padre": "37562d3e-6987-4c4a-8af7-47c05f115892",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -1064,8 +1064,8 @@
    }
   },
   {
-   "id": "722acff2-4858-4367-bdc3-e2a216afcea4",
-   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
+   "id": "af974cd3-5171-412c-b319-317bbf18269e",
+   "padre": "37562d3e-6987-4c4a-8af7-47c05f115892",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
@@ -1073,8 +1073,8 @@
    }
   },
   {
-   "id": "56a61701-f83f-4fbc-b322-410838b18bbd",
-   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
+   "id": "569f9fcc-3568-4f19-92f4-e86b53e418da",
+   "padre": "37562d3e-6987-4c4a-8af7-47c05f115892",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
@@ -1082,8 +1082,8 @@
    }
   },
   {
-   "id": "dd0baa8f-54c5-47c1-8d0c-59b300ec5485",
-   "padre": "17ad7ca8-e7f1-4627-b6e3-1ffbd9b161e3",
+   "id": "1b87f197-8022-4836-8308-f542e0395a48",
+   "padre": "37562d3e-6987-4c4a-8af7-47c05f115892",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
@@ -1091,8 +1091,8 @@
    }
   },
   {
-   "id": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
-   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
+   "id": "14c7a92c-fb04-4b53-bed1-d8fcc9b1dea0",
+   "padre": "b5788721-0009-4369-b3f8-5de511da304d",
    "tipo": "bloque",
    "pos": 2,
    "datos": {
@@ -1100,8 +1100,8 @@
    }
   },
   {
-   "id": "c9c2ddb9-dcad-41de-be87-74f46fdd3167",
-   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
+   "id": "020bd5bc-6eeb-42f2-b132-929a16593427",
+   "padre": "14c7a92c-fb04-4b53-bed1-d8fcc9b1dea0",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -1109,8 +1109,8 @@
    }
   },
   {
-   "id": "e30ccc19-a9d0-4f27-96a3-b4beb216a3cf",
-   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
+   "id": "3b84fd60-6294-48cf-a252-9283e2ac62ca",
+   "padre": "14c7a92c-fb04-4b53-bed1-d8fcc9b1dea0",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
@@ -1118,8 +1118,8 @@
    }
   },
   {
-   "id": "1336d567-d3a4-4659-a8e1-60dafb8c218a",
-   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
+   "id": "2e49e848-5ddb-45d6-b12d-b542a5c1844f",
+   "padre": "14c7a92c-fb04-4b53-bed1-d8fcc9b1dea0",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
@@ -1127,8 +1127,8 @@
    }
   },
   {
-   "id": "a562c1ce-220e-4d82-96ef-7ab5a4b9fc2e",
-   "padre": "a8b035bf-8cda-4cb8-b42c-6ffc80fd1f88",
+   "id": "11cd7110-76f9-4cc7-8323-8bb3e0cbca06",
+   "padre": "14c7a92c-fb04-4b53-bed1-d8fcc9b1dea0",
    "tipo": "tarea",
    "pos": 4,
    "datos": {
@@ -1136,8 +1136,8 @@
    }
   },
   {
-   "id": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
-   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
+   "id": "36249997-81d1-46df-bc75-af72f30a681c",
+   "padre": "b5788721-0009-4369-b3f8-5de511da304d",
    "tipo": "bloque",
    "pos": 3,
    "datos": {
@@ -1145,8 +1145,8 @@
    }
   },
   {
-   "id": "e7dbf135-20e4-4f97-9a5e-e2593cd86ecf",
-   "padre": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
+   "id": "ded770f0-8885-4ea3-8634-9f2d6d3f6e3e",
+   "padre": "36249997-81d1-46df-bc75-af72f30a681c",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -1154,8 +1154,8 @@
    }
   },
   {
-   "id": "72ef6728-2d62-4e37-997d-741b00c2a71d",
-   "padre": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
+   "id": "b690e20e-7e0d-444c-8a2a-b9e1a91e68eb",
+   "padre": "36249997-81d1-46df-bc75-af72f30a681c",
    "tipo": "tarea",
    "pos": 2,
    "datos": {
@@ -1163,8 +1163,8 @@
    }
   },
   {
-   "id": "c983314a-4bb9-47bf-a14a-1d46af378dde",
-   "padre": "becf0aac-d952-47e3-acf3-38c4a71b5e71",
+   "id": "09901021-33f7-45e3-b36c-cc792517f6a4",
+   "padre": "36249997-81d1-46df-bc75-af72f30a681c",
    "tipo": "tarea",
    "pos": 3,
    "datos": {
@@ -1172,8 +1172,8 @@
    }
   },
   {
-   "id": "0b617ef6-5aae-4a3a-b4e7-c6741f961e65",
-   "padre": "62c7251b-46f8-4bca-bc58-59db62d18cad",
+   "id": "b5517fe6-cb45-4dae-9c9a-6571a85ce549",
+   "padre": "b5788721-0009-4369-b3f8-5de511da304d",
    "tipo": "bloque",
    "pos": 4,
    "datos": {
@@ -1181,8 +1181,8 @@
    }
   },
   {
-   "id": "def3b045-b89e-44ca-9aa4-7cfd073a5334",
-   "padre": "0b617ef6-5aae-4a3a-b4e7-c6741f961e65",
+   "id": "de21cbd4-c8b5-4eba-80f3-518a8fc95916",
+   "padre": "b5517fe6-cb45-4dae-9c9a-6571a85ce549",
    "tipo": "tarea",
    "pos": 1,
    "datos": {
@@ -1190,8 +1190,8 @@
    }
   },
   {
-   "id": "c93845b3-3acb-4c95-aec3-d930d6199ea1",
-   "padre": "0b617ef6-5aae-4a3a-b4e7-c6741f961e65",
+   "id": "2e731608-8d79-4d80-ab85-46b78791192f",
+   "padre": "b5517fe6-cb45-4dae-9c9a-6571a85ce549",
    "tipo": "tarea",
    "pos": 2,
    "datos": {

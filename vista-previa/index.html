@@ -139,6 +139,19 @@ li.otra{opacity:.45}
 .upl input{position:absolute;width:1px;height:1px;opacity:0}
 .upl.busy{opacity:.6;cursor:progress}
 
+/* Tus tareas: lo tuyo, en orden de función, antes del guion completo */
+section.mias{margin-top:22px;background:var(--accent-soft);border-radius:14px;padding:14px 14px 10px}
+section.mias h2{font:700 clamp(24px,5.5vw,30px)/1.1 var(--f-display);margin:0}
+section.mias > .nota{margin:6px 0 4px}
+.mi-mom{margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.mi-mom h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;font:700 18px/1.2 var(--f-display);margin:0 0 4px}
+.mi-mom h3 a{font:700 13px/1 var(--f-body);color:var(--accent)}
+.mi-mom .lab{margin-top:8px}
+section.mias li.mia{background:var(--surface)}
+.guion-t{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:32px 0 0;padding-top:14px;border-top:2px solid var(--fg)}
+#quienDlg .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#quienDlg .opts button{padding:14px 10px;font-size:17px}
+
 /* Normas, plegadas al final */
 details.normas{margin-top:36px;border-top:2px solid var(--fg);padding-top:6px}
 details.normas > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 0}
@@ -233,6 +246,16 @@ dialog::backdrop{background:var(--scrim)}
   </form>
 </dialog>
 
+<!-- Primera vez: ¿quién eres? -->
+<dialog id="quienDlg" aria-labelledby="quienTitle">
+  <div class="dlg">
+    <h2 id="quienTitle">¿Quién eres?</h2>
+    <p>Te enseño primero tu lista de tareas. Debajo tienes el guion completo con las de todos, y puedes cambiar de nombre arriba cuando quieras.</p>
+    <div class="opts" id="quienOpts"></div>
+    <button type="button" id="quienTodos">Solo quiero mirarlo todo</button>
+  </div>
+</dialog>
+
 <!-- Confirmación antes de quitar -->
 <dialog id="confirm" aria-labelledby="confirmTitle">
   <div class="dlg">
@@ -282,7 +305,7 @@ dialog::backdrop{background:var(--scrim)}
 // Dirección del script de Google (google/Code.gs) publicado como aplicación web
 const API = "datos.json"; // vista previa: copia de solo lectura
 const KEY = "tramoya-vista-previa";        // casillas marcadas en este móvil
-const YO_KEY = "tramoya-bernarda-yo";
+const YO_KEY = "tramoya-vista-previa-yo";
 const CLAVE_KEY = "tramoya-bernarda-clave";
 const CACHE_KEY = "tramoya-vista-previa-cache";
 const PERSONAS = ["Marcos", "Javier", "Luisa", "Elena", "Rocío", "Cristina"];
@@ -321,8 +344,9 @@ let nodes = [], byId = new Map(), kids = new Map();
 let observer = null;
 let state = {};
 try { state = JSON.parse(store.get(KEY) || "{}"); } catch(e) {}
-let yo = store.get(YO_KEY) || "";
-if(!PERSONAS.includes(yo)) yo = "";
+// yo: nombre elegido en este móvil; "todos" guardado significa que ya eligió «mirarlo todo»
+const yoGuardado = store.get(YO_KEY);
+let yo = PERSONAS.includes(yoGuardado) ? yoGuardado : "";
 
 function toast(msg, bad){
   const t = $("toast"); t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
@@ -383,13 +407,35 @@ const moreBtn = (id, label) => `<button type="button" class="more" data-edit="${
 const addBtn = (parent, tipo, label, datos) =>
   `<button type="button" class="add" data-add="${tipo}" data-parent="${parent || ""}"${datos ? ` data-datos="${esc(JSON.stringify(datos))}"` : ""}>+ ${esc(label)}</button>`;
 
-function tarea(t){
+function tarea(t, pref = ""){
   const q = quienes(t), cls = !yo ? "" : esMia(t) ? "mia" : "otra", l = lado(t);
   const quien = q.length === PERSONAS.length ? "Todos" : juntar(q);
-  return `<li class="${cls}"><label for="k-${t.id}"><input type="checkbox" id="k-${t.id}" data-key="${t.id}"><span>${l ? `<span class="side">${esc(l)}</span>` : ""}${q.length ? `<span class="who">${esc(quien)}</span> ` : ""}${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`;
+  return `<li class="${cls}"><label for="${pref}k-${t.id}"><input type="checkbox" id="${pref}k-${t.id}" data-key="${t.id}"><span>${l ? `<span class="side">${esc(l)}</span>` : ""}${q.length ? `<span class="who">${esc(quien)}</span> ` : ""}${esc(D(t).t)}</span></label>${moreBtn(t.id, "Editar tarea")}</li>`;
 }
 const tareas = (padre, mov) => childrenOf(padre, "tarea").filter(t => (D(t).mov || "") === mov);
-const lista = items => items.length ? `<ul class="check">${items.map(tarea).join("")}</ul>` : "";
+const lista = (items, pref = "") => items.length ? `<ul class="check">${items.map(t => tarea(t, pref)).join("")}</ul>` : "";
+
+// Lo tuyo, en orden de función: por cada cambio o acto, tus tareas agrupadas por sección
+function misTareasView(){
+  if(!yo) return "";
+  const bloques = linea().map(n => {
+    const d = D(n), titulo = n.tipo === "cambio" ? `${d.n || "Cambio"} · ${d.title || ""}` : `${d.label || "Acto"} · ${d.title || ""}`;
+    const cab = `<h3><span>${esc(titulo)}</span><a href="#${n.id}">Ver entero</a></h3>`;
+    if(n.tipo === "cambio" && faltaYo(n)) return `<div class="mi-mom">${cab}<p class="nota">No estás en este cambio.</p></div>`;
+    const mias = childrenOf(n.id, "tarea").filter(t => D(t).mov !== "queda" && esMia(t));
+    if(!mias.length) return "";
+    const grupos = n.tipo === "cambio" ? SECCIONES : [["acto", "En este acto"]];
+    return `<div class="mi-mom">${cab}${grupos.map(([mov, t]) => {
+      const it = mias.filter(x => D(x).mov === mov);
+      return it.length ? `<div class="lab">${esc(t)}</div>${lista(it, "m-")}` : "";
+    }).join("")}</div>`;
+  }).join("");
+  return `<section class="momento mias" id="mias">
+    <h2>Tus tareas, ${esc(yo)}</h2>
+    <p class="nota">En orden de función. Debajo tienes el guion completo con lo de todos.</p>
+    ${bloques || `<p class="nota">No tienes tareas asignadas todavía.</p>`}
+  </section>`;
+}
 const plana = items => `<ul class="plain">${items.map(t => `<li><span>${esc(D(t).t)}</span>${moreBtn(t.id, "Editar línea")}</li>`).join("")}</ul>`;
 
 function cambioView(c){
@@ -456,7 +502,7 @@ function render(){
   renderYo();
   const items = linea(), normas = childrenOf(null, "ficha").find(esNormas);
 
-  const nav = [];
+  const nav = yo ? [["mias", "Mis tareas"]] : [];
   items.forEach(n => { const l = navLabel(n); if(l) nav.push([n.id, l]); });
   const ultimo = items.map(n => n.tipo).lastIndexOf("cambio");
   const fin = items.slice(ultimo + 1).find(n => n.tipo === "ficha");
@@ -464,7 +510,8 @@ function render(){
   if(normas) nav.push(["normas", "Normas"]);
   $("nav").innerHTML = nav.map(([id, l]) => `<a href="#${id}" data-to="${id}">${esc(l)}</a>`).join("");
 
-  $("main").innerHTML = items.map(n => n.tipo === "cambio" ? cambioView(n) : actoView(n)).join("") +
+  $("main").innerHTML = misTareasView() + (yo ? `<h2 class="guion-t">Guion completo</h2>` : "") +
+    items.map(n => n.tipo === "cambio" ? cambioView(n) : actoView(n)).join("") +
     `<div class="adds" style="margin-top:24px">${addBtn(null, "cambio", "Cambio")}${addBtn(null, "ficha", "Acto", {k:"acto"})}</div>` +
     (normas ? normasView(normas) : "");
 
@@ -474,10 +521,13 @@ function render(){
 }
 
 function updateProgress(){
-  let boxes = [...document.querySelectorAll("ul.check input")];
-  if(yo) boxes = boxes.filter(b => b.closest("li").classList.contains("mia"));
-  const hechas = boxes.filter(b => b.checked).length;
-  $("progress").textContent = yo ? `${yo}: ${hechas} de ${boxes.length} tareas marcadas` : `${hechas} de ${boxes.length} tareas marcadas`;
+  // Cada tarea cuenta una vez aunque aparezca también en «Tus tareas»
+  const claves = new Map();
+  document.querySelectorAll("ul.check input").forEach(b => {
+    if(!yo || b.closest("li").classList.contains("mia")) claves.set(b.dataset.key, b.checked);
+  });
+  const hechas = [...claves.values()].filter(Boolean).length;
+  $("progress").textContent = yo ? `${yo}: ${hechas} de ${claves.size} tareas marcadas` : `${hechas} de ${claves.size} tareas marcadas`;
 }
 
 function watchNav(){
@@ -494,18 +544,33 @@ function watchNav(){
   document.querySelectorAll(".momento").forEach(s => observer.observe(s));
 }
 
+function elegir(nombre, irArriba){
+  yo = PERSONAS.includes(nombre) ? nombre : "";
+  store.set(YO_KEY, yo || "todos");
+  render();
+  if(irArriba && yo && $("mias")) $("mias").scrollIntoView();
+}
 $("yo").addEventListener("click", e => {
   const b = e.target.closest("[data-yo]");
-  if(!b) return;
-  yo = b.dataset.yo;
-  if(yo) store.set(YO_KEY, yo); else store.del(YO_KEY);
-  render();
+  if(b) elegir(b.dataset.yo, false);
 });
+// La primera vez que se abre en un móvil, pregunta quién eres
+$("quienOpts").innerHTML = PERSONAS.map(p => `<button type="button" data-quien="${esc(p)}">${esc(p)}</button>`).join("");
+$("quienOpts").addEventListener("click", e => {
+  const b = e.target.closest("[data-quien]");
+  if(!b) return;
+  $("quienDlg").close();
+  elegir(b.dataset.quien, true);
+});
+$("quienTodos").addEventListener("click", () => { $("quienDlg").close(); elegir("", false); });
+$("quienDlg").addEventListener("cancel", () => store.set(YO_KEY, "todos"));
 
 $("main").addEventListener("change", e => {
   if(e.target.matches("ul.check input")){
     state[e.target.dataset.key] = e.target.checked;
     store.set(KEY, JSON.stringify(state));
+    // La misma tarea puede estar en «Tus tareas» y en el guion completo
+    document.querySelectorAll(`ul.check input[data-key="${e.target.dataset.key}"]`).forEach(b => b.checked = e.target.checked);
     updateProgress();
   } else if(e.target.matches("input[data-cambio]")){
     subirFotos(e.target.dataset.cambio, [...e.target.files]);
@@ -791,6 +856,7 @@ if(API){
   document.addEventListener("visibilitychange", () => { if(!document.hidden) poll(); });
 }
 load().then(() => {
+  if(yoGuardado === null){ $("quienDlg").showModal(); return; }
   let h = location.hash.slice(1);
   if(h === "reparto"){ const c = linea().find(n => n.tipo === "cambio"); h = c ? c.id : ""; } // enlace antiguo
   if(h === "normas" && $("normas")) $("normas").open = true;
