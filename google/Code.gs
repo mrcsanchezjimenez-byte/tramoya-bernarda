@@ -1541,3 +1541,51 @@ function camaDerecha20261208() {
     lock.releaseLock();
   }
 }
+
+// 2026-12-08: reparto más equilibrado entre Marcos, Elena, Rocío y Cristina, y el cabecero
+// de la cama derecha se desatornilla con calma durante el acto 5 en vez de en el cambio 3.
+function reequilibrar20261208() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    const momento = n => {
+      const m = d.nodos.find(x => (x.tipo === 'cambio' && x.datos.n === n) || (x.tipo === 'ficha' && x.datos.label === n));
+      if (!m) throw new Error('No encuentro ' + n);
+      return m;
+    };
+    const tarea = (m, ini, quien) => {
+      const t = d.nodos.find(x => x.padre === m.id && x.tipo === 'tarea' && (x.datos.t || '').indexOf(ini) === 0 && x.datos.quien === quien);
+      if (!t) throw new Error('No encuentro «' + ini + '» de ' + quien + '; puede que alguien la haya cambiado');
+      return t;
+    };
+    const pasar = (m, ini, de, a) => { tarea(m, ini, de).datos.quien = a; };
+    const previo = momento('Antes de empezar'), c1 = momento('Cambio 1'), c2 = momento('Cambio 2'), c3 = momento('Cambio 3'), a5 = momento('Acto 5');
+    // Lado izquierdo: de Rocío a Elena
+    pasar(previo, 'Las 2 cestas (sábanas, costurero y abanicos) dentro del baúl', 'Rocío', 'Elena');
+    pasar(c2, 'Abanicos a mano en el lateral izquierdo', 'Rocío', 'Elena');
+    pasar(c3, 'Ventanal en el lateral izquierdo', 'Rocío', 'Elena');
+    const ventanal = d.nodos.find(x => x.padre === c3.id && x.tipo === 'tarea' && x.datos.t === 'Ventanal' && x.datos.mov === 'entra' && x.datos.quien === 'Rocío');
+    if (!ventanal) throw new Error('No encuentro «Ventanal» (entra) de Rocío en el cambio 3');
+    ventanal.datos.quien = 'Elena';
+    pasar(c3, 'Silla de Bernarda con su alza', 'Rocío', 'Elena');
+    // Lado derecho
+    pasar(c1, 'Cesta pequeña con encajes a mano', 'Marcos', 'Javier');
+    pasar(c1, 'Cesta pequeña con encajes, al lateral derecho', 'Marcos', 'Javier');
+    pasar(c3, 'Encender la piedra de la olla', 'Marcos', 'Luisa');
+    const desatornillar = tarea(c3, 'Nada más salir, desatornillan el cabecero de la cama derecha', 'Marcos,Javier');
+    d.nodos = d.nodos.filter(x => x !== desatornillar);
+    const queda = d.nodos.find(x => x.padre === c3.id && x.tipo === 'tarea' && (x.datos.t || '').indexOf('La cama derecha, ya sin cabecero') === 0);
+    if (queda) queda.datos.t = 'La cama derecha, entera, apartada entre bastidores (en el acto 5 se le quita el cabecero)';
+    const posA5 = d.nodos.filter(x => x.padre === a5.id).reduce((m, x) => Math.max(m, x.pos), 0);
+    d.nodos.push({ id: Utilities.getUuid(), padre: a5.id, tipo: 'tarea', pos: posA5 + 1, datos: {
+      t: 'Desatornilla con calma el cabecero de la cama derecha para convertirla en el banco del acto 6 (entre bastidores, lejos del escenario y sin ruido)',
+      quien: 'Marcos', mov: 'acto' } });
+    guardar(d);
+    const n = {};
+    d.nodos.filter(x => x.tipo === 'tarea' && x.datos.quien && x.datos.mov !== 'queda').forEach(x => x.datos.quien.split(',').forEach(p => n[p] = (n[p] || 0) + 1));
+    Logger.log('Reparto reequilibrado: ' + JSON.stringify(n));
+  } finally {
+    lock.releaseLock();
+  }
+}
