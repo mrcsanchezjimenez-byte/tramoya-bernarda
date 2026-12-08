@@ -1509,3 +1509,35 @@ function camaBanco20261207() {
     lock.releaseLock();
   }
 }
+
+// 2026-12-08: el banco sale de la cama DERECHA, no de la izquierda. Pasa al lado derecho:
+// en el cambio 3 la desatornillan Marcos y Javier; en el cambio 4 la tienen lista y la meten Marcos y Luisa.
+function camaDerecha20261208() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    const cambio = n => d.nodos.find(x => x.tipo === 'cambio' && x.datos.n === n);
+    const c3 = cambio('Cambio 3'), c4 = cambio('Cambio 4');
+    if (!c3 || !c4) throw new Error('No encuentro los cambios 3 y 4');
+    const tarea = (c, ini) => {
+      const t = d.nodos.find(x => x.padre === c.id && x.tipo === 'tarea' && (x.datos.t || '').indexOf(ini) === 0);
+      if (!t) throw new Error('No encuentro la tarea «' + ini + '»; puede que alguien la haya cambiado');
+      return t;
+    };
+    const derecha = tarea(c3, 'Reja y cama derechas');
+    const desatornillar = tarea(c3, 'Nada más salir, desatornillan el cabecero de la cama izquierda');
+    desatornillar.datos.t = 'Nada más salir, desatornillan el cabecero de la cama derecha: así la cama se convierte en el banco del acto 6 (con la música, sin herramientas eléctricas)';
+    desatornillar.datos.quien = 'Marcos,Javier';
+    desatornillar.pos = derecha.pos + 0.5;
+    tarea(c3, 'La cama izquierda, ya sin cabecero').datos.t = 'La cama derecha, ya sin cabecero, convertida en banco y lista entre bastidores';
+    const listo = tarea(c4, 'El banco (la cama izquierda sin cabecero)');
+    listo.datos.t = 'El banco (la cama derecha sin cabecero) en el lateral derecho';
+    listo.datos.quien = 'Marcos,Luisa';
+    tarea(c4, 'Banco al centro, sin cabecero').datos.quien = 'Marcos,Luisa';
+    guardar(d);
+    Logger.log('Banco pasado a la cama derecha: cambio 3 y cambio 4 actualizados');
+  } finally {
+    lock.releaseLock();
+  }
+}
