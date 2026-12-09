@@ -1589,3 +1589,121 @@ function reequilibrar20261208() {
     lock.releaseLock();
   }
 }
+
+// 9-dic-2026: cambios de Marcos (8 sillas, cestas por la derecha, lebrillo por la izquierda,
+// Rocío al lado derecho en el descanso, rejas y camas en la Nana, escopeta, paja, caballo)
+function cambios20261209() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const d = leer();
+    const nodo = (id, ini) => {
+      const n = d.nodos.find(x => x.id === id);
+      if (!n) throw new Error('No encuentro ' + id + ' («' + ini + '»)');
+      const t = n.tipo === 'tarea' ? (n.datos.t || '') : (n.datos.n || n.datos.label || '');
+      if (t.indexOf(ini) !== 0) throw new Error('«' + ini + '» ha cambiado: ahora pone «' + t + '»');
+      return n;
+    };
+    const ed = (id, ini, cambios) => Object.assign(nodo(id, ini).datos, cambios);
+    const quita = (id, ini) => { const n = nodo(id, ini); d.nodos = d.nodos.filter(x => x !== n); };
+    const tras = (id, ini, datos) => {
+      const ref = nodo(id, ini);
+      const her = d.nodos.filter(x => x.padre === ref.padre).sort((a, b) => a.pos - b.pos);
+      const nuevo = { id: Utilities.getUuid(), padre: ref.padre, tipo: 'tarea', pos: 0, datos: datos };
+      her.splice(her.indexOf(ref) + 1, 0, nuevo);
+      her.forEach((x, i) => x.pos = i + 1);
+      d.nodos.push(nuevo);
+      return nuevo;
+    };
+    const alFinal = (padreId, ini, datos) => {
+      const p = nodo(padreId, ini);
+      const pos = d.nodos.filter(x => x.padre === p.id).reduce((m, x) => Math.max(m, x.pos), 0);
+      d.nodos.push({ id: Utilities.getUuid(), padre: p.id, tipo: 'tarea', pos: pos + 1, datos: datos });
+    };
+
+    // ---- Montaje previo ----
+    ed('72310629-1266-4e06-a598-7d62ee3254ea', 'Encajes preparados', { t: 'Cesta pequeña con encajes preparada en el lateral izquierdo, fuera de escena', quien: 'Elena' });
+    ed('033e3921-414b-43a1-a10d-02fd5230e112', 'Las 2 cestas', { t: 'Las 2 cestas (sábanas, costurero y abanicos) preparadas en el lateral derecho, fuera de escena. Ya no van en el baúl', quien: 'Luisa' });
+    ed('ea8601be-5f1f-41ed-88ce-a214503fae9b', 'Las 4 sillas del fondo de la derecha', { t: 'Las 4 sillas del fondo de la derecha' });
+    ed('63f5dc79-40d2-4937-b85c-bf9e38f30b36', 'Galán de noche', { t: 'Galán de noche con la chaqueta y perchero con el sombrero gris y la bufanda' });
+    quita('c48bc627-d0d0-46c1-a25a-0615b373aed5', 'Cubo y avíos');
+    ed('bf3e300e-48b7-41bb-9f6e-6d08fb6c7481', '9 sillas del fondo', { t: '8 sillas del fondo: 4 a cada lado' });
+    ed('10677f72-873a-4f65-8bc5-02b378e04432', 'Galán con la chaqueta', { t: 'Galán con la chaqueta y perchero con el sombrero y la bufanda' });
+    ed('852f12c3-88bb-43b3-8efa-3ca2d8b18487', 'Cubo de la criada', { t: 'Cubo de la criada (lo pone ella, no la tramoya)' });
+
+    // ---- Cambio 1 · La tarara ----
+    ed('0d665d08-151b-4f5a-858e-6944c6339e14', 'Lebrillo, jarra y taburete', { t: 'Lebrillo, jarra, taburete y toalla en el lateral izquierdo', quien: 'Rocío' });
+    ed('2aa16b34-f9d4-4cd0-b04d-3994e8c4a5d4', 'Cesta pequeña con encajes', { t: 'Cesta pequeña con encajes a mano en el lateral izquierdo, para que la metan las actrices', quien: 'Elena' });
+    ed('94d15f77-87f0-42cf-9733-d83753fbb6c1', 'Baúl', { t: 'Baúl' });
+    ed('284856fc-4d4d-494c-b4e3-9e681455c7fa', 'Galán con la chaqueta', { t: 'Galán con la chaqueta y perchero con el sombrero y la bufanda' });
+    quita('bc8ad9e3-67e4-4224-8e01-dec9628e133b', 'Cubo y avíos');
+    ed('a1f5d483-4b5d-4fb0-a9d0-76e35a16f3ad', 'Lebrillo, jarra y taburete', { t: 'Lebrillo, jarra, taburete y toalla, desde el lateral izquierdo', quien: 'Rocío' });
+    quita('7f53f3c1-263f-418a-9460-e351e35a1c63', 'Cesta pequeña con encajes');
+    ed('00fe43bd-4cbe-4078-90b0-1247ee9df21e', 'Saca las 2 cestas', { t: 'Las 2 cestas, desde el lateral derecho; se dejan delante de las sillas', quien: 'Marcos', mov: 'entra' });
+    ed('dbae5191-0617-403c-8590-32228643fe55', 'Siguen las 3 plataformas', { t: 'Siguen las 3 plataformas y las 8 sillas del fondo' });
+    ed('6527caca-bb9d-422d-be9c-dd6559f8cadd', 'Lebrillo, jarra y taburete', { t: 'Lebrillo, jarra, taburete y toalla' });
+    ed('c2d6f462-77f7-4eab-ba9f-8d3edfd91548', 'Cesta de encajes', { t: 'Cesta de encajes, que meten las actrices por el lateral izquierdo' });
+
+    // ---- Acto 2: aviso a Rocío ----
+    alFinal('d0b4eb15-d4fa-42c7-8fbb-e6c5c23f53e7', 'Acto 2', { t: 'Antes de que acabe el acto, pásate al lateral derecho: en el descanso trabajas con Marcos', quien: 'Rocío', mov: 'acto' });
+
+    // ---- Cambio 2 · Descanso ----
+    const c2 = nodo('9fe616d3-7ea0-4c42-bf60-47482d9f4570', 'Cambio 2');
+    c2.datos.cruza = 'Rocío:der';
+    c2.datos.nota = 'Sin telón y con el público en la sala: todo con calma y en silencio. En este cambio Rocío trabaja en el lateral derecho.';
+    ed('67756554-72db-4497-9145-34d5f4b3153d', 'Reja y cama derechas', { quien: 'Marcos,Rocío' });
+    tras('67756554-72db-4497-9145-34d5f4b3153d', 'Reja y cama derechas', { t: 'Comprobar que Rocío ya está en el lateral derecho', quien: 'Marcos', mov: 'listo' });
+    ed('0744f140-27f0-46b1-85a5-0bd5f44f4b9f', 'Reja y cama izquierdas', { quien: 'Elena,Cristina' });
+    ed('1d18d820-b01c-4a2f-8017-1317e9c3dee4', 'Las 4 sillas del fondo de la derecha', { t: 'Las 4 sillas del fondo de la derecha' });
+    ed('46fc10b0-2013-4b2b-a8ef-c32d943578a5', 'Sillas del semicírculo', { t: 'Todas las sillas del semicírculo y la de la esquina, menos las 2 que se quedan para las rejas', quien: 'Luisa' });
+    quita('bc4b9217-25e1-48a7-b538-05eb60781de6', 'Sillas del semicírculo de la izquierda');
+    ed('725a970d-2b41-445d-901a-1071312d2bbe', 'Las 2 cestas', { t: 'Las 2 cestas, por el lateral derecho', quien: 'Rocío' });
+    ed('e2f2ebe1-a21e-4f13-b05c-8575d3ff1bd0', 'Lebrillo, jarra, taburete', { t: 'Lebrillo, jarra, taburete y toalla, por el lateral izquierdo (cruzando por detrás)', quien: 'Luisa' });
+    tras('e2f2ebe1-a21e-4f13-b05c-8575d3ff1bd0', 'Lebrillo, jarra, taburete', { t: 'Cesta de encajes, por el lateral izquierdo', quien: 'Cristina', mov: 'sale' });
+    ed('0297a1ec-1549-462f-9503-a6ff7cdfeb4a', 'Reja y cama derechas', { t: 'Reja derecha: la suben entre los dos', quien: 'Marcos,Rocío' });
+    tras('0297a1ec-1549-462f-9503-a6ff7cdfeb4a', 'Reja derecha', { t: 'Cama derecha', quien: 'Marcos', mov: 'entra' });
+    ed('2127e8ba-65c7-4831-a747-80d86583f11f', 'Reja y cama izquierdas', { quien: 'Elena,Cristina' });
+    ed('186ce327-c7cc-4967-b751-e9085ceac10e', 'Una silla delante de la reja derecha', { quien: 'Marcos,Rocío' });
+    ed('24b813cf-1dc1-4176-a4f3-242895ad8fbb', 'Una silla delante de la reja izquierda', { quien: 'Elena,Cristina' });
+    quita('332cd0f2-e307-4465-829f-f480a5731354', 'Abanicos a mano');
+
+    // ---- Acto 3: Rocío vuelve ----
+    alFinal('7561cb01-cecf-405a-a021-e67c6542ecc2', 'Acto 3', { t: 'Vuelve a tu lateral, el izquierdo', quien: 'Rocío', mov: 'acto' });
+
+    // ---- Cambio 3 · Nana del caballo grande ----
+    ed('10b32b52-48ca-43f4-8785-c20ef0c452ad', 'Silla de Bernarda', { quien: 'Cristina' });
+    ed('a872f47f-3185-4d11-98a0-cf0db25d60db', 'Reja y cama derechas', { t: 'Reja derecha: la bajan entre los dos', quien: 'Marcos,Javier' });
+    const camaD = tras('a872f47f-3185-4d11-98a0-cf0db25d60db', 'Reja derecha', { t: 'Cama derecha', quien: 'Marcos', mov: 'sale' });
+    tras(camaD.id, 'Cama derecha', { t: 'Silla de delante de la reja derecha', quien: 'Javier', mov: 'sale' });
+    ed('3642aa84-d340-4884-ba3f-ef682ae0b783', 'Reja y cama izquierdas', { t: 'Reja izquierda: la bajan entre las dos', quien: 'Elena,Cristina' });
+    const camaI = tras('3642aa84-d340-4884-ba3f-ef682ae0b783', 'Reja izquierda', { t: 'Cama izquierda (una de las dos)', quien: 'Elena,Cristina', mov: 'sale' });
+    tras(camaI.id, 'Cama izquierda', { t: 'Silla de delante de la reja izquierda', quien: 'Rocío', mov: 'sale' });
+    quita('d70e1193-593d-4615-be8e-bab2b46127a2', 'Abanicos');
+    ed('2e7be7b5-d6c7-4f35-b870-cfb0ce1bc7dd', 'La silla que preside por la izquierda', { t: 'La silla que preside por la izquierda y la primera de la fila empezando por la izquierda', quien: 'Rocío' });
+    tras('2e7be7b5-d6c7-4f35-b870-cfb0ce1bc7dd', 'La silla que preside por la izquierda', { t: 'La silla de Bernarda, con alza, en el segundo puesto de la fila empezando por la izquierda', quien: 'Cristina', mov: 'entra' });
+
+    // ---- Acto 5 ----
+    ed('bd83f11e-af82-4fb6-ab5d-417525ba28f9', 'Desatornilla con calma', { t: 'Desencaja con calma el cabecero de la cama derecha para convertirla en el banco del acto 6 (entre bastidores, lejos del escenario y sin ruido)' });
+
+    // ---- Cambio 4 · Romance de la luna luna ----
+    ed('c4c8ab62-d8ec-4977-a83e-88c3182ea906', 'Comprobar la paja', { t: 'Ponerle la paja en el vestido a Adela', quien: 'Marcos' });
+    ed('bc1f35e0-8a2c-4270-8415-58fa5e13b785', 'Escopeta para Bernarda', { t: 'Escopeta a mano, pendiente de dársela ágilmente a Bernarda', quien: 'Rocío' });
+    quita('9fb407e1-5314-41d0-8d5a-28640e24b221', 'Escopeta');
+    quita('fba5dc23-78ad-4e12-9a7d-d691500e1c11', 'Escopeta preparada');
+    ed('dcd6d030-ab9b-4c0d-bd91-0d32e643677d', 'La mesa entera', { t: 'La mesa entera, rodando, con todo encima (Luisa sola)', quien: 'Luisa' });
+
+    // ---- Acto 7 ----
+    ed('fe5c8aad-0897-4251-b482-23b9801a4884', 'Entra el caballo', { t: 'Ayudan a Elena a colocarse el caballo', quien: 'Cristina,Rocío' });
+
+    // ---- Por confirmar ----
+    ed('fdeadb22-38bd-4a8a-aae2-182246c3f8e6', 'Por qué lado salen', { t: 'Por qué lado salen el baúl, el galán, el perchero, la mesa, el ventanal y el banco (aquí van por el lado que parece más cercano)' });
+    quita('2c562c20-267d-4535-a388-a86647005871', 'Si las 2 sillas de las rejas');
+
+    guardar(d);
+    const n = {};
+    d.nodos.filter(x => x.tipo === 'tarea' && x.datos.quien && x.datos.mov !== 'queda').forEach(x => x.datos.quien.split(',').forEach(p => n[p] = (n[p] || 0) + 1));
+    Logger.log('Cambios del 9-dic aplicados: ' + JSON.stringify(n));
+  } finally {
+    lock.releaseLock();
+  }
+}

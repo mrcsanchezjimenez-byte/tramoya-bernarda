@@ -390,12 +390,17 @@ async function poll(){
 const quienes = n => String(D(n).quien || "").split(",").map(s => s.trim()).filter(Boolean);
 const juntar = l => l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
 const esMia = n => !!yo && quienes(n).includes(yo);
-// El lado se deduce de quién lo hace
+// El lado se deduce de quién lo hace; un cambio puede mover a alguien de lado (datos.cruza = "Rocío:der")
+function ladoEn(p, c){
+  const m = String((c && D(c).cruza) || "").split(",").map(s => s.split(":").map(x => x.trim())).find(x => x[0] === p);
+  return m ? m[1] : LADO_DE[p];
+}
 function lado(n){
   const q = quienes(n);
   if(!q.length) return "";
   if(q.length === PERSONAS.length) return "";
-  const l = new Set(q.map(p => LADO_DE[p]));
+  const c = byId.get(n.padre);
+  const l = new Set(q.map(p => ladoEn(p, c)));
   return l.size > 1 ? "Ambos lados" : l.has("der") ? "Dcha" : "Izda";
 }
 const faltaYo = c => !!yo && String(D(c).faltan || "").includes(yo);
